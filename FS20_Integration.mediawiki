@@ -1,0 +1,191 @@
+<span style="font-size: small">
+[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+</span> <span style="font-size: medium"> | 
+[[Home|1]]
+[[General_Design_Decisions_from_Consolidation_Process|2]]
+[[KNX_Integration|3]]
+[[ZigBee_Integration|4]]
+[[Continua_Integration|5]] 
+['''6''']
+| </span> <span style="font-size: small"> 
+[[ZigBee_Integration|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p>
+
+
+
+<font size="6">FS20 Integration in universAAL</font>
+
+
+==Blackbox Description==
+For the Home Building Automation domain, we decided to provide a solution for the integration of FS20, a popular and cheap Home and Building Automation standard.
+
+This bundle suite provides interaction facilities with FS20 sensor and actuators networks. The suite includes the FS20 message protocol and provides monitoring and control features for FS20 devices (sensors/actuators). Incoming sensor events are converted to context events in the integration layer and are published on the universAAL context bus. 
+
+==Requirements==
+* '''RC5_R2''' ''Interoperability with AAL-hardware'': Interaction devices, displays and sensors are integral parts of an AAL-environment. The reference architecture shall specify how different hardware protocols can be integrated.
+* '''RC5_TR2''''' A mechanism for integration of different hardware communication protocols'': A mechanism for integration of different hardware communication protocols shall be defined.
+
+==Design decisions==
+
+===Layer Structure===
+The FS20 integration uses a two layer design comparable to the KNX section [http://forge.universaal.org/wiki/KNX_Integration#Avoid_the_Abstraction_layer KNX_Integration#Avoid_the_Abstraction_layer]. 
+
+Contrary to the OSGi DAS all FS20 devices are registered in the access layer via a service registration to OSGi. The exporter bundle in the integration layer notices the OSGi ServiceEvents and handles them.
+
+===List of components===
+'''lddi.fs20.exporter (Integration Layer)''': Notice OSGi ServiceEvent and exports them to universAAL middleware.
+
+'''lddi.fs20.connector (Access Layer)''': Manages virtual FS20 devices in the Access Layer and registers them as OSGi Services.
+
+==Artifact#1 FS20 Connector==
+
+===Black box description===
+Establishes connection to the physical FS20 USB (ELV FHZ 1000) gateway and registers all FS20 devices as OSGi Services.
+
+This implementation provides an integration of the FS20 protocol. In order to use the implementation you have use FS20 devices. The current implementation relies on the FHZ1000PCManager device (see [http://tinyurl.com/438b272]) to connect to a FS20 network. This device must be connected to the server running this implementation via USB. FHZ1000PC acts as a gateway into the FS20 network.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''FS20 connector''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.lddi / lddi.fs20.connector
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.lddi/lddi.fs20.connector/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.connector/''<svn>''/lddi/trunk/lddi.fs20/lddi.fs20.connector]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.connector ''<ci-lddi>''/org.universAAL.lddi$lddi.fs20.connector]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.connector/apidocs/index.html ''<ci-lddi>''/site/lddi.fs20.connector/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.connector ''<maven-release-lddi>''/lddi.fs20.connector]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.connector ''<maven-snapshots-lddi>''/lddi.fs20.connector]
+|-
+|}
+
+===Requirements===
+* See this building block requirements. 
+
+===Features===
+* Establishes connection to the physical FS20 USB gateway. (ELV FHZ 1000)
+* Over this channel sensor messages from/to the FS20 gateway are received and sent.
+* Imports all devices from property files located in "rundir/confadmin/fs20"
+* Registers all devices as OSGi Services
+
+===Design decisions & specification===
+A thread is created which starts listener. Incoming messages are decoded and sent to the proper device from the deviceList (identified by HouseCode and DeviceCode) if there is any.
+
+The FHZ1000PCManager bundle relies on a DLL (JD2XX.dll) that has to be put into the folder where the OSGi-framework is executed. This DLL is only working for AMD64-bit Windows. There is also another DLL for 32-bit Windows (JD2XX32bit.dll). To switch to 32-bit simply change the filename to JD2XX.dll and use it instead of the other one.
+
+===Implementation===
+====Work division====
+* Lead: IGD
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Implement tests.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Implement FS20 command to send FS20 messages from the OSGi console.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Import FS20 devices from property files and register them as OSGi Services
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+|}
+
+===Test cases===
+* Communication to FS20 devices over the network: send and receive FS20 message to/from an actuator.
+
+==Artifact#6 FS20 Exporter==
+===Black box description===
+Hardware exporter of FS20 devices for the universAAL middleware.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''FS20 Exporter''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.lddi / lddi.fs20.exporter
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.lddi/lddi.fs20.exporter/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.exporter/''<svn>''/lddi/trunk/lddi.fs20/lddi.fs20.exporter]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.exporter ''<ci-lddi>''/org.universAAL.lddi$lddi.fs20.exporter]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.exporter/apidocs/index.html ''<ci-lddi>''/site/lddi.fs20.exporter/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.exporter ''<maven-release-lddi>''/lddi.fs20.exporter]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.exporter ''<maven-snapshots-lddi>''/lddi.fs20.exporter]
+|}
+
+===Requirements===
+* See this building block requirements.
+
+===Features===
+* Handles universAAL service requests 
+* Sends context events for incoming sensor events to the universAAL context bus.
+* Provides services on the universAAL service bus for querying device list and details.
+
+===Design decisions & specification===
+Matchmaking between FS20 services in OSGi registry and the universAAL middleware is done by URIs. The devices are exported to the universAAL middleware buses using the ActivityHub Ontology and the Device Ontology. Service profiles are registered on the service bus to provide access to device information. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
+
+This artifact is directly linked to universAAL middleware artifacts.
+
+===Implementation===
+====Work division====
+* Lead: IGD
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+| Implementation of OSGi matchmaking
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Implement event forwarding from FS20 device to universAAL context bus
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M32
+| Implement universAAL service profiles for querying device list and details
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+|}
+
+===Test cases===
+
+== Chapters ==
+*[[Home|Introduction to the Local Device Discovery and Integration EG]]
+*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
+*[[KNX_Integration|Integration of KNX]]
+*[[ZigBee_Integration|Integration of ZigBee]]
+*[[Continua_Integration|Integration of Bluetooth]]
+*[[FS20_Integration|Integration of FS20]]

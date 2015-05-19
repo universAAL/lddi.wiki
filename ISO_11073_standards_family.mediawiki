@@ -1,0 +1,250 @@
+== ISO/IEEE 11073 Personal Health Devices ==
+Benefits:
+* '''open standard''' for integration of personal health devices (including home automation components) from '''various vendors''' 
+* enables '''interoperability''' on the level of ISO 11073 communication between Agents and Managers 
+* provides a '''Domain Information Model''' for Independent Living Activity Hub (home automation sensors)
+* enables '''plug-and-play connection of standard conform devices''' which have an according Agent integrated (e.g. blood pressure device or weight scale) to AAL middleware platforms containing a Manager component
+
+Continua Health Alliance has selected the ISO/IEEE Std 11073-20601 Personal Health Device Communication protocol for the optimized exchange of information in the PAN (Person Area Network) and LAN (Local Area Network) Interface. The Continua Design Guidelines (version October 1, 2010) give detailed instructions how the standard should be applied for selected devices through different communication channels (Bluetooth, USB and ZigBee).
+
+''Note: The scope of LAN (also named Sensor-LAN) is a house or building where else PAN is a certain range around a person.'' 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Continua-standards.png|400px|thumb|center|Continua Interfaces & Standards]]
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Continua-device-interface.png|400px|thumb|center|Continua Connectivity Standards]]
+
+
+ISO/IEEE 11073 standards enable communication between medical devices and external computer systems. The primary goals are to: 
+* provide real-time plug-and-play interoperability for patient-connected medical devices 
+* facilitate the efficient exchange of vital signs and medical device data 
+
+To accomplish these goals the standards family gives specifications for: 
+* Data acquisition and context information 
+* Communication systems (enable real-time communication) 
+* and archiving of data 
+
+Personal health devices are frequently battery powered, mobile devices, using a wireless communication link. Therefore, energy efficiency is another important aspect.
+
+== Basic components ==
+The overall ISO/IEEE 11073 system model is divided into three principal components:
+* Domain Information Model (DIM) - characterizes information from an agent as a set of objects
+* Communication Model - between agents (devices) and managers
+* Service Model - provides data access primitives that are sent between the agent and manager to exchange data from the DIM (Get, Set, Action, and Event Report)
+
+A agent-manager connection is always a point-to-point connection. The dynamic behaviors of agents and managers are defined by a connection state machine on each side. Moreover error conditions and operating procedures are defined. Another function of the communication model is to convert the abstract data modeling (abstract syntax) used in the DIM into a transfer syntax, for example, to binary messages using medical device encoding rules (MDER), that are sent using the communication model.
+
+These three models work together to represent data, define data access and command methodologies, and communicate the data from an agent to a manager. A basic specification for all of these components is the Nomenclature where specific codes are defined for every relevant piece of information.
+
+The 11073 standars family is independent of transport channels. Practical guidelines how to use different transport channels (USB, Bluetooth, ZigBee) are given in the "Continua Design Guidelines 2010" from the Continua Health Alliance.
+
+== Standards overview ==
+The ISO/IEEE 11073 family of standards is an expandable collection of normative references and device-specific specifications. The relevant core standards are: 
+* 11073-10101:2004(E) Health informatics - Point-of-care medical device communication - Part 10101: Nomenclature 
+* 11073-10201:2004(E) Health informatics - Point-of-care medical device communication - Part 10201: Domain information model 
+* 11073-20101:2004(E) Health informatics - Point-of-care medical device communication - Part 20101: Application profile - Base standard 
+* 11073-30200:2004 Health informatics - Point-of-care medical device communication - Part 30200: Transport profile - Cable connected 
+
+The standards are based on an object-oriented systems management paradigm. Data (measurement, state, and so on) are modeled in the form of information objects that are accessed and manipulated using an object access service protocol.
+
+This standards are based on many ISO standards (medical and non-medical), e.g. the ISO/OSI layer model and the manager-agent communication model.
+
+Based on these core standards a specification of an Optimized Exchange Protocol is given in Part 20601, on top of which, several device specifications were released and are currently under development for various devices of the target domains of this standards family.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/ISO_11073_Personal_Health_Devices_Framework.png|350px|thumb|center|Personal Health Devices Framework]]
+
+In the next chapters a short introduction of the core parts of the standards family is given.
+
+== Nomenclature ==
+Nomenclature codes are defined for every item in the object-oriented Domain Information Model (DIM). The definition consists of terms (systematic names), descriptions, and codes for all objects of the DIM, i.e. for object classes, attributes, attribute groups, notifications and actions/methods. The nomenclature is primarily intended to be used in data messages exchanged between involved systems/devices. The nomenclature is specified in Part 10101 of the standards family.
+
+In addition to DIM objects, nomenclature codes are specified for the following target directories: medical devices and device systems, units of measurements, metrics (measurements and enumerations), body sites (i.e., specifications for measurement locations) and alerts.
+
+Nomenclature and DIM are basic definitions used by all other parts in the 11073 standards family. They build a common data dictionary which is the prerequisite for interoperability of medical devices and device systems.
+
+Examples of nomenclature codes: (written in C language)
+<small><b><span style="font-family:serif;">
+{| style="background-color:#ffffcc;"
+|#define MDC_TERM       
+|<Term Code>  
+|/*<AutoCode>*/
+|
+|-
+|#define MDC_ATTR_LOCALIZN  
+|2359       
+|/* 10 */       
+|(attribute localization)
+|-
+|#define MDC_DEV_MDS        
+|4097       
+|/* 4960 */     
+|(medical device)
+|-
+|#define MDC_DEV_CHAN   
+|4099       
+|/* 5225 */     
+|(medical device channel)
+|}
+</span></b></small>
+
+
+== Domain Information Model ==
+The DIM is an object-oriented model that consists of objects, their attributes, and their methods, which are abstractions of real-world entities in the domain of medical devices.
+Objects are considered managed objects which can be accessed by management services provided by the common medical device information service element (CMDISE).
+The set of object instances available on any medical device forms the medical data information base (MDIB).
+The MDIB is a structured collection of managed objects representing information provided by a particular device.
+For example, an agent device has several objects and attributes that represent information and status for the device.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/MDIB-figure.png|200px|thumb|center|MDIB in communicating systems]]
+
+The target domain is subdivided into different packages, and this subdivision permits the organization of the model into smaller packages.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/DIM-Packages.png|400px|thumb|center|Packages of the DIM]]
+
+Main packages and example objects: 
+* '''Medical''' package consist or virtual medical device(s) (hardware or even pure software). Other objects: Channel, Metric …
+* '''Alert''' package deals with patient condition and/or technical conditions. The level of alarms range from simple context-free alarm up to system alarm processes. 
+* '''System''' package represents medical device system(s) (MDS) ranging from sim-ple MDS up to composite multi MDS. The MDS is the top-level object in the de-vice's MDIB and represents the device itself. 
+* '''Control''' package contains objects that allow remote measurement control and device control 
+* '''Extended Services''' package consists of Scanner objects (e.g. Context Scanner, Alert Scanner). A Scanner is an observer object that collects values of certain at-tributes/objects. Scanner objects can send notification event reports. 
+* '''Communication''' package contains a Communication Controller object which holds information about the device interface (e.g. logical or physical ports) 
+* '''Archival''' package deals with biosignals, status, and context information (e.g. how long and when a measurement took place together with the measured data). 
+* '''Patient''' package deals with patient-related information but is not a complete pa-tient record. Other standards must be used therefore.
+
+The DIM is specified in Part 10201 of the standards family.
+
+== Communication Model ==
+Finite state machines (FSM) are used to synchronize the operational behavior of manager systems and agent systems. It defines processes and states during pairing an agent (e.g. sensor device) with a manager device. Both systems step through certain processes (connection, association, and configuration) and reach a coordinated operating state. After pairing and configuration, medical data are exchanged using services.
+
+== Service Model ==
+During pairing process the manager obtains the whole object structure (MDIB - medical data information base) from an agent and stores it as a mirror-MDIB. The MDIB is only accessible using services. 
+Services: 
+* '''Event Report service''' is initiated by an agent system (e.g. from a context or op-erating scanner object) 
+* '''Get service''' is used to obtain specific attribute values or a list of all attribute val-ues from managed objects in the agent (e.g. device serial number) 
+* '''Set service''' is used to modify specific attributes in the agent MDIB (e.g. set cur-rent date and time in a device) 
+* '''Action service''' is used to invoke a predefined method of agent objects (e.g. start calibration procedure) 
+* '''Create service''' is used to dynamically create an instance of an object in the agent MDIB (e.g. a scanner object for numerical measurement data which can send event reports) 
+* '''Delete service''' is used to dynamically delete specific instances in the agent MDIB 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Agent-Manager_communication_architecture.png|400px|thumb|center|Agent-Manager communication architecture]]
+
+For example, manager devices communicate with agent device objects typically through ''GET'' and ''SET'' services, where else information, such as measurements, is sent from agent data objects to the manager device using ''event reports''.
+The services are mapped to messages exchanged between Agent and Manager. Message format and contents are defined in Part 20101 (Application Profiles – Base standard).
+The local access to the MDIB from system application processes is not defined in the standard.
+
+Communication and Service Model are specified in Part 10201 of the standards family.
+
+== Optimized Exchange Protocol ==
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Standard-Layers.png|280px|thumb|right|Standards layout]]
+
+Part 20601 (Optimized Exchange Protocol) of the standards family is a summary and partly rework of the 10xxx Parts introduced above. A comprehensive description of important elements is given in the Annex, as well as many examples on several layers (from hex-encoded messages to agent/manager state machines). Therefore this document is a good starting point for developers to get familiar with the ISO 11073 family of standards.
+
+On top of the exchange protocol, device specializations describe specific details of the particular agent (e.g., blood pressure monitor, weighing scale, or pedometer).
+
+Transport protocols are specified in the 11073-30xxx series (e.g. Part 30200: Transport profile – cable connected, and Part 30300: Transport profile — Infrared wireless).
+The 11073 standars family is independent of transport channels. Practical guidelines how to use different transport channels (USB, Bluetooth, ZigBee) are given in the "Continua Design Guidelines 2010" from the Continua Health Alliance.
+
+The communication path between agent and manager is assumed to be a logical point-to-point connection. Generally, an agent communicates with a single manager at any point in time. A manager may communicate with multiple agents simultaneously using separate point-to-point connections.
+
+The Optimized Exchange Protocol consists of two aspects:
+* Application Layer Services (connection management and reliable transfer btw. agent and manager)
+* Data Exchange Protocol (commands, data format, and overall protocol)
+
+An extensive set of ASN.1 data types is specified (common, attribute, action related, and protocol frame). Furthermore detailed state machines for agent and manager are specified based on the state machine concept defined in Part 10201.
+
+
+== Independent Living Activity Hub ==
+In Part 10471 of the standards family the ''Independent Living Activity Hub'' is specified, being a specific agent type.
+A common core of communication functionality between personal telehealth devices (independent living activity hub is an agent) and managers (e.g. cell phones, personal computers, personal health appliances, set top boxes) is defined.
+
+Example use case (from the AAL domain):
+
+''“The Living Hub should determine when a person’s activities/behaviors have deviated significantly from what is normal for them such that relevant parties can be notified.”''
+
+Typical home automation use cases are not in the focus of this standard.
+
+Independent living activity hubs are defined as devices which:
+* '''communicate with simple''' situation monitors (so called binary '''sensors''')
+* '''aggregate and normalize information''' received from sensors
+* and '''provide''' this normalized '''information to''' one or more '''managers'''
+
+It is the responsibility of the independent living activity hub agent to manage sensors. Management of the sensors is likely to be within the proprietary purview of the agent both because there is no acceptable existing industry standard and the desire to integrate existing legacy solutions (proprietary sensor networks). 
+
+Extensions of the domain model are welcome to the authors of the standard, e.g. by including vendor-specific data types and attributes, following the guidelines of this standard. (There are preserved areas in the nomenclature code partitions for extensions)
+Therefore, the communication between sensors and agent is not concerned in this standard.
+
+An agent can have a significant number of sensors, or just one.
+The following table shows all (binary) sensor types and their attributes defined in the specification:
+
+{|style="border-collapse: collapse; border-width: 2px; border-style: solid;"
+|+ align="bottom" |''Sensors and attributes of the Independent Living Activity Hub''
+|-
+!style="border-style: solid; border-width: 1px"| Sensors
+!style="border-style: solid; border-width: 1px"| Values
+|-
+|style="border-style: solid; border-width: 1px"| Fall sensor
+|style="border-style: solid; border-width: 1px"| fall-detected
+|-
+|style="border-style: solid; border-width: 1px"| PERS sensor (panic button)
+|style="border-style: solid; border-width: 1px"| pers-activated
+|-
+|style="border-style: solid; border-width: 1px"| Environmental sensors (Smoke, CO, Water, Gas)
+|style="border-style: solid; border-width: 1px"| condition-detected
+|-
+|style="border-style: solid; border-width: 1px"| Motion sensor
+|style="border-style: solid; border-width: 1px"| motion-detected; motion-detected-delayed; tamper-detected
+|-
+|style="border-style: solid; border-width: 1px"| Property exit sensor
+|style="border-style: solid; border-width: 1px"| occupant-exit-property; exit-door-left-open
+|-
+|style="border-style: solid; border-width: 1px"| Enuresis sensor
+|style="border-style: solid; border-width: 1px"| enuresis-detected
+|-
+|style="border-style: solid; border-width: 1px"| Contact closure sensor
+|style="border-style: solid; border-width: 1px"| contact-opened; contact-closed
+|-
+|style="border-style: solid; border-width: 1px"| Usage sensor (e.g., bed, chair)
+|style="border-style: solid; border-width: 1px"| usage-started; usage-ended; expected-use-start-violation; expected-use-stop-violation; absence-violation
+|-
+|style="border-style: solid; border-width: 1px"| Switch use sensor
+|style="border-style: solid; border-width: 1px"| switch-on; switch-off
+|-
+|style="border-style: solid; border-width: 1px"| Simple medication dispenser
+|style="border-style: solid; border-width: 1px"| dosage-taken; dosage-missed
+|-
+|style="border-style: solid; border-width: 1px"| Temperature sensor
+|style="border-style: solid; border-width: 1px"| high-temperature-detected; low-temperature-detected; rate-of-change-too-fast
+|}
+
+Most of the specified sensors are similar to typical home automation sensors and are therefore mainly related to a location, not to a person (e.g., Environmental sensors, Property exit sensor, Contact closure, and so on); although, few sensor types could be accomplished by both person related and location related sensors (e.g., fall sensor). 
+Therefore, so called telehealth devices rather belong to a space surrounding the person (e.g., house, flat, resident, unit, room) in the scope of the Aging Independently domain.
+
+In the Aging Independently partition nomenclature codes are defined for the following clusters:
+* Location
+* general location  (e.g., resident, local unit)
+* Rooms     (e.g., bedroom, living room, kitchen)
+* Doors     (e.g., front door, back door, fridge door)
+* Appliances    (e.g., kettle, TV, stove, microwave)
+* Usage     (e.g., bed, chair, sofa)
+
+For each cluster there are ranges foreseen for future expansion.
+
+Examples:
+<small><b><span style="font-family:serif;">
+{| style="background-color:#ffffcc;"
+|MDC_AI_TYPE_SENSOR_FALL        
+|1  
+|-
+|MDC_AI_LOCATION_BEDROOM            
+|3072
+|-
+|MDC_AI_APPLIANCE_KETTLE
+|7168
+|-
+|MDC_AI_LOCATION_FRONTDOOR
+|9216       
+|-
+|MDC_AI_LOCATION_CHAIR
+|11328
+|}
+</span></b></small>

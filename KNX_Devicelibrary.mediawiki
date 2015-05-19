@@ -1,0 +1,29 @@
+[[KNX_Integration|<< Back to LDDI KNX-Integration page]]
+
+
+
+Provides class models, utils and interfaces for KNX development.
+
+'''KnxEncoder''' provides methods to encode and decode KNX telegrams.
+
+'''KnxDevice''' and '''KnxDriver''' are abstract classes which provide functionality for device-driver matchmaking in the OSGi framework.
+
+The devicecategory package provides a set of interfaces of KNX device categories (for OSGi DAS match-making) with specific rules needed for the communication between OSGi KNX device services and OSGi KNX driver services for all KNX Datapoint Types. (e.g. KnxDpt1, KnxDpt2,...)
+
+== Example: class relationships for KNX datapoint type 1 ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.example.dpt1.png|center]]
+
+== Diagram devicecategory package ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.devicecategory.png|center]]
+
+== Diagram devicedriver package ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.devicedriver.png|center]]
+
+== Diagram devicemodel package ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.devicemodel.png|center]]
+
+== Diagram networkdriver package ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.networkdriver.png|center]]
+
+== Diagram utils package ==
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/lddi.knx.library.utils.png|center]]
