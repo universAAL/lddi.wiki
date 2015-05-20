@@ -1,14 +1,14 @@
 <span style="font-size: small">
-[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+[[General Design Decisions from Consolidation Process|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
-[[General_Design_Decisions_from_Consolidation_Process|2]]
-[[KNX_Integration|3]]
+[[General Design Decisions from Consolidation Process|2]]
+[[KNX Integration|3]]
 ['''4''']
-[[Continua_Integration|5]] 
-[[FS20_Integration|6]]
+[[Continua Integration|5]] 
+[[FS20 Integration|6]]
 | </span> <span style="font-size: small"> 
-[[ZigBee_Integration|next >>]]</span>
+[[ZigBee Integration|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p>
 
@@ -331,8 +331,8 @@ A thread is created which starts listening to ZB4O devices announce. Incoming me
 == Chapters ==
 
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[KNX_Integration|Integration of KNX]]
-*[[ZigBee_Integration|Integration of ZigBee]]
-*[[Continua_Integration|Integration of Bluetooth]]
-*[[FS20_Integration|Integration of FS20]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[KNX Integration|Integration of KNX]]
+*[[ZigBee Integration|Integration of ZigBee]]
+*[[Continua Integration|Integration of Bluetooth]]
+*[[FS20 Integration|Integration of FS20]]

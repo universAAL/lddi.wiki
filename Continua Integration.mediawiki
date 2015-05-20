@@ -1,14 +1,14 @@
 <span style="font-size: small">
-[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+[[General Design Decisions from Consolidation Process|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
-[[General_Design_Decisions_from_Consolidation_Process|2]]
-[[KNX_Integration|3]]
-[[ZigBee_Integration|4]]
+[[General Design Decisions from Consolidation Process|2]]
+[[KNX Integration|3]]
+[[ZigBee Integration|4]]
 ['''5''']
-[[FS20_Integration|6]]
+[[FS20 Integration|6]]
 | </span> <span style="font-size: small"> 
-[[ZigBee_Integration|next >>]]</span>
+[[ZigBee Integration|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p>
 
@@ -92,21 +92,21 @@ The first component should be ad-hoc developed for Windows and GNU/Linux OS beca
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI4.png|350px|center|Continua and universAAL integration global strategy]]
 
 ===List of components===
-[[Continua_Integration#Component_1:_Windows_OS_HDP_manager| '''Windows OS HDP manager (Native library for Windows)''']]: Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications.
+[[Continua Integration#Component 1: Windows OS HDP manager| '''Windows OS HDP manager (Native library for Windows)''']]: Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications.
 
-[[Continua_Integration#Component_2:_GNU.2FLinux_OS_HDP_manager| '''GNU/Linux OS HDP manager (Native library for GNU/Linux)''']]: Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
+[[Continua Integration#Component 2: GNU.2FLinux OS HDP manager| '''GNU/Linux OS HDP manager (Native library for GNU/Linux)''']]: Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
 
-[[Continua_Integration#Component_3:_ISO.2FIEEE_11073_standard_implementation| '''ISO/IEEE 11073 standard implementation''']]: ISO/IEEE 11073 state machine and flow of information exchange.
+[[Continua Integration#Component_3:_ISO.2FIEEE_11073_standard_implementation| '''ISO/IEEE 11073 standard implementation''']]: ISO/IEEE 11073 state machine and flow of information exchange.
 
-[[Continua_Integration#Component_4:_Continua_Health_Manager_universAAL_service| '''Continua Health Manager universAAL service (universAAL service)''']]: provide Continua Health manager services to any other universAAL service.
+[[Continua Integration#Component 4: Continua Health Manager universAAL service| '''Continua Health Manager universAAL service (universAAL service)''']]: provide Continua Health manager services to any other universAAL service.
 
-[[Continua_Integration#Component_5:_Continua_Health_Manager_universAAL_caller| '''Continua Health Manager universAAL caller  (universAAL service)''']]: caller to request Continua Health Alliance manager services execution.
+[[Continua Integration#Component 5: Continua Health Manager universAAL caller| '''Continua Health Manager universAAL caller  (universAAL service)''']]: caller to request Continua Health Alliance manager services execution.
 
-[[Continua_Integration#Component_6:_Continua_Health_Manager_universAAL_subscriber| '''Continua Health Manager universAAL subscriber  (universAAL service)''']]: subscriber test to receive Continua Health Alliance manager events. 
+[[Continua Integration#Component 6: Continua Health Manager universAAL subscriber| '''Continua Health Manager universAAL subscriber  (universAAL service)''']]: subscriber test to receive Continua Health Alliance manager events. 
 
-[[Continua_Integration#Component_7:_Continua_Health_Manager_universAAL_server_for_Windows_7_OS| '''universAAL Continua Manager Server (Sample for Windows)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
+[[Continua Integration#Component 7: Continua Health Manager universAAL server for Windows 7 OS| '''universAAL Continua Manager Server (Sample for Windows)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
 
-[[Continua_Integration#Component_8:_Continua_Health_Manager_universAAL_server_for_Ubuntu_OS| '''universAAL Continua Manager Server (Sample for Unix)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
+[[Continua Integration#Component 8: Continua Health Manager universAAL server for Ubuntu OS| '''universAAL Continua Manager Server (Sample for Unix)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
 
 == Component 1: Windows OS HDP manager ==
 
@@ -567,8 +567,8 @@ This bundle has been developed from scratch.
 == Chapters ==
 
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[KNX_Integration|Integration of KNX]]
-*[[ZigBee_Integration|Integration of ZigBee]]
-*[[Continua_Integration|Integration of Bluetooth]]
-*[[FS20_Integration|Integration of FS20]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[KNX Integration|Integration of KNX]]
+*[[ZigBee Integration|Integration of ZigBee]]
+*[[Continua Integration|Integration of Bluetooth]]
+*[[FS20 Integration|Integration of FS20]]

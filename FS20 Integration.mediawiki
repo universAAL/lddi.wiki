@@ -1,14 +1,14 @@
 <span style="font-size: small">
-[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+[[General Design Decisions from Consolidation Process|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
-[[General_Design_Decisions_from_Consolidation_Process|2]]
-[[KNX_Integration|3]]
-[[ZigBee_Integration|4]]
-[[Continua_Integration|5]] 
+[[General Design Decisions from Consolidation Process|2]]
+[[KNX Integration|3]]
+[[ZigBee Integration|4]]
+[[Continua Integration|5]] 
 ['''6''']
 | </span> <span style="font-size: small"> 
-[[ZigBee_Integration|next >>]]</span>
+[[ZigBee Integration|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p>
 
@@ -29,7 +29,7 @@ This bundle suite provides interaction facilities with FS20 sensor and actuators
 ==Design decisions==
 
 ===Layer Structure===
-The FS20 integration uses a two layer design comparable to the KNX section [http://forge.universaal.org/wiki/KNX_Integration#Avoid_the_Abstraction_layer KNX_Integration#Avoid_the_Abstraction_layer]. 
+The FS20 integration uses a two layer design comparable to the KNX section [http://forge.universaal.org/wiki/KNX Integration#Avoid_the_Abstraction_layer KNX Integration#Avoid_the_Abstraction_layer]. 
 
 Contrary to the OSGi DAS all FS20 devices are registered in the access layer via a service registration to OSGi. The exporter bundle in the integration layer notices the OSGi ServiceEvents and handles them.
 
@@ -184,8 +184,8 @@ This artifact is directly linked to universAAL middleware artifacts.
 
 == Chapters ==
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[KNX_Integration|Integration of KNX]]
-*[[ZigBee_Integration|Integration of ZigBee]]
-*[[Continua_Integration|Integration of Bluetooth]]
-*[[FS20_Integration|Integration of FS20]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[KNX Integration|Integration of KNX]]
+*[[ZigBee Integration|Integration of ZigBee]]
+*[[Continua Integration|Integration of Bluetooth]]
+*[[FS20 Integration|Integration of FS20]]

@@ -1,4 +1,4 @@
-[[KNX_Integration|<< Back to LDDI KNX-Integration page]]
+[[KNX Integration|<< Back to LDDI KNX-Integration page]]
 
 
 There are 2 ways of connecting the KNX/IP gateway:

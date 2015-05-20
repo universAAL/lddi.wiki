@@ -2,13 +2,13 @@
 << prev 
 </span> <span style="font-size: medium"> | 
 ['''1'''] 
-[[General_Design_Decisions_from_Consolidation_Process|2]] 
-[[KNX_Integration|3]]
-[[ZigBee_Integration|4]]
-[[Continua_Integration|5]] 
-[[FS20_Integration|6]]
+[[General Design Decisions from Consolidation Process|2]] 
+[[KNX Integration|3]]
+[[ZigBee Integration|4]]
+[[Continua Integration|5]] 
+[[FS20 Integration|6]]
 | </span> <span style="font-size: small"> 
-[[General_Design_Decisions_from_Consolidation_Process|next >>]]</span>
+[[General Design Decisions from Consolidation Process|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p> 
 
@@ -103,11 +103,11 @@ The abstraction is realized mainly with the definition of a universAAL ontology 
 == Chapters ==
 
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[KNX_Integration|Integration of KNX]]
-*[[ZigBee_Integration|Integration of ZigBee]]
-*[[Continua_Integration|Integration of Bluetooth]]
-*[[FS20_Integration|Integration of FS20]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[KNX Integration|Integration of KNX]]
+*[[ZigBee Integration|Integration of ZigBee]]
+*[[Continua Integration|Integration of Bluetooth]]
+*[[FS20 Integration|Integration of FS20]]
 <!--
 OLD:
-*[[Development_agenda_in_universAAL|Development agenda in universAAL]]-->
+*[[Development agenda in universAAL|Development agenda in universAAL]]-->

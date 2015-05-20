@@ -1,8 +1,8 @@
 <span style="font-size: small">
-[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+[[General Design Decisions from Consolidation Process|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
-[[General_Design_Decisions_from_Consolidation_Process|2]]
+[[General Design Decisions from Consolidation Process|2]]
 ['''3''']
 | </span> <span style="font-size: small"> 
 [[Home|next >>]]</span>
@@ -77,10 +77,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_Networkdriver
+| http://forge.universaal.org/wiki/KNX Networkdriver
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_Networkdriver
+| http://forge.universaal.org/wiki/KNX Networkdriver
 |-
 |}
 
@@ -113,10 +113,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_Devicemanager
+| http://forge.universaal.org/wiki/KNX Devicemanager
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_Devicemanager
+| http://forge.universaal.org/wiki/KNX Devicemanager
 |-
 |}
 
@@ -150,10 +150,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_Devicelibrary
+| http://forge.universaal.org/wiki/KNX Devicelibrary
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_Devicelibrary
+| http://forge.universaal.org/wiki/KNX Devicelibrary
 |-
 |}
 
@@ -187,10 +187,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_DPT1_Refinementdriver_ISO11073
+| http://forge.universaal.org/wiki/KNX DPT1 Refinementdriver ISO11073
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_DPT1_Refinementdriver_ISO11073
+| http://forge.universaal.org/wiki/KNX DPT1 Refinementdriver ISO11073
 |-
 |}
 
@@ -223,10 +223,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_ISO11073_Library
+| http://forge.universaal.org/wiki/KNX ISO11073 Library
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_ISO11073_Library
+| http://forge.universaal.org/wiki/KNX ISO11073 Library
 |-
 |}
 
@@ -259,10 +259,10 @@ This is the bundle suite for interaction with KNX sensor networks. The suite inc
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
-| http://forge.universaal.org/wiki/KNX_ActivityHub_Exporter
+| http://forge.universaal.org/wiki/KNX ActivityHub Exporter
 |-
 | class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
-| http://forge.universaal.org/wiki/KNX_ActivityHub_Exporter
+| http://forge.universaal.org/wiki/KNX ActivityHub Exporter
 |-
 |}
 
@@ -336,17 +336,17 @@ Components in terms of Maven artifacts/OSGi bundles. Not all components are boun
 All maven components have Group Id: org.universAAL.lddi
 
 ==== List of components ====
-[[KNX_Networkdriver|'''lddi.knx.networkdriver (Access Layer)''']]: Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
+[[KNX Networkdriver|'''lddi.knx.networkdriver (Access Layer)''']]: Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
 
-[[KNX_Devicemanager| '''lddi.knx.devicemanager (Access Layer)''']]: Manages virtual KNX devices in the Access Layer.
+[[KNX Devicemanager| '''lddi.knx.devicemanager (Access Layer)''']]: Manages virtual KNX devices in the Access Layer.
 
-[[KNX_Devicelibrary| '''lddi.knx.devicelibrary (used by components in the Access and Abstraction Layer)''']]: Provides class models, utils and interfaces for KNX development.
+[[KNX Devicelibrary| '''lddi.knx.devicelibrary (used by components in the Access and Abstraction Layer)''']]: Provides class models, utils and interfaces for KNX development.
 
-[[KNX_DPT1_Refinementdriver_ISO11073| '''lddi.knx.dpt1refinementdriver.iso11073 (Abstraction Layer)''']]: Refinemend of KNX device (datapoint type 1.*) to ActivityHub device.
+[[KNX DPT1 Refinementdriver ISO11073| '''lddi.knx.dpt1refinementdriver.iso11073 (Abstraction Layer)''']]: Refinemend of KNX device (datapoint type 1.*) to ActivityHub device.
 
-[[KNX_ISO11073_Library| '''lddi.iso11073.library (used by components in the Abstraction and Integration Layer)''']]: ISO11073-10471 device model, and interfaces (API definition).
+[[KNX ISO11073 Library| '''lddi.iso11073.library (used by components in the Abstraction and Integration Layer)''']]: ISO11073-10471 device model, and interfaces (API definition).
 
-[[KNX_ActivityHub_Exporter| '''lddi.hw.exporter.activityhub (Integration Layer)''']]: Implements OSGi drivers for all ActivityHub devices (ISO 11073-10471).
+[[KNX ActivityHub Exporter| '''lddi.hw.exporter.activityhub (Integration Layer)''']]: Implements OSGi drivers for all ActivityHub devices (ISO 11073-10471).
 
 ==== Initial implementation from selected input projects ====
 As GPL and LGPL is not compatible with Apache License we try to avoid any software under these licenses as far as possible (e.g. Calimero KNX Library).
@@ -411,7 +411,7 @@ There was no KNX related code from other input projects available.
 == Integration of ISO/IEEE 11073 standard ==
 Continua Health Alliance has selected the ISO/IEEE Std 11073-20601 Personal Health Device Communication protocol for the optimized exchange of information in the PAN (Person Area Network) and LAN (Local Area Network) Interface, respectively between personal devices (e.g., sensors) and application hosting devices (e.g., computer, smartphone). The Continua Design Guidelines (version October 1, 2010) give detailed instructions how the standard should be applied for selected devices through different communication channels (Bluetooth, USB and ZigBee). 
 
-A detailed description of the relevant standard documents can be found here [[ISO_11073_standards_family]]
+A detailed description of the relevant standard documents can be found here [[ISO 11073 standards family]]
 
 Based on these specifications the following design concepts have been developed.
 
@@ -1032,5 +1032,5 @@ The following table reports the development agenda for the LDDI expert group:
 == Chapters ==
 
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[Development_agenda_in_universAAL|Development agenda in universAAL]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[Development agenda in universAAL|Development agenda in universAAL]]

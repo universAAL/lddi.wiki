@@ -1,14 +1,14 @@
 <span style="font-size: small">
-[[General_Design_Decisions_from_Consolidation_Process|<< prev]] 
+[[General Design Decisions from Consolidation Process|<< prev]] 
 </span> <span style="font-size: medium"> | 
 [[Home|1]]
-[[General_Design_Decisions_from_Consolidation_Process|2]]
+[[General Design Decisions from Consolidation Process|2]]
 ['''3''']
-[[ZigBee_Integration|4]]
-[[Bluetooth_Integration|5]] 
-[[FS20_Integration|6]]
+[[ZigBee Integration|4]]
+[[Bluetooth Integration|5]] 
+[[FS20 Integration|6]]
 | </span> <span style="font-size: small"> 
-[[ZigBee_Integration|next >>]]</span>
+[[ZigBee Integration|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p>
 
@@ -74,29 +74,29 @@ There is also an alternative for developers who don't want to use another abstra
 Not all components are bound to the universAAL middleware. In fact, only the exporter artifacts interface the universAAL middleware and have dependencies to universAAL middleware artifacts.
 
 ===List of components===
-[[KNX_Integration#Artifact.237_KNX_Exporter| '''lddi.knx.exporter (Integration Layer)''']]: Implements OSGi drivers for KNX devices and exports them to universAAL middleware.
+[[KNX Integration#Artifact.237_KNX_Exporter| '''lddi.knx.exporter (Integration Layer)''']]: Implements OSGi drivers for KNX devices and exports them to universAAL middleware.
 
-[[KNX_Integration#Artifact.236_Hardware_Exporter_ActivityHub| '''lddi.exporter.activityhub (Integration Layer)''']]: Implements OSGi drivers for all ActivityHub devices and exports them to universAAL middleware.
+[[KNX Integration#Artifact.236 Hardware Exporter ActivityHub| '''lddi.exporter.activityhub (Integration Layer)''']]: Implements OSGi drivers for all ActivityHub devices and exports them to universAAL middleware.
 
-[[KNX_Integration#Artifact.235_ISO_11073_Library| '''lddi.iso11073.library (used by components in the Abstraction and Integration Layer)''']]: ISO11073-10471 device model, and interfaces (API definition).
+[[KNX Integration#Artifact.235 ISO 11073 Library| '''lddi.iso11073.library (used by components in the Abstraction and Integration Layer)''']]: ISO11073-10471 device model, and interfaces (API definition).
 
-[[KNX_Integration#Artifact.234_KNX_Datapoint1_Refinement_Driver_ISO_11073| '''lddi.knx.dpt1refinementdriver.iso11073 (Abstraction Layer)''']]: Refinemend of KNX device (datapoint type 1.*) to ActivityHub device.
+[[KNX Integration#Artifact.234 KNX Datapoint1 Refinement Driver ISO 11073| '''lddi.knx.dpt1refinementdriver.iso11073 (Abstraction Layer)''']]: Refinemend of KNX device (datapoint type 1.*) to ActivityHub device.
 
-[[KNX_Integration#Artifact.233_KNX_Library| '''lddi.knx.library (used by components in the Access and Abstraction Layer)''']]: Provides class models, utils and interfaces for KNX development.
+[[KNX Integration#Artifact.233 KNX Library| '''lddi.knx.library (used by components in the Access and Abstraction Layer)''']]: Provides class models, utils and interfaces for KNX development.
 
-[[KNX_Integration#Artifact.232_KNX_Device_Manager| '''lddi.knx.devicemanager (Access Layer)''']]: Manages virtual KNX devices in the Access Layer.
+[[KNX Integration#Artifact.232_KNX_Device_Manager| '''lddi.knx.devicemanager (Access Layer)''']]: Manages virtual KNX devices in the Access Layer.
 
-[[KNX_Integration#Artifact.231_KNX_Network_Driver|'''lddi.knx.networkdriver (Access Layer)''']]: Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
+[[KNX Integration#Artifact.231 KNX Network Driver|'''lddi.knx.networkdriver (Access Layer)''']]: Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
 
 '''Components for testing'''
 
-[[KNX_Integration#Artifact.238_ActivityHub_Simulator| '''smp.activityhub.simulator''']]: Simulation of ActivityHub Sensor events which are sent to universAAL context bus using ont.activityhub.
+[[KNX Integration#Artifact.238 ActivityHub Simulator| '''smp.activityhub.simulator''']]: Simulation of ActivityHub Sensor events which are sent to universAAL context bus using ont.activityhub.
 
-[[KNX_Integration#Artifact.239_ActivityHub_Client| '''smp.activityhub.client''']]: Receives Sensor Events from universAAL Context Bus according to the activityhub.ontology and displays them in a Swing GUI.
+[[KNX Integration#Artifact.239_ActivityHub_Client| '''smp.activityhub.client''']]: Receives Sensor Events from universAAL Context Bus according to the activityhub.ontology and displays them in a Swing GUI.
 
-[[KNX_Integration#Artifact.239_Device_Client| '''smp.device.client''']]: Receives Sensor Events from universAAL Context Bus according to the device.ontology and displays them in a Swing GUI.
+[[KNX Integration#Artifact.239 Device Client| '''smp.device.client''']]: Receives Sensor Events from universAAL Context Bus according to the device.ontology and displays them in a Swing GUI.
 
-[[KNX_Integration#Artifact.239_KNX_UDP_Multicast_Client| '''smp.knx.udpmulticast.client''']]: A simple Java project with Swing GUI. Takes a KNX group address and can send on/off KNX telegrams on the standard KNX Multicast channel (224.0.23.12:3671)
+[[KNX Integration#Artifact.239 KNX UDP Multicast Client| '''smp.knx.udpmulticast.client''']]: A simple Java project with Swing GUI. Takes a KNX group address and can send on/off KNX telegrams on the standard KNX Multicast channel (224.0.23.12:3671)
 
 ==Artifact#1 KNX Network Driver==
 
@@ -820,8 +820,8 @@ No implementation available.
 == Chapters ==
 
 *[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[KNX_Integration|Integration of KNX]]
-*[[ZigBee_Integration|Integration of ZigBee]]
-*[[Continua_Integration|Integration of Bluetooth]]
-*[[FS20_Integration|Integration of FS20]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[KNX Integration|Integration of KNX]]
+*[[ZigBee Integration|Integration of ZigBee]]
+*[[Continua Integration|Integration of Bluetooth]]
+*[[FS20 Integration|Integration of FS20]]
