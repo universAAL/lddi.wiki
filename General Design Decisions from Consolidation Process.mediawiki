@@ -10,7 +10,7 @@
 | </span> <span style="font-size: small"> 
 [[Development agenda in universAAL|next >>]]</span>
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI Expert Group wiki pages as a PDF book]</p> 
+ 
 
 
 

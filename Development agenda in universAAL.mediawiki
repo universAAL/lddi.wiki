@@ -7,7 +7,7 @@
 | </span> <span style="font-size: small"> 
 [[Home|next >>]]</span>
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download LDDI wiki pages as a PDF book]</p> 
+ 
 
 
 
