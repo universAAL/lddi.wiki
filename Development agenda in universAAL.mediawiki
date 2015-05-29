@@ -49,255 +49,255 @@ In the following chapters all software components are presented. For better read
 This is the bundle suite for interaction with KNX sensor networks. The suite includes the KNX message protocol and provides monitoring '''and''' control features for KNX devices (sensors/actuators). The three-layer design is implemented in a way to give flexibility to the developer wether to use the abstraction layer component, or simply bridge directly from access to integration layer. The ISO/IEEE 11073-10471 standard (Independent Living Activity Hub) is examplarily used in the abstraction layer to provide a common model for various input sensors, also from other sensor technologies than KNX. Incoming sensor events are converted to context events in the integration layer and are published on the uAAL context bus.
 
 === Bundles ===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX network driver''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.knx.networkdriver
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.knx.networkdriver/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.networkdriver ''<svn>''/lddi/trunk/lddi.knx.networkdriver]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.networkdriver ''&lt;svn&gt;''/lddi/trunk/lddi.knx.networkdriver]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.networkdriver ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.networkdriver]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.networkdriver ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.networkdriver]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.networkdriver/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.networkdriver/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.networkdriver/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.networkdriver/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.networkdriver ''<maven-release-lddi>''/lddi.knx.networkdriver]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.networkdriver ''&lt;maven-release-lddi&gt;''/lddi.knx.networkdriver]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.networkdriver ''<maven-snapshots-lddi>''/lddi.knx.networkdriver]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.networkdriver ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.networkdriver]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX Networkdriver
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX Networkdriver
 |-
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Device Manager''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.knx.devicemanager
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.knx.devicemanager/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.devicemanager ''<svn>''/lddi/trunk/lddi.knx.devicemanager]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.devicemanager ''&lt;svn&gt;''/lddi/trunk/lddi.knx.devicemanager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.devicemanager ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.devicemanager]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.devicemanager ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.devicemanager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.devicemanager/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.devicemanager/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.devicemanager/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.devicemanager/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.devicemanager ''<maven-release-lddi>''/lddi.knx.devicemanager]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.devicemanager ''&lt;maven-release-lddi&gt;''/lddi.knx.devicemanager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.devicemanager ''<maven-snapshots-lddi>''/lddi.knx.devicemanager]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.devicemanager ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.devicemanager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX Devicemanager
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX Devicemanager
 |-
 |}
 
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Library''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.knx.library
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.knx.library/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.library ''<svn>''/lddi/trunk/lddi.knx.library]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.library ''&lt;svn&gt;''/lddi/trunk/lddi.knx.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.library ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.library]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.library ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.library/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.library/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.library/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.library/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.library ''<maven-release-lddi>''/lddi.knx.library]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.library ''&lt;maven-release-lddi&gt;''/lddi.knx.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.library ''<maven-snapshots-lddi>''/lddi.knx.library]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.library ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX Devicelibrary
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX Devicelibrary
 |-
 |}
 
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Datapoint1 Refinement Driver ISO 11073''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.knx.dpt1refinementdriver.iso11073
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.knx.dpt1refinementdriver.iso11073/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.dpt1refinementdriver.iso11073 ''<svn>''/lddi/trunk/lddi.knx.dpt1refinementdriver.iso11073]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.dpt1refinementdriver.iso11073 ''&lt;svn&gt;''/lddi/trunk/lddi.knx.dpt1refinementdriver.iso11073]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073 ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073 ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.dpt1refinementdriver.iso11073/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.dpt1refinementdriver.iso11073 ''<maven-release-lddi>''/lddi.knx.dpt1refinementdriver.iso11073]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.dpt1refinementdriver.iso11073 ''&lt;maven-release-lddi&gt;''/lddi.knx.dpt1refinementdriver.iso11073]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.dpt1refinementdriver.iso11073 ''<maven-snapshots-lddi>''/lddi.knx.dpt1refinementdriver.iso11073]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.dpt1refinementdriver.iso11073 ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.dpt1refinementdriver.iso11073]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX DPT1 Refinementdriver ISO11073
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX DPT1 Refinementdriver ISO11073
 |-
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ISO 11073 Library''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.iso11073.library
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.iso11073.library/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.iso11073.library ''<svn>''/lddi/trunk/lddi.iso11073.library]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.iso11073.library ''&lt;svn&gt;''/lddi/trunk/lddi.iso11073.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.iso11073.library ''<ci-lddi>''/org.universAAL.lddi$lddi.iso11073.library]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.iso11073.library ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.iso11073.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.iso11073.library/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.iso11073.library/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.iso11073.library/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.iso11073.library/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.iso11073.library ''<maven-release-lddi>''/lddi.iso11073.library]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.iso11073.library ''&lt;maven-release-lddi&gt;''/lddi.iso11073.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.iso11073.library ''<maven-snapshots-lddi>''/lddi.iso11073.library]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.iso11073.library ''&lt;maven-snapshots-lddi&gt;''/lddi.iso11073.library]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX ISO11073 Library
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX ISO11073 Library
 |-
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Hardware Exporter ActivityHub''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.hw.exporter.activityhub
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.hw.exporter.activityhub/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.hw.exporter.activityhub ''<svn>''/lddi/trunk/lddi.hw.exporter.activityhub]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.hw.exporter.activityhub ''&lt;svn&gt;''/lddi/trunk/lddi.hw.exporter.activityhub]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.hw.exporter.activityhub ''<ci-lddi>''/org.universAAL.lddi$lddi.hw.exporter.activityhub]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.hw.exporter.activityhub ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.hw.exporter.activityhub]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.hw.exporter.activityhub/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.hw.exporter.activityhub/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.hw.exporter.activityhub/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.hw.exporter.activityhub/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.hw.exporter.activityhub ''<maven-release-lddi>''/lddi.hw.exporter.activityhub]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.hw.exporter.activityhub ''&lt;maven-release-lddi&gt;''/lddi.hw.exporter.activityhub]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.hw.exporter.activityhub ''<maven-snapshots-lddi>''/lddi.hw.exporter.activityhub]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.hw.exporter.activityhub ''&lt;maven-snapshots-lddi&gt;''/lddi.hw.exporter.activityhub]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX ActivityHub Exporter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX ActivityHub Exporter
 |-
 |}
 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Exporter''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.knx.exporter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.knx.exporter/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.exporter ''<svn>''/lddi/trunk/lddi.knx.exporter]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx.exporter ''&lt;svn&gt;''/lddi/trunk/lddi.knx.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.exporter ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.exporter]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.exporter ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.exporter/javadoc ''<ci-lddi>''/org.universAAL.lddi$lddi.knx.exporter/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.exporter/javadoc ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.exporter/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.exporter ''<maven-release-lddi>''/lddi.knx.exporter]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.exporter ''&lt;maven-release-lddi&gt;''/lddi.knx.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.exporter ''<maven-snapshots-lddi>''/lddi.knx.exporter]
+|  Maven Snapshot Repository
+| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.exporter ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-C.pdf D2.3C(III) ??]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | http://forge.universaal.org/wiki/KNX_Exporter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/KNX_Exporter
 |-
 |}
@@ -359,50 +359,50 @@ There was no KNX related code from other input projects available.
 * Lead: AIT
 
 ==== Development plan ====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Split contents into separate artifacts per domain if appropriate.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for uaal.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M14
+|  M14
 | Identify missing requirements, concepts and properties and implement the most urgent/mandatory ones.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Perform tests and measure performance of components using it.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Complete the missing documentation and finalize the integration with the final components (if needed).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Decide about which location ontology to use in universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Complete the modularization task for all parts of the PERSONA artefacts casf.ont, casf.ont.ext.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M21
+|  M21
 | Adapt the existing ontologies to the changes planned by the middleware group for mw.data.representation, improve them (e.g., add the ‘Service’ classes), and complete their documentation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Continuously add new ontologies as need arises.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
@@ -936,7 +936,7 @@ The next picture shows the abstraction and integration layer. Functionalities of
 
 The following table reports the development agenda for the LDDI expert group:
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Task
 ! align="left" bgcolor="#DDDDDD" | Description
@@ -947,7 +947,7 @@ The following table reports the development agenda for the LDDI expert group:
 ! align="left" bgcolor="#DDDDDD" | TSB
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M35
+|  M35
 | unified uAAL device model
 | Since a unified ontology supporting several home automation sensor technologies is hardly realizable, we will re-define the top level device.ontology in phWorld to better support these devices (sensors and actuators). Devices can be integrated using directly device- and location-ontology, or by creating a new/derived ontology supporting more technology specific details.
 | CNR
@@ -955,9 +955,9 @@ The following table reports the development agenda for the LDDI expert group:
 | &nbsp;
 | 0.1 PM
 | 0.5 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | porting PERSONA ZB devices to uAAL
 | Integrate existing PERSONA ZigBee devices within uAAL platform
 | &nbsp;
@@ -965,9 +965,9 @@ The following table reports the development agenda for the LDDI expert group:
 | &nbsp;
 | 0.25 PM
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | consolidate ZigBee HW
 | Evaluate and select the available hardware (e.g. Test and integrate the CC2531 TI ZBee Dongle)
 | &nbsp;
@@ -975,9 +975,9 @@ The following table reports the development agenda for the LDDI expert group:
 | 1 PM
 | &nbsp;
 | 0.33 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | ZigBee commissioning tool
 | Develop the commissioning tool for final configuration of ZigBee devices deployed in an AAL space so that they work properly and according to the user preferences
 | &nbsp;
@@ -985,9 +985,9 @@ The following table reports the development agenda for the LDDI expert group:
 | 3 PM
 | &nbsp;
 | 2 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | ZigBee automatic provisioning
 | Support for automatic download of software / drivers (from external repositories) for enabling communication with non-standard (custom) devices when they join the network. This should be activated whenever the used profile is not known a priori. It will be based on a description mechanism of ZigBee and will enable the platform to find and download the right software also for unknown devices.
 | AIT
@@ -995,9 +995,9 @@ The following table reports the development agenda for the LDDI expert group:
 | 3 PM
 | &nbsp;
 | 2 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | KNX integration
 | Implement KNX connector and provide libraries for KNX devices in OSGi. Import KNX configuration from ETS4.
 | CNR
@@ -1005,9 +1005,9 @@ The following table reports the development agenda for the LDDI expert group:
 | &nbsp;
 | &nbsp;
 | 1 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | IEEE 11073-10471 ActivityHub integration
 | Provide library for ISO 11073-10471 devices in OSGi. Export devices to uAAL buses.
 | &nbsp;
@@ -1015,9 +1015,9 @@ The following table reports the development agenda for the LDDI expert group:
 | &nbsp;
 | &nbsp;
 | 1 PM
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M34
+|  M34
 | Integration of Continua certified devices via Bluetooth
 | Integrate Bluetooth stack with HDP. Integrate open source AntiDote project or implement new ISO11073 Manager. Use D-Bus on Linux to get measurement data from Continua-devices.
 | &nbsp;
@@ -1025,7 +1025,7 @@ The following table reports the development agenda for the LDDI expert group:
 | &nbsp;
 | 0.5 PM
 | &nbsp;
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 

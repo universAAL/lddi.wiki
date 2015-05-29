@@ -113,11 +113,11 @@ The first component should be ad-hoc developed for Windows and GNU/Linux OS beca
 ===Black box description===
 Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications. 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''hdpNativeLib_win_x86_32.dll''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/windows/x86_32/ ''<svn>''/lddi/trunk/lddi.bluetooth/dll/windows/x86_32]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/windows/x86_32/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/windows/x86_32]
 |-
 |}
 
@@ -150,19 +150,19 @@ This development uses the TOSHIBA Bluetooth stack (v7.10) for Windows SDK develo
 ===Black box description===
 Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''libHDPnative_unix_32.so''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_32/ ''<svn>''/lddi/trunk/lddi.bluetooth/dll/unix/unix_32]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_32/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/unix/unix_32]
 |-
 |}
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''libHDPnative_unix_64.so''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_64/ ''<svn>''/lddi/trunk/lddi.bluetooth/dll/unix/unix_64]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_64/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/unix/unix_64]
 |-
 |}
 
@@ -192,35 +192,35 @@ This implementation has been developed from scratch from the official samples re
 
 There are some research as well as sales versions of the ISO/IEEE 11073 implementation available nowadays. The main reasons to avoid reuse them in our own developments are the kind of license chosen by the authors (more restrictive that those chosen by universAAL Consortium which prevents release and/or modify the source code) or other required external dependencies, the simplicity to integrate the code with Java (universAAL core) and the usability/availability of the source code and documentation. 
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=center; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=center; valign=top;"
 ! align="center" bgcolor="#DDDDDD" | Project name
 ! align="center" bgcolor="#DDDDDD" | License
 ! align="center" bgcolor="#DDDDDD" | Source code
 ! align="center" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Open Health Assistant[http://openhealthassistant.andago.com/]
+|  Open Health Assistant[http://openhealthassistant.andago.com/]
 | Closed
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | C/C++
+|  C/C++
 | Active
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Morpheo OpenHealth [http://openhealth.morfeo-project.org/]
+|  Morpheo OpenHealth [http://openhealth.morfeo-project.org/]
 | GPLv3
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Java
+|  Java
 | Discontinued
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Antidote [http://oss.signove.com/index.php/Home]
+|  Antidote [http://oss.signove.com/index.php/Home]
 | LGPLv2.1
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | C
+|  C
 | Active
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Ethermind
+|  Ethermind
 | Closed
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | C
+|  C
 | Active
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | StepStone [https://www.projects.openhealthtools.org/sf/projects/stepstone/]
+|  StepStone [https://www.projects.openhealthtools.org/sf/projects/stepstone/]
 | Eclipsev1.0
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | Java (OSGi)
+|  Java (OSGi)
 | Discontinued
 |-
 |}
@@ -229,29 +229,29 @@ At the end, in order to avoid external dependencies and to be free to license th
 Java implementation of the ISO/IEEE 11073 which is able to understand x073 frames received from Continua Health Alliance certified agents. 
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.lib.ieeex73std''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.lib.ieeex73std
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.lib.ieeex73std/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.common/lddi.lib.ieeex73std ''<svn>''/lddi/trunk/lddi.common/lddi.lib.ieeex73std]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.common/lddi.lib.ieeex73std ''&lt;svn&gt;''/lddi/trunk/lddi.common/lddi.lib.ieeex73std]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.lib.ieeex73std/ ''<ci-lddi>''org.universAAL.lddi$lddi.lib.ieeex73std/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.lib.ieeex73std/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.lib.ieeex73std/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.lib.ieeex73std/apidocs/index.html ''<ci-lddi>''/site/lddi.lib.ieeex73std/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.lib.ieeex73std/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.lib.ieeex73std/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.lib.ieeex73std ''<maven-release-lddi>''/lddi/lddi.lib.ieeex73std]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.lib.ieeex73std ''&lt;maven-release-lddi&gt;''/lddi/lddi.lib.ieeex73std]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.lib.ieeex73std/ ''<maven-snapshots-lddi>''/lddi/lddi.lib.ieeex73std/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.lib.ieeex73std/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.lib.ieeex73std/]
 |-
 |}
 
@@ -279,29 +279,29 @@ This library has been developed from scratch taking into account ISO/IEEE standa
 Continua Health Alliance gateway is the application in charge of provide Continua Health manager services to any other universAAL service. Profiles, restrictions and expected features about Continua Health managers has been done here.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.bluetooth.continuahdpmanagerservice''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.bluetooth.continuahdpmanagerservice
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.bluetooth.continuahdpmanagerservice/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice ''<svn>''/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/ ''<ci-lddi>''org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html ''<ci-lddi>''/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice ''<maven-release-lddi>''/lddi/lddi.bluetooth.continuahdpmanagerservice]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice ''&lt;maven-release-lddi&gt;''/lddi/lddi.bluetooth.continuahdpmanagerservice]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice/ ''<maven-snapshots-lddi>''/lddi/lddi.bluetooth.continuahdpmanagerservice/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.bluetooth.continuahdpmanagerservice/]
 |-
 |}
 
@@ -326,29 +326,29 @@ This bundle has been developed from scratch.
 Caller test to request Continua Health Alliance manager services execution. This is the appropriate place where the Continua Health Manager applications should be switched on/off.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.continuahdpmanager.caller.test''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.continuahdpmanager.caller.test
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.continuahdpmanager.caller.test/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test ''<svn>''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.caller.test/ ''<ci-lddi>''org.universAAL.lddi$lddi.continuahdpmanager.caller.test/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.caller.test/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.continuahdpmanager.caller.test/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.caller.test/apidocs/index.html ''<ci-lddi>''/site/lddi.continuahdpmanager.caller.test/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.caller.test/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.continuahdpmanager.caller.test/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.caller.test ''<maven-release-lddi>''/lddi/lddi.continuahdpmanager.caller.test]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.caller.test ''&lt;maven-release-lddi&gt;''/lddi/lddi.continuahdpmanager.caller.test]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.caller.test/ ''<maven-snapshots-lddi>''/lddi/lddi.continuahdpmanager.caller.test/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.caller.test/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.continuahdpmanager.caller.test/]
 |-
 |}
 
@@ -370,29 +370,29 @@ This bundle has been developed from scratch.
 Subscriber test to receive Continua Health Alliance manager events.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.continuahdpmanager.subscriber.test''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.continuahdpmanager.subscriber.test
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.continuahdpmanager.subscriber.test/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test ''<svn>''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/ ''<ci-lddi>''org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html ''<ci-lddi>''/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test ''<maven-release-lddi>''/lddi/lddi.continuahdpmanager.subscriber.test]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test ''&lt;maven-release-lddi&gt;''/lddi/lddi.continuahdpmanager.subscriber.test]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test/ ''<maven-snapshots-lddi>''/lddi/lddi.continuahdpmanager.subscriber.test/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.continuahdpmanager.subscriber.test/]
 |-
 |}
 
@@ -415,26 +415,26 @@ This bundle has been developed from scratch.
 universAAL Continua Manager server (windows OS version). Full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors. When a new measurement is received from the Continua agents, data can be published throught universAAL context bus.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.uaalContinuaManagerClient''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.uaalContinuaManagerClient
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.uaalContinuaManagerClient/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/support/trunk/samples/lddi.bluetooth/continuaManager/windows/ ''<svn>''/support/trunk/samples/lddi.bluetooth/continuaManager/windows/]
+|  SVN Address
+| [http://forge.universaal.org/svn/support/trunk/samples/lddi.bluetooth/continuaManager/windows/ ''&lt;svn&gt;''/support/trunk/samples/lddi.bluetooth/continuaManager/windows/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/support/org.universAAL.samples$smp.lddi.ContinuaManagerClient.windows/ ''<ci-lddi>''org.universAAL.samples$smp.lddi.ContinuaManagerClient.windows/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/support/org.universAAL.samples$smp.lddi.ContinuaManagerClient.windows/ ''&lt;ci-lddi&gt;''org.universAAL.samples$smp.lddi.ContinuaManagerClient.windows/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/support/samples/ ''<maven-release-lddi>''/support/samples/]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/support/samples/ ''&lt;maven-release-lddi&gt;''/support/samples/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''<maven-snapshots-lddi>''/support/samples/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''&lt;maven-snapshots-lddi&gt;''/support/samples/]
 |-
 |}
 
@@ -463,26 +463,26 @@ This bundle has been developed from scratch.
 universAAL Continua Manager server (GNU/Linux OS version). Full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors. When a new measurement is received from the Continua agents, data can be published throught universAAL context bus.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.uaalContinuaManagerClient''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi/lddi.uaalContinuaManagerClient
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.uaalContinuaManagerClient/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/support/trunk/samples/lddi.bluetooth/continuaManager/unix/ ''<svn>''/support/trunk/samples/lddi.bluetooth/continuaManager/unix/]
+|  SVN Address
+| [http://forge.universaal.org/svn/support/trunk/samples/lddi.bluetooth/continuaManager/unix/ ''&lt;svn&gt;''/support/trunk/samples/lddi.bluetooth/continuaManager/unix/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/support/org.universAAL.samples$smp.lddi.ContinuaManagerClient.unix/ ''<ci-lddi>''org.universAAL.samples$smp.lddi.ContinuaManagerClient.unix/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/support/org.universAAL.samples$smp.lddi.ContinuaManagerClient.unix/ ''&lt;ci-lddi&gt;''org.universAAL.samples$smp.lddi.ContinuaManagerClient.unix/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/support/samples/ ''<maven-release-lddi>''/support/samples/]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/support/samples/ ''&lt;maven-release-lddi&gt;''/support/samples/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''<maven-snapshots-lddi>''/support/samples/]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''&lt;maven-snapshots-lddi&gt;''/support/samples/]
 |-
 |}
 
@@ -508,48 +508,48 @@ This bundle has been developed from scratch.
 * Lead: TSB (Work Package 2, LDDI Experts Group)
 
 == Development plan ==
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
 | ISO/IEEE 11073 standard implementation in Java.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL ontology component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL service component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL caller component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL subscriber component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL publisher component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL server for Windows 7 OS component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Continua Health Manager universAAL server for Ubuntu OS component.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Native library (.so) in C language for GNU/Linux OS (x86_32).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Native library (.so) in C language for GNU/Linux OS (x86_64).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | JNI wrapper for GNU/Linux OS (native library - universAAL middleware).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | Native library (.dll) in Microsoft Visual C++ language for Windows 7 OS (x86_32).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 | JNI wrapper for Windows 7 OS (native library - universAAL middleware).
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 

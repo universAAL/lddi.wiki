@@ -212,26 +212,26 @@ As soon as ZigBee devices are discovered and a more specialized service is insta
 ===Black box description===
 Takes care of exporting the ZB devices (published as OSGi services by the ZB4O bundles) as universAAL-wrapped context sources and service callees. 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ZigBee Exporter''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.zigbee.exporter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter ''<svn>''/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter ''&lt;svn&gt;''/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.exporter''<ci-lddi>''/org.universAAL.lddi$lddi.zigbee.exporter]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.exporter''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.zigbee.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html ''<ci-lddi>''/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.exporter ''<maven-release-lddi>''/lddi.zigbee.exporter]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.exporter ''&lt;maven-release-lddi&gt;''/lddi.zigbee.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.exporter/ ''<maven-snapshots-lddi>''/lddi.zigbee.exporter]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.exporter/ ''&lt;maven-snapshots-lddi&gt;''/lddi.zigbee.exporter]
 |-
 |}
 
@@ -259,18 +259,18 @@ The original ZigBee exporter made by ITACA in project PERSONA was used as the in
 * Lead: UPVLC
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Porting to universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Update to use extra level adapter.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -285,28 +285,28 @@ Notice that the addition of new devices requires the update of the software to i
 The bundle takes care of set-up subscriptions, bindings and other required steps to receive events from ZigBee devices.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ZigBee Commissioning Adapter''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.zigbee.commissioning.adapter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter ''<svn>''/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter ''&lt;svn&gt;''/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.commissioning.adapter''<ci-lddi>''/org.universAAL.lddi$lddi.zigbee.commissioning.adapter]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.commissioning.adapter''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.zigbee.commissioning.adapter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html ''<ci-lddi>''/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.commissioning.adapter ''<maven-release-lddi>''/lddi.zigbee.commissioning.adapter]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.commissioning.adapter ''&lt;maven-release-lddi&gt;''/lddi.zigbee.commissioning.adapter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.commissioning.adapter/ ''<maven-snapshots-lddi>''/lddi.zigbee.commissioning.adapter]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.commissioning.adapter/ ''&lt;maven-snapshots-lddi&gt;''/lddi.zigbee.commissioning.adapter]
 |- 
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reference
+|  Reference
 | http://forge.universaal.org/wiki/Configuring_ZigBee_Service
 |-
 |}

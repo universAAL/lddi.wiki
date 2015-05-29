@@ -46,29 +46,29 @@ Establishes connection to the physical FS20 USB (ELV FHZ 1000) gateway and regis
 This implementation provides an integration of the FS20 protocol. In order to use the implementation you have use FS20 devices. The current implementation relies on the FHZ1000PCManager device (see [http://tinyurl.com/438b272]) to connect to a FS20 network. This device must be connected to the server running this implementation via USB. FHZ1000PC acts as a gateway into the FS20 network.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''FS20 connector''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.fs20.connector
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.fs20.connector/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.connector/''<svn>''/lddi/trunk/lddi.fs20/lddi.fs20.connector]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.connector/''&lt;svn&gt;''/lddi/trunk/lddi.fs20/lddi.fs20.connector]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.connector ''<ci-lddi>''/org.universAAL.lddi$lddi.fs20.connector]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.connector ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.fs20.connector]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.connector/apidocs/index.html ''<ci-lddi>''/site/lddi.fs20.connector/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.connector/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.fs20.connector/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.connector ''<maven-release-lddi>''/lddi.fs20.connector]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.connector ''&lt;maven-release-lddi&gt;''/lddi.fs20.connector]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.connector ''<maven-snapshots-lddi>''/lddi.fs20.connector]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.connector ''&lt;maven-snapshots-lddi&gt;''/lddi.fs20.connector]
 |-
 |}
 
@@ -91,22 +91,22 @@ The FHZ1000PCManager bundle relies on a DLL (JD2XX.dll) that has to be put into 
 * Lead: IGD
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Implement tests.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Implement FS20 command to send FS20 messages from the OSGi console.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Import FS20 devices from property files and register them as OSGi Services
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -118,29 +118,29 @@ The FHZ1000PCManager bundle relies on a DLL (JD2XX.dll) that has to be put into 
 Hardware exporter of FS20 devices for the universAAL middleware.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''FS20 Exporter''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.lddi / lddi.fs20.exporter
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.lddi/lddi.fs20.exporter/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.exporter/''<svn>''/lddi/trunk/lddi.fs20/lddi.fs20.exporter]
+|  SVN Address
+| [http://forge.universaal.org/svn/lddi/trunk/lddi.fs20/lddi.fs20.exporter/''&lt;svn&gt;''/lddi/trunk/lddi.fs20/lddi.fs20.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.exporter ''<ci-lddi>''/org.universAAL.lddi$lddi.fs20.exporter]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.fs20.exporter ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.fs20.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.exporter/apidocs/index.html ''<ci-lddi>''/site/lddi.fs20.exporter/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/lddi/site/lddi.fs20.exporter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.fs20.exporter/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.exporter ''<maven-release-lddi>''/lddi.fs20.exporter]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.fs20.exporter ''&lt;maven-release-lddi&gt;''/lddi.fs20.exporter]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.exporter ''<maven-snapshots-lddi>''/lddi.fs20.exporter]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.fs20.exporter ''&lt;maven-snapshots-lddi&gt;''/lddi.fs20.exporter]
 |}
 
 ===Requirements===
@@ -161,22 +161,22 @@ This artifact is directly linked to universAAL middleware artifacts.
 * Lead: IGD
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Implementation of OSGi matchmaking
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Implement event forwarding from FS20 device to universAAL context bus
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M32
+|  M32
 | Implement universAAL service profiles for querying device list and details
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
