@@ -1,31 +1,8 @@
-<span style="font-size: small">
-[[General Design Decisions from Consolidation Process|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]]
-[[General Design Decisions from Consolidation Process|2]]
-[[KNX Integration|3]]
-[[ZigBee Integration|4]]
-['''5''']
-[[FS20 Integration|6]]
-| </span> <span style="font-size: small"> 
-[[ZigBee Integration|next >>]]</span>
+==Description==
 
+===Features===
 
-
-
-
-<font size="6">Personal Health Devices (ISO/IEEE 11073) and universAAL middleware integration</font>
-
-
-==Black box description==
-
-The aim of this wiki section is to make available a technical guide to enable universAAL developers community in general and LDDI experts group in particular to start developing Ambient Assisted Living (AAL) services with Continua Health Alliance [http://www.continuaalliance.org/] certified devices (also called agents or sources) in the healthcare domain. The '''Continua Health Alliance''' is a non-profit, open industry organization of technological companies joining together in collaboration to improve the quality of personal healthcare and provide the opportunity to develop personalized health and wellness management applications. There are more than 220 member companies[http://www.continuaalliance.org/?q=node/250] and 50 compliant devices from different manufacturers and categories [http://www.continuaalliance.org/products/product-showcase] nowadays. On the other hand, the Continua Health Alliance relies on the '''ISO/IEEE 11073 Personal Health Data standard''' for addressing the interoperability of its manufactured '''Personal Health Devices (PHDs)'''. The x073 generic data types, architectures, state machines, messages and communication models are described in the ISO/IEEE 11073-20601 (Optimized exchange protocol) framework and the data model for each PHD in the appropriate device specialization document (ISO/IEEE 11073-104xx).
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi0.png|350px|center|Bottom-up overview (execution context)]]
-
-According to ISO/IEEE 11073 technical standard, an '''agent (source)''' collects health user information and transfers it to a '''manager (sink)''' for storage, display and/or possible later transmission to remote services for further analysis. The connection between the agent and a manager is always point-to-point. In spite of the ISO/IEEE 11073 has been defined from origin as a transport agnostic standard (define the messages that travel between agents and managers but not how those messages should be transmitted), the most popular and widespread transport protocol employed by those x073 certified devices available currently in the market is the Bluetooth wireless technology with its Health Device Profile '''(Bluetooth Health Device profile, HDP)'''. Bluetooth HDP uses the '''Multi-Channel Adaptation Protocol (MCAP)'''[http://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&ved=0CDYQFjAA&url=http%3A%2F%2Fwww.bluetooth.org%2FDocMan%2Fhandlers%2FDownloadDoc.ashx%3Fdoc_id%3D119995&ei=AKQLUarZDeXK0AXO04DIAw&usg=AFQjCNHbRvvQJ-ZMAPOZn4m4WM-Eqpk0IQ&bvm=bv.41867550,d.d2k] for managing connections, disconnections as well as reconnections of the '''Logical Link Control and Adaptation Protocol (L2CAP)''' [http://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=2&cad=rja&ved=0CDoQFjAB&url=http%3A%2F%2Fwww.ee-techs.com%2Fwlan%2Fl2cap.pdf&ei=3agLUZfNI-Sn0QXLn4CoBA&usg=AFQjCNHJP2sI06xzlJbYXDhMxIJxftjZpQ&bvm=bv.41867550,d.d2k]. HDP and MCAP enable the establishment of one or more L2CAP Data Channels to support the exchange of device-specific data between sources and sinks.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Hdp arch.PNG|250px|center|Bluetooth HDP architecture]]
+===Artifacts===
 
 ==General requirements==
 
@@ -121,11 +98,8 @@ Native library to exchange data between Bluetooth lower layer drivers (Toshiba s
 |-
 |}
 
-===Bundles===
-No bundles are required.
 
 ===Requirements===
-See this building block requirements.
 
 Additionally, this artefact has some mandatory requirements in order to successfully exchange health data between our manager application and real Continua devices: 
 * '''Version v7.00.16''' (not upper neither lower) of the Bluetooth Toshiba Stack should be installed. This is an important requirement of the Bluetooth SDK so please, ensure you have the appropriate version of the driver otherwise this code won´t work.
@@ -166,11 +140,7 @@ Native library to exchange data between Bluetooth lower layer drivers (BlueZ sta
 |-
 |}
 
-===Bundles===
-No bundles are required.
-
 ===Requirements===
-See this building block requirements.
 
 Additionally, this artefact has some mandatory requirements in order to successfully exchange health data between our manager application and real Continua devices: 
 * The Java JDK available by default in GNU/Linux systems is a FLOSS (free and open source) alternative named as OpenJDK. This libraries has been developed with one of the '''latest versions of the official Oracle JDK''' available for download so it is highly recommended work with the same JDK than us. After completely remove the OpenJDK from our system (if necessary) we can download and install the right version of the Java Development Kit(Important note: 64 bit Oracle JDK version don't work on 32 bit OS, ensure you are working with the appropriate binaries package). As has previously been mentioned, BlueZ is the core of this technological solution and contains tools and system daemons for using Bluetooth devices. Our libraries has been developed with '''4.96 version (bluez 4.96-0ubuntu4 package) of BlueZ''' (latest release available for download is 4.1017 nowadays). Upper versions of 4.80 is mandatory due to it was the first release where HDP was integrated.
@@ -255,9 +225,6 @@ Java implementation of the ISO/IEEE 11073 which is able to understand x073 frame
 |-
 |}
 
-===Requirements===
-See this building block requirements.
-
 ===Features===
 * MDER encoder/decoder component.
 * Status machine component.
@@ -305,9 +272,6 @@ Continua Health Alliance gateway is the application in charge of provide Continu
 |-
 |}
 
-===Requirements===
-See this building block requirements.
-
 ===Features===
 * Continua HDP manager service.
 * Start and stop Continua HDP managers.
@@ -316,9 +280,6 @@ See this building block requirements.
 
 ===Design decisions & specification===
 To offer a control point to HDP managers.
-
-===Initial implementation from selected input projects===
-This bundle has been developed from scratch.
 
 ==Component 5: Continua Health Manager universAAL caller ==
 
@@ -352,17 +313,11 @@ Caller test to request Continua Health Alliance manager services execution. This
 |-
 |}
 
-===Requirements===
-See this building block requirements.
-
 ===Features===
 * Continua HDP manager caller.
 
 ===Design decisions & specification===
 To request HDP manager services.
-
-===Initial implementation from selected input projects===
-This bundle has been developed from scratch.
 
 ==Component 6: Continua Health Manager universAAL subscriber ==
 
@@ -406,9 +361,6 @@ See this building block requirements.
 ===Design decisions & specification===
 x073 Continua agent context subscriber (agent events will be received over universAAL bus).
 
-===Initial implementation from selected input projects===
-This bundle has been developed from scratch.
-
 ==Component 7: Continua Health Manager universAAL server for Windows 7 OS ==
 
 ===Black box description===
@@ -439,8 +391,6 @@ universAAL Continua Manager server (windows OS version). Full sample ready to wo
 |}
 
 ===Requirements===
-See this building block requirements.
-
 Additionally, this artefact has the following requirements:
 * The "lib" folder must contain the DLL file: hdpNativeLib_win_x86_32.dll. Otherwise the HDP data won´t be exchanged between agents and managers.
 
@@ -453,11 +403,7 @@ Additionally, this artefact has the following requirements:
 ===Design decisions & specification===
 x073 Continua server for Windows environments: get measured data from real devices and publish it to context bus.
 
-===Initial implementation from selected input projects===
-This bundle has been developed from scratch.
-
 ==Component 8: Continua Health Manager universAAL server for Ubuntu OS ==
-
 
 ===Black box description===
 universAAL Continua Manager server (GNU/Linux OS version). Full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors. When a new measurement is received from the Continua agents, data can be published throught universAAL context bus.
@@ -487,8 +433,6 @@ universAAL Continua Manager server (GNU/Linux OS version). Full sample ready to 
 |}
 
 ===Requirements===
-See this building block requirements.
-
 Additionally, this artefact has the following requirements:
 * The "lib" folder must contain the DLL files: hdpNativeLib_unix_32.so and hdpNativeLib_unix_64.so. Otherwise the HDP data won´t be exchanged between agents and managers.
 
@@ -501,74 +445,9 @@ Additionally, this artefact has the following requirements:
 ===Design decisions & specification===
 x073 Continua server for GNU/Linux environments: get measured data from real devices and publish it to context bus.
 
-===Initial implementation from selected input projects===
-This bundle has been developed from scratch.
-
-== Work division ==
-* Lead: TSB (Work Package 2, LDDI Experts Group)
-
-== Development plan ==
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-| ISO/IEEE 11073 standard implementation in Java.
-|  done
-|-
-| Continua Health Manager universAAL ontology component.
-|  done
-|-
-| Continua Health Manager universAAL service component.
-|  done
-|-
-| Continua Health Manager universAAL caller component.
-|  done
-|-
-| Continua Health Manager universAAL subscriber component.
-|  done
-|-
-| Continua Health Manager universAAL publisher component.
-|  done
-|-
-| Continua Health Manager universAAL server for Windows 7 OS component.
-|  done
-|-
-| Continua Health Manager universAAL server for Ubuntu OS component.
-|  done
-|-
-| Native library (.so) in C language for GNU/Linux OS (x86_32).
-|  done
-|-
-| Native library (.so) in C language for GNU/Linux OS (x86_64).
-|  done
-|-
-| JNI wrapper for GNU/Linux OS (native library - universAAL middleware).
-|  done
-|-
-| Native library (.dll) in Microsoft Visual C++ language for Windows 7 OS (x86_32).
-|  done
-|-
-| JNI wrapper for Windows 7 OS (native library - universAAL middleware).
-|  done
-|-
-|}
-
-== Test cases ==
-* All demo, developed libraries and samples have been tested with real Continua Health devices (agents) in the CIAmI Living Lab (Valencia, Spain) [http://www.ciami.es/valencia/]: UC-321PBT-C A&D [http://www.aandd.jp/products/medical/bluetooth/uc_321pbt_c.html] weigh scale and UA-767PBT-C A&D [http://www.aandd.jp/products/medical/bluetooth/ua_767pbt_c.html] upper arm blood pressure monitor.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI8.png|350px|center|Continua Weighing scale test]]
 
 == References ==
 
 * 1. Health Device Profile. Implementation Guidance Whitepaper. Bluetooth SIG. Medical Devices WG. Revision: v10r00. December, 2009[http://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=5&cad=rja&ved=0CFIQFjAE&url=http%3A%2F%2Fwww.bluetooth.org%2Fdocman%2Fhandlers%2Fdownloaddoc.ashx%3Fdoc_id%3D225927&ei=1IgGUaeXLuXb0QWS94CQCw&usg=AFQjCNHDQX22ZAEK-CxEBaUs3y7prfYrAw&bvm=bv.41524429,d.d2k]
 * 2. Multi-Channel Adaptation Protocol (MCAP). Bluetooth SIG. Medical Devices WG. Revision: v10r00. June, 2008 [http://www.google.es/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&ved=0CDYQFjAA&url=http%3A%2F%2Fwww.bluetooth.org%2FDocMan%2Fhandlers%2FDownloadDoc.ashx%3Fdoc_id%3D119995&ei=AKQLUarZDeXK0AXO04DIAw&usg=AFQjCNHbRvvQJ-ZMAPOZn4m4WM-Eqpk0IQ&bvm=bv.41867550,d.d2k]
 * 3. Logical Link Control and Adaptation Protocol specification (L2CAP). Bluetooth SIG. Version: 1.0A. July, 1999 [http://www.ee-techs.com/wlan/l2cap.pdf]
-
-== Chapters ==
-
-*[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[KNX Integration|Integration of KNX]]
-*[[ZigBee Integration|Integration of ZigBee]]
-*[[Continua Integration|Integration of Bluetooth]]
-*[[FS20 Integration|Integration of FS20]]
