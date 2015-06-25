@@ -3,61 +3,6 @@
 ===Features===
 
 ===Artifacts===
-
-==General requirements==
-
-The following requirements are fulfilled by this component:
-* '''RC5_R2 Interoperability with AAL-hardware''' ''Interaction devices, displays and sensors are integral parts of an AAL-environment. The reference architecture shall specify how different hardware protocols can be integrated.''
-* '''RC5_TR2''' ''A mechanism for integration of different hardware communication protocols: A mechanism for integration of different hardware communication protocols shall be defined.''
-
-Rationale: Hardware, like TVs, mobile devices and sensors are an important aspect of AAL-technology. Reuse of these devices in AAL services is important for reducing costs and simplifying adoption of this new technology. In order to be able to reuse, different devices, communication and service composition protocols must be integrated with universAAL.
-
-As Continua health devices employs bluetooth as transmission system basis, in order to send and receive x073 data frames between agents and managers it is obvious that your PC should support that wireless technology. Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. In our case, we choose a bluetooth dongle USB-200 model (Bluetooth 2.0 + Enhanced Data Rate (EDR)) manufactured in 2006 by ANYCOM and a Zoom Bluetooth USB adapter Model 4322 (Bluetooth 2.1 + EDR) just because them were available for us as free resources in TSB Company (please remember: any technical or strategic reason justifies this dongle choice). One important note that should be taken into account: as prior step to exchange data bytes between Continua agents and managers both should have been paired first. Developed libraries doesn't have an automatic process to manage this task so you should use any bluetooth manager software available for download. We decided to use the software distributed with the OS as well the Bluetooth drivers by default for simplicity. Next figures shows that application with both the weighscale and the upper arm blood pressure monitor paired with our computer (you will probably need to consult the right instruction manual of chosen Continua device to get the secret PIN required as final step of any pairing process).
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI5.png|350px|center|Bluetooth software manager with Continua paired devices (Ubuntu 12.10 OS)]]
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI6.png|350px|center|Bluetooth software manager with Continua paired device (Windows 7 OS + Toshiba stack)]]
-
-== Design decisions ==
-
-=== Health Device Profile support ===
-
-There is an important lack of SDK (Software Development Kit) Bluetooth stacks with the HDP profile enabled. For Microsoft Windows platforms the most popular is those provided by Toshiba Corporation (available for download free of charge but requires to sign a License Agreement before using the libraries [https://aps2.toshiba-tro.de/bluetooth_sdk/Bluetooth.aspx]). On the other hand version 1.0 of the HDP profile is supported by BlueZ [http://www.bluez.org/] (the official GNU/Linux Bluetooth protocol stack) and for Android OS from 4.0 version (API level 14) [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP]. In spite of BlueZ and Android solutions are able to establish connections to Continua Health devices through appropriate file descriptors, received data frames should be interpreted using an additional component which implements the ISO/IEEE 11073 specifications.
-
-=== Bluetooth protocol stack ===
-
-There is an strong dependence between the Bluetooth protocol stack and the lower layers of the chosen Operating System (OS). This means that each platform, namely Microsoft Windows, GNU/Linux and Android, requires a different implememtation of the same solution (three different OS involves three different solutions due to each one has its own Bluetooth stack implementation with a different degree of implementation).
-
-'''Windows OS'''
-
-Bluecove (Apache License 2.0)[http://bluecove.org/] is the most common Java library for Bluetooth development in Windows environments. This SDK is built over Winsock, widcomm and bluesoleil stacks. Any of them have required implementation of L2CAP and MCAP layers according x073 standard, so unfortunately Bluecove doesn't work with HDP devices. For that reason, the things to be done in order to enable HDP support with Bluecove SDK and universAAL middleware are: 
-* Definition and implementation of MCAP and HDP layers over L2CAP or employ a more close library as the aforementioned Toshiba SDK stack. 
-* ISO/IEEE 11073 library in order to understand HDP frames.
-* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi1.png|350px|center|universAAL developer prior tasks inside Windows OS]]
-
-'''GNU/Linux OS'''
-
-BlueZ (GPL) is the official Linux Bluetooth protocol stack [http://www.bluez.org/] and supports all core Bluetooth protocols and layers required to establish HDP connections between agents and managers (Bluetooth Health Device Profile version 1.0 specification). The source code is developed in C language, not Java, so an extra effort should be done in order to integrate in that development inside universAAL core (Java code). The things to be done in order to enable HDP support with BlueZ SDK and universAAL middleware are:
-
-* Dynamic link library (file with .so extension in GNU/Linux domains) in C and through the open inter-process communication system D-Bus[http://www.freedesktop.org/wiki/Software/dbus].
-* C/Java gateway through Java Native Interface (JNI) technology [http://docs.oracle.com/javase/6/docs/technotes/guides/jni/]. 
-* ISO/IEEE 11073 library in order to understand HDP frames.
-* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi2.png|350px|center|universAAL developer prior tasks inside GNU/Linux OS]]
-
-'''Android OS'''
-
-As has been previously mentioned, Android OS (Apache License 2.0) supports Bluetooth HDP profile since 4.0.x version [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP]. It is based on BlueZ stack but in this case the integration between the upper (application level) and the lower (Bluetooth stack) layers are done in pure Java code (JSR-82 implementation in fact). So in this case the things to be done in order to enable HDP support with Android SDK and universAAL middleware are:
-
-* ISO/IEEE 11073 library in order to understand HDP frames.
-* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi3.png|350px|center|universAAL developer prior tasks inside Android OS]]
-
-=== Development strategy as a whole ===
-
 The main purpose of this task is to be able to integrate Continua certified devices inside universAAL platforms. For that reason and according to the previous comments, we need to develop three kinds of components (some of them can be shared between all environments without exception): 
 
 * 1. a component in charge of manage Bluetooth HDP connections and disconnections. Interface with the lower layers and Bluetooth drivers. See components 1 and 2.
@@ -68,35 +13,60 @@ The first component should be ad-hoc developed for Windows and GNU/Linux OS beca
 
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI4.png|350px|center|Continua and universAAL integration global strategy]]
 
-===List of components===
-[[Continua Integration#Component 1: Windows OS HDP manager| '''Windows OS HDP manager (Native library for Windows)''']]: Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications.
+*[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/windows '''Windows OS HDP manager''']:Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications.
 
-[[Continua Integration#Component 2: GNU.2FLinux OS HDP manager| '''GNU/Linux OS HDP manager (Native library for GNU/Linux)''']]: Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
+*[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/unix '''GNU/Linux OS HDP manager''']: Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
 
-[[Continua Integration#Component_3:_ISO.2FIEEE_11073_standard_implementation| '''ISO/IEEE 11073 standard implementation''']]: ISO/IEEE 11073 state machine and flow of information exchange.
+*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.ieeex73std '''ISO/IEEE 11073 standard implementation''']: ISO/IEEE 11073 state machine and flow of information exchange. '''This is located int he repository in folder [https://github.com/universAAL/lddi/tree/master/lddi.common lddi.common]'''.
 
-[[Continua Integration#Component 4: Continua Health Manager universAAL service| '''Continua Health Manager universAAL service (universAAL service)''']]: provide Continua Health manager services to any other universAAL service.
+*[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice '''Continua Health Manager universAAL service''']: Provides a Continua Health manager "Exporter" with services and events registered in universAAL.
 
-[[Continua Integration#Component 5: Continua Health Manager universAAL caller| '''Continua Health Manager universAAL caller  (universAAL service)''']]: caller to request Continua Health Alliance manager services execution.
+*[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.continuahdpmanager.caller.test '''Continua Health Manager universAAL caller''']: Example caller to request Continua Health Alliance manager services execution.
 
-[[Continua Integration#Component 6: Continua Health Manager universAAL subscriber| '''Continua Health Manager universAAL subscriber  (universAAL service)''']]: subscriber test to receive Continua Health Alliance manager events. 
+*[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test '''Continua Health Manager universAAL subscriber''']: Example subscriber test to receive Continua Health Alliance manager events. 
 
+<!--
 [[Continua Integration#Component 7: Continua Health Manager universAAL server for Windows 7 OS| '''universAAL Continua Manager Server (Sample for Windows)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
 
 [[Continua Integration#Component 8: Continua Health Manager universAAL server for Ubuntu OS| '''universAAL Continua Manager Server (Sample for Unix)''']]: full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors.
+
+-->
+
+==Installation==
+Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. One important note that should be taken into account: as prior step to exchange data bytes between Continua agents and managers both should have been paired first. Developed libraries doesn't have an automatic process to manage this task so you should use any bluetooth manager software available for download.
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI5.png|350px|center|Bluetooth software manager with Continua paired devices (Ubuntu 12.10 OS)]]
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI6.png|350px|center|Bluetooth software manager with Continua paired device (Windows 7 OS + Toshiba stack)]]
+
+There is an important lack of SDK (Software Development Kit) Bluetooth stacks with the HDP profile enabled. For Microsoft Windows platforms the most popular is those provided by Toshiba Corporation (available for download free of charge but requires to sign a [https://aps2.toshiba-tro.de/bluetooth_sdk/Bluetooth.aspx License Agreement before using the libraries]). On the other hand version 1.0 of the HDP profile is supported by [http://www.bluez.org/ BlueZ] (the official GNU/Linux Bluetooth protocol stack) and for Android OS from [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP 4.0 version (API level 14)]. In spite of BlueZ and Android solutions are able to establish connections to Continua Health devices through appropriate file descriptors, received data frames should be interpreted using an additional component which implements the ISO/IEEE 11073 specifications.
+
+===Windows===
+[http://bluecove.org/ Bluecove] is the most common Java library for Bluetooth development in Windows environments. This SDK is built over Winsock, widcomm and bluesoleil stacks. Any of them have required implementation of L2CAP and MCAP layers according x073 standard, so unfortunately Bluecove doesn't work with HDP devices. For that reason, the things to be done in order to enable HDP support with Bluecove SDK and universAAL middleware are: 
+* Definition and implementation of MCAP and HDP layers over L2CAP or employ a more close library as the aforementioned Toshiba SDK stack. 
+* ISO/IEEE 11073 library in order to understand HDP frames.
+* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi1.png|350px|center|universAAL developer prior tasks inside Windows OS]]
+
+===GNU/Linux===
+[http://www.bluez.org/ BlueZ] (GPL license) is the official Linux Bluetooth protocol stack and supports all core Bluetooth protocols and layers required to establish HDP connections between agents and managers (Bluetooth Health Device Profile version 1.0 specification). The source code is developed in C language, not Java, so an extra effort should be done in order to integrate in that development inside universAAL core (Java code). The things to be done in order to enable HDP support with BlueZ SDK and universAAL middleware are:
+* Dynamic link library (file with .so extension in GNU/Linux domains) in C and through the open inter-process communication system D-Bus: [http://www.freedesktop.org/wiki/Software/dbus].
+* C/Java gateway through Java Native Interface (JNI) technology: [http://docs.oracle.com/javase/6/docs/technotes/guides/jni/]. 
+* ISO/IEEE 11073 library in order to understand HDP frames.
+* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi2.png|350px|center|universAAL developer prior tasks inside GNU/Linux OS]]
+
+===Android OS===
+As has been previously mentioned, Android OS (Apache License 2.0) supports Bluetooth HDP profile since 4.0.x version: [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP]. It is based on BlueZ stack but in this case the integration between the upper (application level) and the lower (Bluetooth stack) layers are done in pure Java code (JSR-82 implementation in fact). So in this case the things to be done in order to enable HDP support with Android SDK and universAAL middleware are:
+* ISO/IEEE 11073 library in order to understand HDP frames.
+* An universAAL wrapper to release Health data measured with HDP devices inside universAAL middleware through context bus.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi3.png|350px|center|universAAL developer prior tasks inside Android OS]]
 
 == Component 1: Windows OS HDP manager ==
 
 ===Black box description===
 Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications. 
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''hdpNativeLib_win_x86_32.dll''
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/windows/x86_32/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/windows/x86_32]
-|-
-|}
 
 
 ===Requirements===
@@ -123,22 +93,6 @@ This development uses the TOSHIBA Bluetooth stack (v7.10) for Windows SDK develo
 
 ===Black box description===
 Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''libHDPnative_unix_32.so''
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_32/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/unix/unix_32]
-|-
-|}
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | File name: ''libHDPnative_unix_64.so''
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/dll/unix/unix_64/ ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/dll/unix/unix_64]
-|-
-|}
 
 ===Requirements===
 
@@ -198,33 +152,6 @@ There are some research as well as sales versions of the ISO/IEEE 11073 implemen
 At the end, in order to avoid external dependencies and to be free to license the source code with the license chosen by the universAAL Consortium we prefer to develop our own version of the ISO/IEEE 11073 standard from scratch. The result is a pure Java library with no external dependencies licensed with an Apache v2.0 license.
 Java implementation of the ISO/IEEE 11073 which is able to understand x073 frames received from Continua Health Alliance certified agents. 
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.lib.ieeex73std''
-|-
-|  Maven artefact
-| org.universAAL.lddi/lddi.lib.ieeex73std
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.lib.ieeex73std/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.common/lddi.lib.ieeex73std ''&lt;svn&gt;''/lddi/trunk/lddi.common/lddi.lib.ieeex73std]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.lib.ieeex73std/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.lib.ieeex73std/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.lib.ieeex73std/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.lib.ieeex73std/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.lib.ieeex73std ''&lt;maven-release-lddi&gt;''/lddi/lddi.lib.ieeex73std]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.lib.ieeex73std/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.lib.ieeex73std/]
-|-
-|}
-
 ===Features===
 * MDER encoder/decoder component.
 * Status machine component.
@@ -245,33 +172,6 @@ This library has been developed from scratch taking into account ISO/IEEE standa
 ===Black box description===
 Continua Health Alliance gateway is the application in charge of provide Continua Health manager services to any other universAAL service. Profiles, restrictions and expected features about Continua Health managers has been done here.
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.bluetooth.continuahdpmanagerservice''
-|-
-|  Maven artefact
-| org.universAAL.lddi/lddi.bluetooth.continuahdpmanagerservice
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.bluetooth.continuahdpmanagerservice/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.bluetooth.continuahdpmanagerservice/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.bluetooth.continuahdpmanagerservice/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice ''&lt;maven-release-lddi&gt;''/lddi/lddi.bluetooth.continuahdpmanagerservice]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.bluetooth.continuahdpmanagerservice/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.bluetooth.continuahdpmanagerservice/]
-|-
-|}
-
 ===Features===
 * Continua HDP manager service.
 * Start and stop Continua HDP managers.
@@ -286,33 +186,6 @@ To offer a control point to HDP managers.
 ===Black box description===
 Caller test to request Continua Health Alliance manager services execution. This is the appropriate place where the Continua Health Manager applications should be switched on/off.
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.continuahdpmanager.caller.test''
-|-
-|  Maven artefact
-| org.universAAL.lddi/lddi.continuahdpmanager.caller.test
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.continuahdpmanager.caller.test/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.caller.test]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.caller.test/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.continuahdpmanager.caller.test/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.caller.test/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.continuahdpmanager.caller.test/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.caller.test ''&lt;maven-release-lddi&gt;''/lddi/lddi.continuahdpmanager.caller.test]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.caller.test/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.continuahdpmanager.caller.test/]
-|-
-|}
-
 ===Features===
 * Continua HDP manager caller.
 
@@ -323,33 +196,6 @@ To request HDP manager services.
 
 ===Black box description===
 Subscriber test to receive Continua Health Alliance manager events.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.continuahdpmanager.subscriber.test''
-|-
-|  Maven artefact
-| org.universAAL.lddi/lddi.continuahdpmanager.subscriber.test
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.continuahdpmanager.subscriber.test/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test ''&lt;svn&gt;''/lddi/trunk/lddi.bluetooth/lddi.continuahdpmanager.subscriber.test]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/ ''&lt;ci-lddi&gt;''org.universAAL.lddi$lddi.continuahdpmanager.subscriber.test/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.continuahdpmanager.subscriber.test/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test ''&lt;maven-release-lddi&gt;''/lddi/lddi.continuahdpmanager.subscriber.test]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.continuahdpmanager.subscriber.test/ ''&lt;maven-snapshots-lddi&gt;''/lddi/lddi.continuahdpmanager.subscriber.test/]
-|-
-|}
 
 ===Requirements===
 See this building block requirements.
@@ -365,8 +211,8 @@ x073 Continua agent context subscriber (agent events will be received over unive
 
 ===Black box description===
 universAAL Continua Manager server (windows OS version). Full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors. When a new measurement is received from the Continua agents, data can be published throught universAAL context bus.
-
-===Bundles===
+<!--
+Bundles
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.uaalContinuaManagerClient''
 |-
@@ -389,7 +235,7 @@ universAAL Continua Manager server (windows OS version). Full sample ready to wo
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''&lt;maven-snapshots-lddi&gt;''/support/samples/]
 |-
 |}
-
+-->
 ===Requirements===
 Additionally, this artefact has the following requirements:
 * The "lib" folder must contain the DLL file: hdpNativeLib_win_x86_32.dll. Otherwise the HDP data won´t be exchanged between agents and managers.
@@ -408,7 +254,7 @@ x073 Continua server for Windows environments: get measured data from real devic
 ===Black box description===
 universAAL Continua Manager server (GNU/Linux OS version). Full sample ready to work with Continua Health Alliance weighing scales as well as arm blood pressure monitors. When a new measurement is received from the Continua agents, data can be published throught universAAL context bus.
 
-===Bundles===
+<!--Bundles
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''lddi.uaalContinuaManagerClient''
 |-
@@ -431,7 +277,7 @@ universAAL Continua Manager server (GNU/Linux OS version). Full sample ready to 
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/support/samples/ ''&lt;maven-snapshots-lddi&gt;''/support/samples/]
 |-
 |}
-
+-->
 ===Requirements===
 Additionally, this artefact has the following requirements:
 * The "lib" folder must contain the DLL files: hdpNativeLib_unix_32.so and hdpNativeLib_unix_64.so. Otherwise the HDP data won´t be exchanged between agents and managers.
