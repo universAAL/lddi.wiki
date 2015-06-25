@@ -1,15 +1,17 @@
 ==Description==
 The main purpose of this task is to be able to integrate Continua certified devices inside universAAL platforms. For that reason and according to the previous comments, we need to develop three kinds of components (some of them can be shared between all environments without exception): 
 
-# A component in charge of manage Bluetooth HDP connections and disconnections. Interface with the lower layers and Bluetooth drivers. See components 1 and 2.
-# A component in charge of understand received HDP frames from Continua agents and accordingly move through the appropriate x073 state machine diagram. See component 3.
-# A component in charge of integrate HDP messages/Health date inside universAAL middleware. See components 4 to 12.
+# A component in charge of manage Bluetooth HDP connections and disconnections. Interface with the lower layers and Bluetooth drivers.
+# A component in charge of understand received HDP frames from Continua agents and accordingly move through the appropriate x073 state machine diagram.
+# A component in charge of integrate HDP messages/Health data inside universAAL middleware.
 
 The first component should be ad-hoc developed for Windows and GNU/Linux OS because the Bluetooth stack is not the same in both architectures. However, the second and the third are common for all platforms and can be re-used without adding external libraries neither dependencies.
 
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI4.png|350px|center|Continua and universAAL integration global strategy]]
 
 ===Features===
+* Native library (.dll) in Microsoft Visual C++ language for Windows 7 OS (x86_32).
+* JNI wrapper for Windows 7 OS (native library - universAAL middleware).
 
 ===Artifacts===
 The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module.
@@ -33,8 +35,7 @@ The following Maven artifacts, bundles and libraries from the LDDI repository ar
 -->
 
 ==Installation==
-===Pair the device===
-Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. One important note that should be taken into account: as prior step to exchange data bytes between Continua agents and managers both should have been paired first. Developed libraries doesn't have an automatic process to manage this task so you should use any bluetooth manager software available for download.
+Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. In any case, the important first step is obvious: The Bluetooth device should have been paired first. Then you can continue the installation steps depending on your OS:
 <!--
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI5.png|350px|center|Bluetooth software manager with Continua paired devices (Ubuntu 12.10 OS)]]
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI6.png|350px|center|Bluetooth software manager with Continua paired device (Windows 7 OS + Toshiba stack)]]
@@ -48,9 +49,11 @@ Developed source code is independent of any bluetooth dongle, so it doesn't matt
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi1.png|350px|center|universAAL developer prior tasks inside Windows OS]]
 -->
 ====Compile the Exporter====
-The binaries of the Exporter (the Continua Health Manager universAAL service) available in our Maven repository are compiled for Linux. You will have to compile for Windows yourself:
+The binaries of the Exporter (the Continua Health Manager universAAL service) available in our Maven repository are compiled for Windows. In any case, if you need to compile for Windows yourself:
 #Import in your IDE the project in https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice .
-#In its ''lib'' folder, make sure you only have the right DLL for windows: [https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/windows/x86_32 hdpNativeLib_win_x86_32.dll]. (We found the 64 bit one does not work, if you have a PC with an x86_64 architecture you can use the x86_32 version of the DLL - if Eclipse and Jva are 32bit versions).
+#In its ''lib'' folder, make sure you only have the right DLL for windows: [https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/windows/x86_32 hdpNativeLib_win_x86_32.dll]. (We found the 64 bit one does not work, if you have a PC with an x86_64 architecture you can use the x86_32 version of the DLL - if Eclipse and Java are 32bit versions).
+#Edit the hdpManager class constant <code>dll_library_name_win_32</code> and give it the name of the file in the lib folder (e.g. "hdpNativeLib_win_x86_32.dll").
+#Edit the pom.xml <code><nowiki><Bundle-NativeCode></nowiki></code> and put the appropriate OS values. For instance: <code>hdpNativeLib_win_x86_32.dll; osname=Windows7; processor=x86</code>.
 #Compile the project with a Maven install (''right click > run as > Maven Install'' from Eclipse, ''mvn install'' from command line).
 #Make sure you use this compiled jar file in the next step.
 
@@ -77,32 +80,6 @@ Alternatively you can simply install the Karaf feature (''uAAL-LDDI-BluetoothCon
 Android OS (Apache License 2.0) supports Bluetooth HDP profile since 4.0.x version: [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP]. It is based on BlueZ stack but in this case the integration between the upper (application level) and the lower (Bluetooth stack) layers are done in pure Java code (JSR-82 implementation in fact).
 
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi3.png|350px|center|universAAL developer prior tasks inside Android OS]]
-
-== Component 1: Windows OS HDP manager ==
-
-===Black box description===
-Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications. 
-
-
-===Requirements===
-
-Additionally, this artefact has some mandatory requirements in order to successfully exchange health data between our manager application and real Continua devices: 
-* '''Version v7.00.16''' (not upper neither lower) of the Bluetooth Toshiba Stack should be installed. This is an important requirement of the Bluetooth SDK so please, ensure you have the appropriate version of the driver otherwise this code won´t work.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI7.png|350px|center|Toshiba Bluetooth driver version]]
-
-* Your '''C:\Windows\System32''' path must contain '''mfc100ud.dll''' and '''msvcr100d.dll''' files. Both dlls are provided by the Microsoft .NET framework. Please, ensure both files are in the right folder otherwise a dependende. 
-* After some additional research it seems that the x64 version of the native library released by Toshiba stuff (Toshiba SDK) does not work. Although the application does not crash, the aforementioned file is unable to open new HDP channels (this is the first mandatory required step in the process). If you have a PC with an x86_64 architecture one possible solution is to load the x86_32 version of the DLL (just take into account that the Eclipse IDE (for developers) as well as the Java JDK available in your computer must be a version for 32 bits. Otherwise it does not work).
-
-===Features===
-* Native library (.dll) in Microsoft Visual C++ language for Windows 7 OS (x86_32).
-* JNI wrapper for Windows 7 OS (native library - universAAL middleware).
-
-===Design decisions & specification===
-The native library must be stored inside the '''lib''' folder in the root path of the bundle (if the lib folder does not exist, just create it and copy the dll inside it).
-
-===Initial implementation from selected input projects===
-This development uses the TOSHIBA Bluetooth stack (v7.10) for Windows SDK developed by Toshiba INC corporation. This SDK is based on Microsoft Visual Studio C/C++ 6.0 or later and the Toshiba Bluetooth stack (v7.00.16) [http://aps2.toshiba-tro.de/kb0/HTD9602MK0000R02.htm]. All rights to the SDK are owned by Toshiba Corp. According the License Agreement signed with Toshiba Corp. we MAY use the SDK solely for the purpose of development our own applications and drivers. we MAY NOT may copies, publish or distribute all or parts of the SDK.
 
 == Component 2: GNU/Linux OS HDP manager ==
 
