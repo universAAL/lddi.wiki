@@ -14,13 +14,13 @@ The first component should be ad-hoc developed for Windows and GNU/Linux OS beca
 * JNI wrapper for Windows 7 OS (native library - universAAL middleware).
 
 ===Artifacts===
-The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module.
+The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the Bluetooth-Continua Integration module.
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/windows '''Windows OS HDP manager''']:Native library to exchange data between Bluetooth lower layer drivers (Toshiba stack) and Continua devices as well as upper layers and manager aplications.
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/unix '''GNU/Linux OS HDP manager''']: Native library to exchange data between Bluetooth lower layer drivers (BlueZ stack) and Continua devices as well as upper layers and manager aplications. 
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.ieeex73std '''ISO/IEEE 11073 standard implementation''']: ISO/IEEE 11073 state machine and flow of information exchange. '''This is located int he repository in folder [https://github.com/universAAL/lddi/tree/master/lddi.common lddi.common]'''.
+*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.ieeex73std '''ISO/IEEE 11073 standard implementation''']: ISO/IEEE 11073 state machine and flow of information exchange. '''This is located in the repository in folder [https://github.com/universAAL/lddi/tree/master/lddi.common lddi.common]'''.
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice '''Continua Health Manager universAAL service''']: Provides a Continua Health manager "Exporter" with services and events registered in universAAL.
 
@@ -35,14 +35,14 @@ The following Maven artifacts, bundles and libraries from the LDDI repository ar
 -->
 
 ==Installation==
-Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. In any case, the important first step is obvious: The Bluetooth device should have been paired first. Then you can continue the installation steps depending on your OS:
+Developed source code is independent of any bluetooth dongle, so it doesn't matter which model or manufacturer you choose to test the libraries. In any case, the important first step is obvious: The Bluetooth device should have been paired first. Then you can continue the next installation steps depending on your OS, and finalize by installing the right bundles in OSGi.
 <!--
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI5.png|350px|center|Bluetooth software manager with Continua paired devices (Ubuntu 12.10 OS)]]
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI6.png|350px|center|Bluetooth software manager with Continua paired device (Windows 7 OS + Toshiba stack)]]
 -->
 ===Windows===
 ====Install the stack====
-[http://bluecove.org/ Bluecove] is the most common Java library for Bluetooth development in Windows environments but it doesn't work with HDP devices. An alternative is using the Toshiba SDK stack.
+"Bluecove" is the most common Java library for Bluetooth development in Windows environments but it doesn't work with HDP devices. An alternative is using the Toshiba SDK stack.
 #Install Toshiba SDK Stack version Version v7.00.16. It has to be precisely that version. [https://aps2.toshiba-tro.de/bluetooth_sdk/Bluetooth.aspx Available for download] free of charge but requires to sign a License Agreement before using the libraries.
 #Your C:\Windows\System32 path must contain mfc100ud.dll and msvcr100d.dll files. Both dlls are provided by the Microsoft .NET framework. Please, ensure both files are in the right folder.
 <!--
@@ -57,29 +57,32 @@ The binaries of the Exporter (the Continua Health Manager universAAL service) av
 #Compile the project with a Maven install (''right click > run as > Maven Install'' from Eclipse, ''mvn install'' from command line).
 #Make sure you use this compiled jar file in the next step.
 
-====Install the bundles====
-In your OSGi environment you need to install the following bundles:
-*...Middleware bundles...
-*org.unviersAAL.ontology/ont.phWorld/x.y.z
-*org.unviersAAL.ontology/ont.measurement/x.y.z
-*org.unviersAAL.ontology/ont.health.measurement/x.y.z
-*org.unviersAAL.ontology/ont.device/x.y.z
-*org.unviersAAL.ontology/ont.personalhealthdevice/x.y.z
-*org.unviersAAL.ontology/ont.ont.continuahealthmanager/x.y.z
-*org.universAAL.lddi/lddi.lib.ieeex73std/x.y.z (Not a bundle, use ''wrap:'')
-*org.universAAL.lddi/lddi.bluetooth.continuahdpmanagerservice/x.y.z
-
-Alternatively you can simply install the Karaf feature (''uAAL-LDDI-BluetoothContinua'') from the LDDI Karaf features. There is also a set of test applications in the Karaf feature (''uAAL-LDDI-BluetoothContinua.test'').
-
 ===GNU/Linux===
-[http://www.bluez.org/ BlueZ] (GPL license) is the official Linux Bluetooth protocol stack and supports all core Bluetooth protocols and layers required to establish HDP connections between agents and managers (Bluetooth Health Device Profile version 1.0 specification). The source code is developed in C language, not Java, so an extra effort should be done in order to integrate in that development inside universAAL: use Dynamic link library through the open inter-process communication system [http://www.freedesktop.org/wiki/Software/dbus D-Bus] and C/Java gateway through [http://docs.oracle.com/javase/6/docs/technotes/guides/jni/ Java Native Interface (JNI) technology]. 
-
+====Install the stack====
+[http://www.bluez.org/ BlueZ] is the official Linux Bluetooth protocol stack and supports all core Bluetooth protocols and layers required to establish HDP connections between agents and managers (Bluetooth Health Device Profile version 1.0 specification). The source code is developed in C language, not Java, so we use [http://www.freedesktop.org/wiki/Software/dbus D-Bus] library through the open inter-process communication system  and C-Java gateway through [http://docs.oracle.com/javase/6/docs/technotes/guides/jni/ Java Native Interface (JNI) technology]. 
+<!--
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi2.png|350px|center|universAAL developer prior tasks inside GNU/Linux OS]]
+-->
+#Make sure you have '''Java JDK''' and not '''Open JDK''' (64 bit Oracle JDK version don't work on 32 bit OS, ensure you are working with the appropriate binaries package).
+#Install '''BlueZ''' version 4.80 or higher (we recommend at least 4.96): [http://www.bluez.org/].
+#Install '''D-Bus''' version 1.4.14: [http://www.freedesktop.org/wiki/Software/dbus].
 
-===Android OS===
+====Compile the Exporter====
+The binaries of the Exporter (the Continua Health Manager universAAL service) available in our Maven repository are compiled for Windows. For Linux, you need to compile with the right library yourself:
+#Import in your IDE the project in https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/lddi.bluetooth.continuahdpmanagerservice .
+#In its ''lib'' folder, make sure you only have the right ''.so'' library for Linux 32 or 64 bits: [https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/unix/unix_32 libHDPnative_unix_32.so.zip] or [https://github.com/universAAL/lddi/tree/master/lddi.bluetooth/dll/unix/unix_64 libHDPnative_unix_64.so.zip].
+#Edit the hdpManager class constant <code>dll_library_name_win_32</code> and give it the name of the file in the lib folder (e.g. "libHDPnative_unix_32.so"). You can also change the name of the constant if you want.
+#Edit the pom.xml <code><nowiki><Bundle-NativeCode></nowiki></code> and put the appropriate Linux OS values.
+#Compile the project with a Maven install (''right click > run as > Maven Install'' from Eclipse, ''mvn install'' from command line).
+#Make sure you use this compiled jar file in the next step.
+
+<!--
+___Android OS___
 Android OS (Apache License 2.0) supports Bluetooth HDP profile since 4.0.x version: [http://developer.android.com/guide/topics/connectivity/bluetooth.html#HDP]. It is based on BlueZ stack but in this case the integration between the upper (application level) and the lower (Bluetooth stack) layers are done in pure Java code (JSR-82 implementation in fact).
 
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Lddi3.png|350px|center|universAAL developer prior tasks inside Android OS]]
+-->
+
 
 == Component 2: GNU/Linux OS HDP manager ==
 
