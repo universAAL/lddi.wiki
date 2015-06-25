@@ -36,6 +36,32 @@ It is designed to be independent of any particular hardware platform. A KNX Devi
 
 Due to this facts and the high market penetration of KNX the LDDI group will develop a structured and adaptable framework to integrate KNX installations in universAAL.
 
+===OSGi Device Access Specification===
+LDDI uses the [http://books.google.at/books?id=SHaQRLG86foC&pg=PA209&lpg=PA209&dq=SAIL+Sensor+Abstraction+and+Integration+Layers&source=bl&ots=H8_h1KlLwu&sig=AmsYOans6y9BZWphODYcJ9xOKUI&hl=de&sa=X&ei=SBXdUYSFN4LWtAadkoFA&ved=0CGYQ6AEwBQ#v=onepage&q=SAIL%20Sensor%20Abstraction%20and%20Integration%20Layers&f=false SAIL three-tier architecture]. There are clear interfaces between access, abstraction and integration layer. The OSGi Device Access Specification (OSGi DAS) is used to manage the coupling of OSGi services between the three layers. Existing software projects are used ([http://felix.apache.org/site/osgi-specification-implementations.html Apache Felix DeviceAccess]) which implement the matchmaking process for devices and drivers registered on the OSGi registry. This is a standardized API within the OSGi framework which give developers clear guidelines to develop additional device drivers for the universAAL platform. Furthermore, OSGi DAS enforces components to be exchangeable (e.g. usage of different drivers for devices). This approach follows also the project reviewers recommendation to have standardized APIs.
+
+The matchmaking between an ''OSGi device service'' (representing one KNX group address, and registered in the OSGi registry) and the ''OSGi KNX device driver'' provided by other bundles, is done by Apache Felix DeviceManager which is currently available as 0.9.0 Snapshot version [http://svn.apache.org/repos/asf/felix/trunk/deviceaccess/ here].
+There is a dependency to an additional bundle, namely Apache Felix DependencyManager which is available [http://svn.apache.org/repos/asf/felix/trunk/dependencymanager/ here].
+
+To make the device-driver matchmaking work for LDDI-KNX artifacts, both of these bundles must be activated in your OSGi framework at runtime!
+
+===Independent living activity hub===
+The universAAL KNX integration design provides a common standardized abstraction model for sensor hardware (ISO 11073-10471) to enforce interoperability. Integration of personal health devices follow specifications of the same Standards family (ISO 11073), as proposed by the Continua Healthcare Alliance. (full name of the standard: CEN ISO/IEEE 11073 Health informatics - Medical / health device communication standards -- Part 10471: Device specialization: Independent living activity hub) 
+
+KNX components are not aware of the ISO 11073 standard. No KNX components exist that implement an so called ''ISO Agent''. universAAL KNX integration design tries to integrate non-ISO11073-aware sensor technologies. Besides KNX there are other sensor technologies that can be integrated on the universAAL node using the same data model.
+
+The current design does not foresee fully Agent-Manager communication from the base standard ISO 11073-20601, because this would be a massive overhead with little benefit for HA component integration. But, by following this design, it will be easier to integrate future products which cover this standard (available products are listed on the Continua homepage [http://www.continuaalliance.org/products/product-showcase]). Only the nomenclature (domain model and notation) is implemented yet, which is an essential component in the abstraction layer to enable interoperability between different HA technologies.
+
+ISO 11073 Domain Information Model consists of definitions for:
+
+*Sensortypes
+*Event/Messagetypes
+*Locations
+
+===Avoid the Abstraction layer===
+There is also an alternative for developers who don't want to use another abstraction model but want to integrate their devices straight into the universAAL platform. The Access Layer component can be directly coupled to the Integration Layer component because both coupling borders (Access/Abstraction Layer and Abstraction/Integration Layer) are managed by OSGi DAS.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI-layers-KNX-ISO11073-uAAL-v2.png|780px|thumb|center|KNX integration design]]
+
 == ZigBee ==
 ZigBee is a specification for small, low-power digital radios based on an IEEE 802 standard for personal area networks. Applications include wireless light switches, electrical meters with in-home-displays, and other consumer and industrial equipment that requires short-range wireless transfer of data at relatively low rates. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs (wireless personal area networks), such as Bluetooth. ZigBee is targeted at radio-frequency (RF) applications that require a low data rate, long battery life, and secure networking.
 
