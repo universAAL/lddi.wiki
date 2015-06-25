@@ -1,37 +1,14 @@
-<span style="font-size: small">
-<< prev 
-</span> <span style="font-size: medium"> | 
-['''1'''] 
-[[General Design Decisions from Consolidation Process|2]] 
-[[KNX Integration|3]]
-[[ZigBee Integration|4]]
-[[Continua Integration|5]] 
-[[FS20 Integration|6]]
-| </span> <span style="font-size: small"> 
-[[General Design Decisions from Consolidation Process|next >>]]</span>
+''" Binding hardware nodes that are not "universAAL-aware" but are networking-enabled using specific standards, such as KNX, Athena, ZigBee, IEEE 11073, ... "''
 
- 
-
-
-
-<font size="6">Introduction to the Local Device Discovery and Integration Expert Group</font>
-
-
-== ID Card ==
+The LDDI group aims at defining an abstraction layer that is able to represent and to facilitate the integration of sensors and actuators embedded in AAL spaces. The term of sensor does not refer to electronic devices that measure a physical quantity and converts it into a signal which can be read by an observer or by an instrument, neither the term actuator is used to represent  mechanical device that transforms energy for moving or controlling a mechanism. Rather, we refer to sensors and actuators as devices with some computational and communication capabilities, namely sensor nodes.  Sensor nodes usually may group several sensors and actuators on the same board, however sensor nodes have still limited resources and generally they are not able to use all the protocol stack foreseen by a fully featured component or service of an AAL platform.
 
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Local Device Discovery and Integration''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GForge Project
 | http://forge.universaal.org/gf/project/lddi/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/lddi
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Issue Tracker
 | http://forge.universaal.org/gf/project/lddi/tracker/
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
@@ -50,64 +27,16 @@
 | http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/
 |}
 
-== Definition ==
-''" Binding hardware nodes that are not "universAAL-aware" but are networking-enabled using specific standards, such as KNX, Athena, ZigBee, IEEE 11073, ... "''
+== [[Design]] ==
 
-The LDDI group, originally named HAL as Hardware Abstraction Layer, aims at defining an abstraction layer that is able to represent and to facilitate the integration of sensors and actuators embedded in AAL spaces. 
-The term of sensor does not refer to electronic devices that measure a physical quantity and converts it into a signal which can be read by an observer or by an instrument, neither the term actuator is used to represent  mechanical device that transforms energy for moving or controlling a mechanism. Rather, we refer to sensors and actuators as devices with some computational and communication capabilities, namely sensor nodes. 
-Sensor nodes usually may group several sensors and actuators on the same board, however sensor nodes have still limited resources and generally they are not able to use all the protocol stack foreseen by a fully featured component or service of an AAL platform.
+== [[KNX Integration]] ==
 
-In this regard the group should identify and analyse the components and layers defined by the input projects. The group should take into account the different technical solutions to integrate sensors  and actuators, which may include limitation (i.e. data model limited to a particular technology), innovation (i.e. the definition of a Domain Specific Language), and so on.
+== [[ZigBee Integration]]==
 
-==Scope ==
-; Enumeration of the sensors/actuator technologies used in AAL Space domain
-: We should consider which technologies and/or devices are integrated by existing solutions with respect to the sensor and actuator that are actually installed in AAL Space. In particular, we should at least take into account the technologies used by the following domain: domotic system, eHealth, entertainment, and Smart Energy. 
-; Integration model for data access and control of sensor nodes
-: It is important to identify the way the existing solutions allow the access to device, which may impact on  the deployment of a real environment and the usability for external components that try to access to the such an abstraction layer. Many access models and  protocols can be considered: restful, web services, RPC, adapters, gateways and  surrogates.
-; Data format and representation of information
-:We should encourage the usage of portable data format (i.e.: Ontology) when describing the devices and we must pay attention on the data representation provided by candidate solutions which may require effort to be translated to other formats. High level context information is usually associated and managed by the upper level of a context-aware architecture, but sometime it is useful to bind and save such information at low level, inside the sensor node (e.g. the node is portable and may traverse different AAL spaces).
-; Common issues on integration of sensor subsystem: The integration provided by LDDI should cope with common problems such as
-:# discovery of devices: for instance by automatic discovery vs  manual installation of each device.  This might depend on the technology being abstracted. But in any case it should be aware of the device status  (device management: e.g. autom. reconnection)
-:# configuration of devices: depending on the device it may require a configuration for optimizing battery-life, avoiding network overloading, and other aspects which the LDDI should provide 
-:# update/upgrade of the subsystem: in case of a sensor which the user bought out-of-the-shelf when he installs in a AAL Space, how does LDDI react to the new device? The LDDI should allow hot changes either in terms of changes to the configuration and the devices which is integrating
-:# security aspects: data captured by the networked sensors may represent personal information (i.e.: health values) , the same security level defined by the sensor networks should be offered when networks are integrated together. The group should cooperate with Security Expert Group to highlight possible problems and solutions.
+== [[Continua Integration]] ==
 
-==Relationship to the Concrete Architecture==
+== [[FS20 Integration]] ==
 
-The Hardware Abstraction building block defined in the deliverable D1.3-B  is supposed to facilitate the binding of not AAL-aware nodes. Such nodes are sensors with limited memory or computational capabilities, but still networking-enabled and using custom protocols. The Hardware abstraction building block will generalise all the simple hardware resources, like sensors and actuators and medical devices, available in AAL spaces. 
+== [[ZWave Integration]] ==
 
-Next figure shows universAAL concrete architecture with highlighted LDDI building block: 
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/ArchLDDIHighlight.png|800px]]
-
-The abstraction is realized mainly with the definition of a universAAL ontology that takes into account the device profiles of several hardware manufactures and industrial alliances. The concrete implementation of this building block will be based on the OSGi platform, which has been selected as reference platform for the middleware implementation. As consequence the definition of a Device Abstraction Layer for the OSGi platform, as a set of standard device API defined accordingly to the universAAL ontology, will be the link with the Concrete Architecture. The Hardware abstraction Layer will be merged with the three-layered architecture which has been derived from the analysis of the inputs projects and described below in the consolidate conclusion section. As discussed later, the set of Java interfaces constituting the Device Abstraction Layer will be implemented by objects belonging to the Abstraction Layer and used by the Integration Layer of the 3-layered architecture of sensor gateways.
-
-== Requirements ==
-
-* '''RC5_R2''' ''Interoperability with AAL-hardware:'' Interaction devices, displays and sensors are integral parts of an AAL-environment. The reference architecture shall specify how different hardware protocols can be integrated.
-
-* '''RC5_TR2''' ''A mechanism for integration of different hardware communication protocols:'' A mechanism for integration of different hardware communication protocols shall be defined.<br/>''Rationale:'' Hardware, like TVs, mobile devices and sensors are an important aspect of AAL-technology. Reuse of these devices in AAL services is important for reducing costs and simplifying adoption of this new technology. In order to be able to reuse, different devices, communication and service composition protocols must be integrated with universAAL.
-
-* '''RC5_TR4''' ''Semantic interoperability between applications and services:'' The system shall support semantic interoperability between applications and services.<br/>''Rationale:'' Semantic interoperability defines a type of interoperability that enables the highest degree of decoupling. This, in turn, enables an open system and facilitates reuse of existing services and applications. Although, in universAAL, semantic interoperability will be mostly covered as part of ser-vice orientation, semantic interoperability has also a huge impact on how processes and APIs for re-mote and hardware interoperability will be defined.
-
-* '''RC6_TR2''' ''Configuration of the AAL Services:'' The system shall provide services and tools to support the configuration of new soft-ware, hardware and service. The configuration mechanisms should be easy to manage also for relatives with little or no technical knowledge, this would enhance acceptance of the platform.<br/>''Rationale:'' The configuration helps to combine the new components with the existing AAL Space. This is a static configuration approach, which is only done once at installation time.
-
-* '''RC6_TR3''' ''Personalization of the AAL Service:'' The system shall provide services and tools to support the personalisation of new software, hardware and service.<br/>''Rationale:'' The personalisation helps to install the necessary software to establish the AAL Space and to adapt the AAL space to the special personal needs of the end user. This is in dynamic configuration approach, which can be done during runtime.
-
-* '''RC6_TR5''' ''Control of Devices:'' The system shall provide replacement of commodities goods and old or broken hardware component.<br/> ''Rationale:'' The monitor of the devices in the AAL Space allows to react accordingly like e.g. re-placement of broken hardware
-
-* '''RC8_TR4''' ''Uniform communication protocol and API:'' Inter-component communication infrastructure shall provide a uniform communication protocol and API to components that hide possible underlying different communication protocols.<br/> ''Rationale:'' [..] different communication protocols should be supported to enhance acceptability of the platform. Hiding these different protocols under a uniform API simplifies the development of new applications.
-
-* '''RC8_TR11''' ''Plug-and-play mechanism for automatic subsystem detection:'' The user should have the possibility to add plug-and-play subsystems that are automatically detected and integrated in a dynamic way.<br/> ''Rationale:'' Plug and play behaviour will significantly ease the integration of new components and hardware.
-
-== Chapters ==
-
-*[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[KNX Integration|Integration of KNX]]
-*[[ZigBee Integration|Integration of ZigBee]]
-*[[Continua Integration|Integration of Bluetooth]]
-*[[FS20 Integration|Integration of FS20]]
-<!--
-OLD:
-*[[Development agenda in universAAL|Development agenda in universAAL]]-->
+== [[Build your own Integration]] ==
