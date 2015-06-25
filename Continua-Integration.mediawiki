@@ -14,17 +14,8 @@ The first component should be ad-hoc developed for Windows and GNU/Linux OS beca
 * JNI wrapper for Windows 7 OS (native library - universAAL middleware).
 * Native library (.so) in C language for GNU/Linux OS (x86_32 and x86_64).
 * JNI wrapper for GNU/Linux OS (native library - universAAL middleware).
-* MDER encoder/decoder component.
-* Status machine component.
-* Nomenclature component.
-* Device specialization component.
-* APDUs manager.
-* Domain Information Model (DIM) component.
-* Test classes for testing the library without real agents.
-* Continua HDP manager service.
-* Start and stop Continua HDP managers.
-* Services offered to other applications by the Continua HDP Manager ProvidedContinuaHdpManagerService.SERVICE_SWITCH_ON + ProvidedContinuaHdpManagerService.SERVICE_SWITCH_OFF. 
-* Service callee.
+* IEEE 11073 Pure java library with: MDER encoder/decoder, Status machine, Nomenclature and Device specialization components. APDUs manager and Domain Information Model (DIM) component.
+* Continua HDP manager universAAL service, with start and stop: ProvidedContinuaHdpManagerService.SERVICE_SWITCH_ON + ProvidedContinuaHdpManagerService.SERVICE_SWITCH_OFF. 
 
 ===Artifacts===
 The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the Bluetooth-Continua Integration module.
