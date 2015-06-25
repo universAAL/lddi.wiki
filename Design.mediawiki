@@ -1,25 +1,5 @@
-<span style="font-size: small">
-[[Home|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]]
-['''2''']
-[[KNX Integration|3]]
-[[ZigBee Integration|4]]
-[[Continua Integration|5]] 
-[[FS20 Integration|6]]  
-| </span> <span style="font-size: small"> 
-[[Development agenda in universAAL|next >>]]</span>
-
- 
-
-
-
-<font size="6">General Design Decisions from Consolidation Process</font>
-
-
-== Design Decisions ==
-
-From the analysis of the solutions adopted by the input projects, a common pattern is emerged as far as the architecture layering is concerned for the sensor networks integration. With few differences the architecture is typically organized upon three layers, as depicted in Figure 1:  namely the ''Access'', ''Abstraction'' and ''Integration'' layers. [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Three_Layer_Architecture.PNG|400px|right|Figure 1: Three layer architecture]]
+== Layer Architecture ==
+From the analysis of the solutions adopted for the different network technologies, a common pattern is emerged as far as the architecture layering is concerned for the sensor networks integration. With few differences the architecture is typically organized upon three layers, as depicted in Figure 1:  namely the ''Access'', ''Abstraction'' and ''Integration'' layers. [[https://raw.githubusercontent.com/wiki/universAAL/lddi/Three_Layer_Architecture.PNG|400px|right|Figure 1: Three layer architecture]]
 The '''Access Layer''' is usually composed of a number of technology drivers, sometime already integrated in the operating system with well defined API (e.g. Bluetooth),  sometime written from scratch or with ad hoc solution if standardized API are not available (e.g ZigBee, KNX). 
 There are two approaches generally followed to use the drivers API. In case of vertical solutions, where the interest is mainly related to the integration of few specific devices (e.g. a medical devices monitoring some physiological parameter), a controller is written that interacts directly with the specific remote devices through the drivers, and sometime provides a user interface to configure the device. We can always talk about a three-layered model, but with different meaning from that one reported by the figure, and more similar to a Model-View-Controller pattern. In the case of more general approach, the Driver API are used to provide an object-oriented style of interaction, by creating proxies, written in some programming language of the remote devices. The developer is not more bored to know the Driver API, or to know the data format of the packet, this information is hidden and encapsulated within the proxies.  The creation of proxies can be automatized whether the technology supports a discovery mechanism, and notification of new devices joining/leaving the sub-network is provided. This is the case of modern technology like UPnP, DPWS (for more info: http://en.wikipedia.org/wiki/Devices_Profile_for_Web_Services), Zigbee which are based on plug and play concepts. Other technologies like Konnex or X10 are based on configuration tools used for (certifying) the installation. Thus, the access to a configuration file or DB, created by the technician, is needed to retrieve the real displacement of the devices. In any case the proxies are simple reproduction of the remote devices with few additional properties derived by the specific configuration they assume during the installation. Semantic annotation of such proxies is often realized manually with the user intervention. Information like the name of room where the switch is installed must be provided by the user.  
 
@@ -33,52 +13,7 @@ The '''Abstraction layer''' of the figure is associated to this kind of semantic
 Finally, the '''Integration Layer''' publishes the proxies instantiated in the abstract layer by creating new endpoints according to a specific technology (e.g UPnP, Web Services, ecc). Multiple endpoints can be created for each sensor, thus providing multiple way of integrating sensor networks. 
 The three layer whether implemented on the same host machine describe a gateway solution adopted to map sensor networks to an IP-based network.
 
-== Analysis of input projects ==
-In this chapter several projects were reviewed with the focus on reusability on (mainly software) components in universAAL. Those projects are not restricted to the official input projects of universAAL defined in the ''Description of Work''. Also other, promising projects in the field of LDDI were taken into account.
-
-=== Amigo ===
-Documentation mentions BDF and EIB (''Interoperability Framework - Dynamically integrating heterogeneus devices and services, D. Sacchetti, Y. Bromberg, J. Parra, N.Georgantas, V. Issarny; Amigo Open Days, February 2008''), although only DPWS code for OSGi could be found in the source code download page: https://gforge.inria.fr/frs/?group_id=160.
-
-=== HOMER ===
-The HOMER platform for AAL applications arose from a national funded research project in Austria named ''NovaHome''. Main focus lies on an interoperable hardware integration layer as well as ISO 11073 compatibility (CEN ISO/IEEE 11073 Health informatics - Medical / health device communication standards). HOMER features several proprietary hardware integration components (Prosyst KNX, Eaton Xcomfort, Legrand). It is planned to integrate the popular open source KNX libary ''Calimero'' to be free of restrictions. Sensor information is abstracted to a common data model for the domotic domain (ISO 11073-10471-2008: Device specialization-Independent living activity hub). This data structure is used within the whole platform for e.g. reasoning functions based on state machines.
-
-''HOMER core'' components are going to be open source and published in the AALOA association (http://www.aaloa.org/). 
-
-''A modular platform for event recognition in smart homes; Fuxreiter, T.; Mayer, C.; Hanke, S.; Gira, M.; Sili, M.; Kropf, J.; AIT Austrian Inst. of Technolonogy; 12th IEEE International Conference on e-Health Networking Applications and Services (Healthcom), 2010''
-
-=== MPOWER ===
-Mpower project used different devices (Bluetooth, RS232, KNX,…) mainly for the collection of the information about the state of the elderly house. The integration of these sensors is based on the Frame-Sensor-Adapter architecture (FSA). Where an adapter is a dedicated driver for one specific technology, virtual sensor is the first abstraction layer (e.g. of type ''binary sensor'') which can have relations to different adapters (e.g. KNX, ZigBee and other), and the frame is the second abstraction layer (holds a set of sensors) which provides an interface to upper layers. 
-
-The FSA components are completely developed in Java and provide WebService interfaces to upper layers. Example implementations exist for a pulse oximeter from Nonin (Bluetooth and ISO11073) and two KNX sensors (contact switch and temperaurs sensor). As KNX stack a project from the Technical University of Vienna was used called BASys, which is also on sourceforge.net but not active (last version from 2006). A more active KNX library is ''Calimero'' which is also managed by TU Vienna and was used in the VAALID project.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/FSA1.jpg|500px|center|Figure 2: Example schema of FSA structure]]
-
-Reference: ''MPower project deliverable D2.2: Smart House and sensor integration design''
-
-Source code is available on http://sourceforge.net/projects/free-mpower/
-
-=== OASIS ===
-Within the OASIS project components for the Personal Area Network (PAN) and Body Area Network devices (BAN) has been developed, primarily those that monitor vital signs: ECG, SpO2, Pulse, Heart Rate, Pulse Wave, Activity. No specific technology bridge was used. The implementation is done only sensor by sensor.
-
-Integrated domotic sensor technologies in OASIS are EnOcean (wireless energy harvesting technology) and FS20 (wireless low cost sensors). For health data acquisition prototype sensors from one of the project partners (Fraunhofer Institute for Integrated Circuits): pulse oximeter, heartrate sensor and fall sensor.
-
-Reference: ''OASIS project deliverable D4.2.1 OASIS network connectivity gateway''
-
-=== SOPRANO ===
-In the Soprano project a open framework for AAL applications has been developed called ''openAAL'' (http://www.openaal.org). Integration of sensor technologies (KNX, Athena) was facilitated by proprietary libraries (e.g. KNX stack from Prosyst). One of the resulting prototypes of the Soprano project is an interactive TV. This was facilitated through the integration of a software Set-Top-Box over UPnP services.
-
-Reference: [http://www.soprano-ip.org/ www.soprano-ip.org]
-
-=== PERSONA ===
-The PERSONA project focused mainly to the integration of ZigBee technology. The solution adopted is based on the OSGI platfrom, where a three-layer architecture is implemented according to the refinement model described by the Device Access specification of OSGI Alliance. The solution called SAIL (Sensor Abstraction and Integration Layer) integrated the Zigbee Home Automation Profile.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/ZigBee.JPG |700px|center|Figure 3: SAIL architecture of PERSONA project]]
-
-''Amoretti M., Wientapper F., Furfari F., Lenzi S., Chessa S. Sensor data fusion for activity monitoring in ambient assisted living environments. In: proceeding of 1st International Conference on Sensor Systems and Software (Pisa, Italy, 7-8 September 2009) LNCS vol. 24 , pp. 206 - 221.  Springer, 2009''.
-<!-- http://gforge.aal-persona.org/projects/persona-sail/ -->
-
-== Adoption of technologies ==
-=== KNX ===
+== KNX ==
 KNX is a standardized (EN 50090, ISO/IEC 14543), OSI-based network communications protocol for intelligent buildings. The KNX standard is administered by the KNX Association, which, as of May 2012, had over 270 members/manufacturers from 33 countries (the complete list can be found at knx.org).
 
 One of the strengths of the KNX system, is that any product labeled with the KNX trademark is based on conformity testing carried out by KNX accredited test labs. This results in devices of different manufacturers and different applications that can be combined to a working installation.
@@ -90,26 +25,26 @@ It is designed to be independent of any particular hardware platform. A KNX Devi
 
 Due to this facts and the high market penetration of KNX the LDDI group will develop a structured and adaptable framework to integrate KNX installations in universAAL.
 
-=== ZigBee ===
+== ZigBee ==
 ZigBee is a specification for small, low-power digital radios based on an IEEE 802 standard for personal area networks. Applications include wireless light switches, electrical meters with in-home-displays, and other consumer and industrial equipment that requires short-range wireless transfer of data at relatively low rates. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs (wireless personal area networks), such as Bluetooth. ZigBee is targeted at radio-frequency (RF) applications that require a low data rate, long battery life, and secure networking.
 
 The ZigBee Alliance is a group of companies that maintain and publish the ZigBee standard.[http://www.zigbee.org/About/AboutAlliance/TheAlliance.aspx] The term ZigBee is a registered trademark of this group, not a single technical standard. The Alliance publishes application profiles that allow multiple OEM vendors to create interoperable products.
 
 The main components for integration of ZigBee standard in universAAL are provided by the ZB4OSGi project. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI SVN repository is linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL specific roadmap.
 
-=== Bluetooth (Continua-certified products) ===
+== Bluetooth (Continua-certified products) ==
 The aim of this wiki section is to make available a technical guide to enable universAAL developers community in general and LDDI experts group in particular to start developing Ambient Assisted Living (AAL) services thanks to the wireless and low-cost Bluetooth technology through the Continua Health Alliance [http://www.continuaalliance.org/] certified devices (also called agents or sources) in the healthcare domain. The '''Continua Health Alliance''' is a non-profit, open industry organization of technological companies joining together in collaboration to improve the quality of personal healthcare and provide the opportunity to develop personalized health and wellness management applications. There are more than 220 member companies[http://www.continuaalliance.org/?q=node/250] and 50 compliant devices from different manufacturers and categories [http://www.continuaalliance.org/products/product-showcase] nowadays. On the other hand, the Continua Health Alliance relies on the '''ISO/IEEE 11073 Personal Health Data standard''' for addressing the interoperability of its manufactured '''Personal Health Devices (PHDs)'''. The x073 generic data types, architectures, state machines, messages and communication models are described in the ISO/IEEE 11073-20601 (Optimized exchange protocol) framework and the data model for each PHD in the appropriate device specialization document (ISO/IEEE 11073-104xx).
 
 In the universAAL Project it is planned to integrate at least two Continua-certified devices namely a Weighing Scale and a Blood Pressure Monitor. Both from A&D Medical and both transmitting over '''Bluetooth Health Device Profile (HDP)'''. Furthermore, the Continua-proposed standard for in-home sensors measuring user activity, so called ''Independent Living Activity Hub'' (ISO 11073-10471) is adopted for sensor integration in universAAL.
 
-=== FS20 ===
+== FS20 ==
 FS20 is a simple wireless protocol developed by the german company ELV [http://www.elv.de] for the low-cost market segment of home appliances. It's main advantage is the cheap price of hardware devices. Though the protocol is not that robust than comparable protocols in this domain (e.g. KNX or ZigBee).
 
 The protocol is based on the exchange of simple events/commands between event-receiver and event-sender (more technical info: http://fhz4linux.info/tiki-index.php?page=FS20%20Protocol).
 
 In the universAAL project the integration of FS20 is done based on existing software/driver components from the Soprano project.
-
-=== EnOcean ===
+<!--
+__ EnOcean __
 EnOcean is a wireless, energy harvesting technology used primarily in building automation systems. It is not set out for international, European or national standardization; however, EnOcean GmbH is offering its technology and licenses for the patented features under license within the EnOcean Alliance framework. The concept was developed to enable batteryless sensors and switches for building automation.
 
 EnOcean technology is based on the energetically efficient exploitation of applied slight mechanical excitation and other potentials from the environment using the principles of energy harvesting. In order to transform such energy fluctuations into usable electrical energy, electromagnetic, piezogenerators, solar cells, thermocouples, and other energy converters are used. The EnOcean products (such as sensors and radio switches) do not need a battery and are engineered to operate maintenance-free. The signals from these sensors and switches can be transmitted wireless over a distance of up to 300 meters.
@@ -118,15 +53,7 @@ EnOcean technology is based on the energetically efficient exploitation of appli
 
 Within the universAAL project exemplary integration of Enocean components is planned based on several existing components.
 
-=== Energy meter sensors ===
+__ Energy meter sensors __
 An emerging technology in the smart energy domain are small energy meter devices. Several sensor manufactorers have already developed sensors for different fields of applications. E.g. small adaptor plugs for domestic power outlets for monitoring devices like TV or coffee machine. Or sensors for integration in electric circuits for e.g. monitoring energy consumption of one room, flat or house; or monitoring a set of devices, e.g. heating system.
 Examples: Eaton Xcomfort energy meter sensor (''http://www.moeller.ro/_docs/2009-Automatizari-cladiri-Engleza.pdf Page 26 and 43''). These sensors are already integrated in the HOMER platform (see above).
-
-== Chapters ==
-
-*[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[KNX Integration|Integration of KNX]]
-*[[ZigBee Integration|Integration of ZigBee]]
-*[[Continua Integration|Integration of Bluetooth]]
-*[[FS20 Integration|Integration of FS20]]
+-->
