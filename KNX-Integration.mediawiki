@@ -1,4 +1,4 @@
-==Blackbox Description==
+==Description==
 For the Home/Building Automation domain universAAL provides a solution for integrating KNX, the most popular and widespread Home and Building Automation standard in Europe.
 
 This bundle suite provides interaction facilities with KNX sensor networks. The suite includes the KNX message protocol and provides monitoring and control features for KNX devices (sensors/actuators). Incoming sensor events are converted to context events in the integration layer and are published on the universAAL context bus.
@@ -20,20 +20,22 @@ For ease of use a fixed mapping from ''KNX Group Addresses'' to Ontologies was i
 
 If this mapping doesn't fit to your needs you can create your own exporters by copying the existing ones and modify the mapping to your needs!
 
-===List of components===
-[[KNX Integration#Artifact.237_KNX_Exporter| '''lddi.knx.exporter (Integration Layer)''']]: Implements OSGi drivers for KNX devices and exports them to universAAL middleware.
+===Features===
 
-[[KNX Integration#Artifact.236 Hardware Exporter ActivityHub| '''lddi.exporter.activityhub (Integration Layer)''']]: Implements OSGi drivers for all ActivityHub devices and exports them to universAAL middleware.
+===Artifacts===
+*[[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']]:  KNX Exporter. Implements OSGi drivers for KNX devices and exports them to universAAL middleware (''Integration layer'').
 
-[[KNX Integration#Artifact.235 ISO 11073 Library| '''lddi.iso11073.library (used by components in the Abstraction and Integration Layer)''']]: ISO11073-10471 device model, and interfaces (API definition).
+*[[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']]: Hardware Exporter ActivityHub. Implements OSGi drivers for all ActivityHub devices (ISO 11073-10471) and exports them to universAAL middleware (''Integration Layer'').
 
-[[KNX Integration#Artifact.234 KNX Datapoint1 Refinement Driver ISO 11073| '''lddi.knx.dpt1refinementdriver.iso11073 (Abstraction Layer)''']]: Refinemend of KNX device (datapoint type 1.*) to ActivityHub device.
+*[[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']]: ISO 11073 Library. Provides device model and interfaces (API definition) for ActivityHub development (''Used by components in the Abstraction and Integration Layer'').
 
-[[KNX Integration#Artifact.233 KNX Library| '''lddi.knx.library (used by components in the Access and Abstraction Layer)''']]: Provides class models, utils and interfaces for KNX development.
+*[[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']]: KNX Datapoint1 Refinement Driver ISO 11073. This artifact converts a virtual KNX device of datapoint type ''1.*'' to an appropriate device from the ActivityHub standard (ISO 11073-10471) - All ActivityHub sensor types are related to KNX type ''1.*'' (''Abstraction layer'').
 
-[[KNX Integration#Artifact.232_KNX_Device_Manager| '''lddi.knx.devicemanager (Access Layer)''']]: Manages virtual KNX devices in the Access Layer.
+*[[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']]: KNX Library. Provides class models, utilities and interfaces for KNX related components and their development (''Used by components in the Access and Abstraction Layer'').
 
-[[KNX Integration#Artifact.231 KNX Network Driver|'''lddi.knx.networkdriver (Access Layer)''']]: Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
+*[[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']]: KNX Device Manager. Manages virtual KNX devices in the Access Layer. This bundle reads KNX group address configuration from XML files (exported by ETS4). One OSGI device service is registered in the framework for every KNX group address (''Access Layer'').
+
+*[[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']]:  KNX Network Driver. Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway (''Access Layer''). 
 
 '''Components for testing'''
 
@@ -47,39 +49,6 @@ If this mapping doesn't fit to your needs you can create your own exporters by c
 
 ==Artifact#1 KNX Network Driver==
 
-===Black box description===
-Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX network driver''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.knx.networkdriver
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.knx.networkdriver/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx/lddi.knx.networkdriver ''&lt;svn&gt;''/lddi/trunk/lddi.knx/lddi.knx.networkdriver]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.networkdriver ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.networkdriver]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.knx.networkdriver/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.knx.networkdriver/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.networkdriver ''&lt;maven-release-lddi&gt;''/lddi.knx.networkdriver]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.networkdriver ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.networkdriver]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_Networkdriver
-|-
-|}
-
 ===Features===
 * Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
 * Establishes connection to the physical KNX/IP gateway by establishing a direct tunneling connection.
@@ -90,39 +59,6 @@ Establishes connection to the physical KNX/IP gateway either by binding to an UD
 Configuration properties for connection are stored in config files and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.knx.networkdriver.cfg''. Most important parameters are mulitcast-IP and port (typically 224.0.23.12 and 3671) and address of the KNX/IP gateway.
 
 ==Artifact#2 KNX Device Manager==
-
-===Black box description===
-Manages virtual KNX devices in the Access Layer. This bundle reads KNX group address configuration from XML files (exported by ETS4). One OSGI device service is registered in the framework for every KNX group address.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Device Manager''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.knx.devicemanager
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.knx.devicemanager/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx/lddi.knx.devicemanager ''&lt;svn&gt;''/lddi/trunk/lddi.knx/lddi.knx.devicemanager]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.devicemanager ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.devicemanager]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.knx.devicemanager/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.knx.devicemanager/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.devicemanager ''&lt;maven-release-lddi&gt;''/lddi.knx.devicemanager]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.devicemanager ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.devicemanager]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_Devicemanager
-|-
-|}
 
 ===Features===
 * Reads ETS4 Project file (XML file with extension .knxproj) and imports group addresses.
@@ -140,39 +76,6 @@ The bundle gets updated by Configuration Manager, on bundle-start or change of t
 
 ==Artifact#3 KNX Library==
 
-===Black box description===
-Provides class models, utils and interfaces for development of KNX related components.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Library''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.knx.library
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.knx.library/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx/lddi.knx.library ''&lt;svn&gt;''/lddi/trunk/lddi.knx/lddi.knx.library]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.library ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.library]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.knx.library/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.knx.library/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.library ''&lt;maven-release-lddi&gt;''/lddi.knx.library]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.library ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.library]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_Devicelibrary
-|-
-|}
-
 ===Features===
 * Set of KNX Device Categories: Interfaces for all KNX Datapoint Types specifying methods for communication with device services. These interfaces are needed from OSGi DeviceManager to bound KNX devices to appropriate available drivers in the OSGi framework.
 * Interfaces for KNX drivers
@@ -183,39 +86,6 @@ Provides class models, utils and interfaces for development of KNX related compo
 This bundle provides data models and interfaces for KNX related artifacts on any level of the LDDI architecture (mostly between Access and Abstraction Layer). It has only dependencies on OSGi related bundles. No other external components are used.
 
 ==Artifact#4 KNX Datapoint1 Refinement Driver ISO 11073==
-
-===Black box description===
-This artifact converts a virtual KNX device of datapoint type 1.* to an appropriate device from the ActivityHub standard (ISO 11073-10471). (All ActivityHub sensor types are related to KNX type 1.*)
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Datapoint1 Refinement Driver Activityhub''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.knx.dpt1refinementdriver.activityhub
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.knx.dpt1refinementdriver.activityhub/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub ''&lt;svn&gt;''/lddi/trunk/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.refinementdriver.dpt1.activityhub ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.refinementdriver.dpt1.activityhub]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.knx.refinementdriver.dpt1.activityhub/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.knx.refinementdriver.dpt1.activityhub/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.refinementdriver.dpt1.activityhub ''&lt;maven-release-lddi&gt;''/lddi.knx.refinementdriver.dpt1.activityhub]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.refinementdriver.dpt1.activityhub ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.refinementdriver.dpt1.activityhub]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_DPT1_Refinementdriver_ISO11073
-|-
-|}
 
 ===Features===
 * Provides OSGi driver services for KNX devices
@@ -229,39 +99,6 @@ The mapping information is defined in the iso11073.library. (Example: KNX device
 
 ==Artifact#5 ISO 11073 Library==
 
-===Black box description===
-Provides device model and interfaces (API definition) for ActivityHub development (ISO11073-10471).
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ISO 11073 Library''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.lib.activityhub
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.lib.activityhub/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.common/lddi.lib.activityhub ''&lt;svn&gt;''/lddi/trunk/lddi.common/lddi.lib.activityhub]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.lib.activityhub ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.lib.activityhub]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.lib.activityhub/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.lib.activityhub/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.lib.activityhub ''&lt;maven-release-lddi&gt;''/lddi.lib.activityhub]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.lib.activityhub ''&lt;maven-snapshots-lddi&gt;''/lddi.lib.activityhub]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_ISO11073_Library
-|-
-|}
-
 ===Features===
 * Set of ISO 11073 Device Categories: Interfaces for all ActivityHub sensor types, specifying methods for communication with device services. These interfaces are needed from OSGi DeviceManager to bound ActivityHub devices to appropriate available drivers in the OSGi framework.
 * Interfaces for ActivityHub drivers 
@@ -272,39 +109,6 @@ Provides device model and interfaces (API definition) for ActivityHub developmen
 This bundle provides data models and interfaces for ActivityHub related artifacts on any level of the LDDI architecture (mostly between Abstraction and Integration Layer). It has only dependencies on OSGi related bundles. No other external components are used.
 
 ==Artifact#6 Hardware Exporter ActivityHub==
-
-===Black box description===
-Hardware exporter of ActivityHub devices (ISO 11073-10471) for the universAAL middleware.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Hardware Exporter ActivityHub''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.exporter.activityhub
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.exporter.activityhub/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.common/lddi.exporter.activityhub ''&lt;svn&gt;''/lddi/trunk/lddi.common/lddi.exporter.activityhub]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.exporter.activityhub ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.exporter.activityhub]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.exporter.activityhub/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.exporter.activityhub/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.exporter.activityhub ''&lt;maven-release-lddi&gt;''/lddi.exporter.activityhub]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.exporter.activityhub ''&lt;maven-snapshots-lddi&gt;''/lddi.exporter.activityhub]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/ActivityHub_Exporter
-|-
-|}
 
 ===Features===
 * Implements OSGi drivers for ActivityHub devices (ISO 11073-10471).
@@ -317,39 +121,6 @@ Matchmaking between ISO device services in OSGi registry (from Abstraction Layer
 This artifact is directly linked to universAAL middleware artifacts.
 
 ==Artifact#7 KNX Exporter==
-
-===Black box description===
-Hardware exporter of KNX Home Automation components for the universAAL middleware.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''KNX Exporter''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.knx.exporter
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/lddi.knx.exporter/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.knx/lddi.knx.exporter ''&lt;svn&gt;''/lddi/trunk/lddi.knx/lddi.knx.exporter]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.knx.exporter ''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.knx.exporter]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.hw.exporter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.hw.exporter/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.knx.exporter ''&lt;maven-release-lddi&gt;''/lddi.knx.exporter]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/lddi.knx.exporter ''&lt;maven-snapshots-lddi&gt;''/lddi.knx.exporter]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/KNX_Exporter
-|-
-|}
 
 ===Features===
 * Implements OSGi drivers for KNX devices and exports them to the universAAL buses.
