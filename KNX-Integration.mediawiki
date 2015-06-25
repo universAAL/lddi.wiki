@@ -1,22 +1,3 @@
-<span style="font-size: small">
-[[General Design Decisions from Consolidation Process|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]]
-[[General Design Decisions from Consolidation Process|2]]
-['''3''']
-[[ZigBee Integration|4]]
-[[Bluetooth Integration|5]] 
-[[FS20 Integration|6]]
-| </span> <span style="font-size: small"> 
-[[ZigBee Integration|next >>]]</span>
-
-
-
-
-
-<font size="6">KNX Integration in universAAL</font>
-
-
 ==Blackbox Description==
 For the Home/Building Automation domain universAAL provides a solution for integrating KNX, the most popular and widespread Home and Building Automation standard in Europe.
 
@@ -38,40 +19,6 @@ For ease of use a fixed mapping from ''KNX Group Addresses'' to Ontologies was i
 * knx.exporter maps ''KNX Group Addresses'' to the device ontology (ont.device)
 
 If this mapping doesn't fit to your needs you can create your own exporters by copying the existing ones and modify the mapping to your needs!
-
-==Requirements==
-* '''RC5_R2''' ''Interoperability with AAL-hardware'': Interaction devices, displays and sensors are integral parts of an AAL-environment. The reference architecture shall specify how different hardware protocols can be integrated.
-* '''RC5_TR2''' ''A mechanism for integration of different hardware communication protocols'': A mechanism for integration of different hardware communication protocols shall be defined.
-
-==Design decisions==
-===OSGi Device Access Specification===
-LDDI uses the [http://books.google.at/books?id=SHaQRLG86foC&pg=PA209&lpg=PA209&dq=SAIL+Sensor+Abstraction+and+Integration+Layers&source=bl&ots=H8_h1KlLwu&sig=AmsYOans6y9BZWphODYcJ9xOKUI&hl=de&sa=X&ei=SBXdUYSFN4LWtAadkoFA&ved=0CGYQ6AEwBQ#v=onepage&q=SAIL%20Sensor%20Abstraction%20and%20Integration%20Layers&f=false SAIL three-tier architecture]. There are clear interfaces between access, abstraction and integration layer. The OSGi Device Access Specification (OSGi DAS) is used to manage the coupling of OSGi services between the three layers. Existing software projects are used ([http://felix.apache.org/site/osgi-specification-implementations.html Apache Felix DeviceAccess]) which implement the matchmaking process for devices and drivers registered on the OSGi registry. This is a standardized API within the OSGi framework which give developers clear guidelines to develop additional device drivers for the universAAL platform. Furthermore, OSGi DAS enforces components to be exchangeable (e.g. usage of different drivers for devices). This approach follows also the project reviewers recommendation to have standardized APIs.
-
-The matchmaking between an ''OSGi device service'' (representing one KNX group address, and registered in the OSGi registry) and the ''OSGi KNX device driver'' provided by other bundles, is done by Apache Felix DeviceManager which is currently available as 0.9.0 Snapshot version [http://svn.apache.org/repos/asf/felix/trunk/deviceaccess/ here].
-There is a dependency to an additional bundle, namely Apache Felix DependencyManager which is available [http://svn.apache.org/repos/asf/felix/trunk/dependencymanager/ here].
-
-To make the device-driver matchmaking work for LDDI-KNX artifacts, both of these bundles must be activated in your OSGi framework at runtime!
-
-===Independent living activity hub===
-The universAAL KNX integration design provides a common standardized abstraction model for sensor hardware (ISO 11073-10471) to enforce interoperability. Integration of personal health devices follow specifications of the same Standards family (ISO 11073), as proposed by the Continua Healthcare Alliance. (full name of the standard: CEN ISO/IEEE 11073 Health informatics - Medical / health device communication standards -- Part 10471: Device specialization: Independent living activity hub) 
-
-KNX components are not aware of the ISO 11073 standard. No KNX components exist that implement an so called ''ISO Agent''. universAAL KNX integration design tries to integrate non-ISO11073-aware sensor technologies. Besides KNX there are other sensor technologies that can be integrated on the universAAL node using the same data model.
-
-The current design does not foresee fully Agent-Manager communication from the base standard ISO 11073-20601, because this would be a massive overhead with little benefit for HA component integration. But, by following this design, it will be easier to integrate future products which cover this standard (available products are listed on the Continua homepage [http://www.continuaalliance.org/products/product-showcase]). Only the nomenclature (domain model and notation) is implemented yet, which is an essential component in the abstraction layer to enable interoperability between different HA technologies.
-
-ISO 11073 Domain Information Model consists of definitions for:
-
-*Sensortypes
-*Event/Messagetypes
-*Locations
-
-===Avoid the Abstraction layer===
-There is also an alternative for developers who don't want to use another abstraction model but want to integrate their devices straight into the universAAL platform. The Access Layer component can be directly coupled to the Integration Layer component because both coupling borders (Access/Abstraction Layer and Abstraction/Integration Layer) are managed by OSGi DAS.
-
-[[https://raw.githubusercontent.com/wiki/universAAL/lddi/LDDI-layers-KNX-ISO11073-uAAL-v2.png|780px|thumb|center|KNX integration design]]
-
-===Artifact Dependencies===
-Not all components are bound to the universAAL middleware. In fact, only the exporter artifacts interface the universAAL middleware and have dependencies to universAAL middleware artifacts.
 
 ===List of components===
 [[KNX Integration#Artifact.237_KNX_Exporter| '''lddi.knx.exporter (Integration Layer)''']]: Implements OSGi drivers for KNX devices and exports them to universAAL middleware.
@@ -133,9 +80,6 @@ Establishes connection to the physical KNX/IP gateway either by binding to an UD
 |-
 |}
 
-===Requirements===
-* See this building block requirements. 
-
 ===Features===
 * Establishes connection to the physical KNX/IP gateway by binding to an UDP Multicast Channel.
 * Establishes connection to the physical KNX/IP gateway by establishing a direct tunneling connection.
@@ -144,34 +88,6 @@ Establishes connection to the physical KNX/IP gateway either by binding to an UD
 
 ===Design decisions & specification===
 Configuration properties for connection are stored in config files and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.knx.networkdriver.cfg''. Most important parameters are mulitcast-IP and port (typically 224.0.23.12 and 3671) and address of the KNX/IP gateway.
-
-===Implementation===
-At runtime a thread is created which starts listening on the multicast address or opens a direct connection to the gateway. Incoming messages are decoded and sent to the proper device from the deviceList (identified by KNX group address) if there is any.
-
-====Initial implementation from selected input projects====
-The DOG2 project is published under Apache License 2.0 on http://domoticdog.sourceforge.net/ Initially several Java class files were taken from this project but are massively adopted by now.
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M30
-| Implement tests.
-|  done
-|-
-|  M30
-| Implement knx command to send knx messages from the OSGi console.
-|  done
-|-
-|}
-
-===Test cases===
-* Communication to knx devices over the network: send and receive KNX message to/from a actuator (Group address hardcoded in test class: 0/0/2).
 
 ==Artifact#2 KNX Device Manager==
 
@@ -208,9 +124,6 @@ Manages virtual KNX devices in the Access Layer. This bundle reads KNX group add
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Reads ETS4 Project file (XML file with extension .knxproj) and imports group addresses.
 * Registers OSGi services for every KNX group address in the OSGI registry.
@@ -224,32 +137,6 @@ In the future the AALSpace Configuration Manager component should enrich the con
 
 ===Implementation===
 The bundle gets updated by Configuration Manager, on bundle-start or change of the configuration file, with the ETS4-Export-File (stored in lddi.knx.devicemanager.cfg file). It loads KNX group addresses from the ETS4 export, extracts groupAddress information, create virtual KNX group functions and register them as device services in OSGi. Furthermore it adds the reference of the new KnxDevice to knx.networkdriver. 
-
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M30
-| Import building part information from ETS file.
-|  done
-|-
-|  M30
-| Implement XML parser for ETS export file.
-|  done
-|-
-|  M30
-| Register OSGi device services according mapping in KNX library.
-|  done
-|-
-|}
 
 ==Artifact#3 KNX Library==
 
@@ -286,9 +173,6 @@ Provides class models, utils and interfaces for development of KNX related compo
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Set of KNX Device Categories: Interfaces for all KNX Datapoint Types specifying methods for communication with device services. These interfaces are needed from OSGi DeviceManager to bound KNX devices to appropriate available drivers in the OSGi framework.
 * Interfaces for KNX drivers
@@ -297,38 +181,6 @@ Provides class models, utils and interfaces for development of KNX related compo
 
 ===Design decisions & specification===
 This bundle provides data models and interfaces for KNX related artifacts on any level of the LDDI architecture (mostly between Access and Abstraction Layer). It has only dependencies on OSGi related bundles. No other external components are used.
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available. 
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M32
-| Implement most important KNX datapoint tpyes: 1.*, 2.*, 3.*, 5.* und 9.*
-|  done
-|-
-|  M32
-| Rework Encoder/Decoder component for current KNX protocol spec
-|  done
-|-
-|  M30
-| Implement Interfaces for OSGi DAS matchmaking
-|  done
-|-
-|}
-
-===Test cases===
-* KNX group address encoding/decoding
-* KNX message encoding/decoding tests (payload length, priority, data, ...)
 
 ==Artifact#4 KNX Datapoint1 Refinement Driver ISO 11073==
 
@@ -365,9 +217,6 @@ This artifact converts a virtual KNX device of datapoint type 1.* to an appropri
 |-
 |}
 
-===Requirements===
-*See this building block requirements.
-
 ===Features===
 * Provides OSGi driver services for KNX devices
 * Refinemend of KNX devices (OSGi device service) of datapoint type 1.* to appropriate ActivityHub devices (OSGi device service) and registering those in the OSGi registry.
@@ -377,33 +226,6 @@ This artifact converts a virtual KNX device of datapoint type 1.* to an appropri
 This bundle registeres an OSGI driver service in the framework registry. OSGi DAS attaches appearing KNX device services with matching device category to this driver (which are created from KNX device manager). And maps the KNX device to a suitable device from the ISO 11073-10471 specification. A new ActivityHub device is created and registered in the OSGi registry.
 
 The mapping information is defined in the iso11073.library. (Example: KNX device of datapoint type 1.001 maps to Switch Sensor from ISO 11073-10471 model). 
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M26
-| Implementation of OSGi DAS matchmaking
-|  done
-|-
-|  M28
-| Use specifications from KNX and ActivityHub libraries
-|  done
-|-
-|  M30
-| Implement event forwarding from KNX device (hardware) to coupled ActivityHub driver
-|  done
-|-
-|}
 
 ==Artifact#5 ISO 11073 Library==
 
@@ -440,9 +262,6 @@ Provides device model and interfaces (API definition) for ActivityHub developmen
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Set of ISO 11073 Device Categories: Interfaces for all ActivityHub sensor types, specifying methods for communication with device services. These interfaces are needed from OSGi DeviceManager to bound ActivityHub devices to appropriate available drivers in the OSGi framework.
 * Interfaces for ActivityHub drivers 
@@ -451,34 +270,6 @@ Provides device model and interfaces (API definition) for ActivityHub developmen
 
 ===Design decisions & specification===
 This bundle provides data models and interfaces for ActivityHub related artifacts on any level of the LDDI architecture (mostly between Abstraction and Integration Layer). It has only dependencies on OSGi related bundles. No other external components are used.
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available. 
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M32
-| Implement all ActivityHub Sensor types with all possible states/events
-|  done
-|-
-|  M34
-| Implement KNX Mapping Factory
-|  done
-|-
-|  M30
-| Implement Interfaces for OSGi DAS matchmaking
-|  done
-|-
-|}
 
 ==Artifact#6 Hardware Exporter ActivityHub==
 
@@ -515,9 +306,6 @@ Hardware exporter of ActivityHub devices (ISO 11073-10471) for the universAAL mi
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Implements OSGi drivers for ActivityHub devices (ISO 11073-10471).
 * Sends context events for incoming sensor events to the universAAL context bus.
@@ -527,41 +315,6 @@ Hardware exporter of ActivityHub devices (ISO 11073-10471) for the universAAL mi
 Matchmaking between ISO device services in OSGi registry (from Abstraction Layer) and the drivers is done by OSGi DAS. The devices are exported to the universAAL middleware buses using the ActivityHub Ontology ([http://forge.universaal.org/wiki/ontologies:ActivityHub ont.activityhub]). Service profiles are registered on the service bus to provide access to device information. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
 
 This artifact is directly linked to universAAL middleware artifacts.
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M26
-| Implementation of OSGi DAS matchmaking
-|  done
-|-
-|  M28
-| Use specifications from ISO 11073 library
-|  done
-|-
-|  M30
-| Implement event forwarding from ActivityHub device to universAAL context bus
-|  done
-|-
-|  M32
-| Implement universAAL service profiles for querying device list and details
-|  done
-|-
-|}
-
-===Test cases===
-* Test if ActivityHub drivers are started.
 
 ==Artifact#7 KNX Exporter==
 
@@ -597,8 +350,6 @@ Hardware exporter of KNX Home Automation components for the universAAL middlewar
 | http://forge.universaal.org/wiki/KNX_Exporter
 |-
 |}
-===Requirements===
-* See this building block requirements.
 
 ===Features===
 * Implements OSGi drivers for KNX devices and exports them to the universAAL buses.
@@ -608,41 +359,6 @@ Hardware exporter of KNX Home Automation components for the universAAL middlewar
 This exporter component uses KNX services registered in OSGi directly; without any datamapping in between! No abstract data model is used (like ISO11073-10471). This way the abstraction layer in the 3-tier LDDI architecture is not needed. KNX devices are directly mapped to Sensor concepts from the universAAL device ontology. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
 
 This artifact is directly linked to universAAL middleware artifacts. 
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M32
-| Implementation of KNX drivers and OSGi DAS matchmaking
-|  done
-|-
-|  M24
-| Use specifications from KNX library
-|  done
-|-
-|  M34
-| Implement event forwarding from KNX device to universAAL context bus
-|  done
-|-
-|  M36
-| Implement universAAL service profiles for querying device list and details
-|  done
-|-
-|}
-
-===Test cases===
-* Verification of Temperature value (float value) calculation.
 
 ==Artifact#8 ActivityHub Simulator==
 
@@ -679,22 +395,11 @@ Simulation of ActivityHub Sensor events with random time intervall and pre-confi
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Sends random sensor events to universAAL context bus
 
 ===Design decisions & specification===
 Five kinds of sensors can be created (most important ones for AAL domain): MotionSensors, ContactClosureSensors, UsageSensors, SwitchSensors, TempSensors. In the config file the number of sensors to create can be specified for all sensor types. Also, the time intervall of sending events can be defined.
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
 
 ==Artifact#9 ActivityHub Client==
 
@@ -731,18 +436,9 @@ Receiver of Sensor Events from universAAL Context Bus according to the activityh
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Listens on universAAL Context Bus for ActivityHub context events. 
 * Displays sensor events and information on a Swing GUI.
-===Implementation===
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
 
 ==Artifact#10 Device Client==
 
@@ -779,18 +475,9 @@ Receiver of Sensor Events from universAAL Context Bus according to the device.on
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Listens on universAAL Context Bus for ActivityHub context events. 
 * Displays sensor events and information on a Swing GUI.
-===Implementation===
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
 
 ==Artifact#11 KNX UDP Multicast Client==
 
@@ -810,18 +497,3 @@ Not a maven project!
 
 ===Features===
 * Sends KNX telegrams on the KNX Multicast channel
-===Implementation===
-====Initial implementation from selected input projects====
-No implementation available.
-
-====Work division====
-* Lead: AIT
-
-== Chapters ==
-
-*[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[KNX Integration|Integration of KNX]]
-*[[ZigBee Integration|Integration of ZigBee]]
-*[[Continua Integration|Integration of Bluetooth]]
-*[[FS20 Integration|Integration of FS20]]
