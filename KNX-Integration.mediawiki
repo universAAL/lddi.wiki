@@ -49,6 +49,10 @@ For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be se
 [[KNX Integration#Artifact.239 KNX UDP Multicast Client| '''smp.knx.udpmulticast.client''']]: A simple Java project with Swing GUI. Takes a KNX group address and can send on/off KNX telegrams on the standard KNX Multicast channel (224.0.23.12:3671)
 
 ==Installation==
+The installation of the KNX network (sensors / actuators) is left to the KNX technician. In OSGi you will have to install the following bundles (you can find the external ones for instance at the [http://mvnrepository.com/ Maven repository]:
+*...Middleware bundles...
+*org.universAAL.ontology/ont.phWorld/x.y.z
+*org.universAAL.ontology/ont.device/x.y.z
 
 ==Configuration==
 The configuration of the KNX network (sensors / actuators) is left to the KNX technician. The KNX configuration should follow the rules for the establishment of a KNX network of the KNX Association. 
