@@ -1,12 +1,9 @@
 ==Description==
-For the Home/Building Automation domain universAAL provides a solution for integrating KNX, the most popular and widespread Home and Building Automation standard in Europe.
+For the Home/Building Automation domain universAAL provides a solution for integrating KNX, the most popular and widespread Home and Building Automation standard in Europe. This bundle suite provides interaction facilities with KNX sensor networks. The suite includes the KNX message protocol and provides monitoring and control features for KNX devices (sensors and actuators) and exports them to universAAL buses..
 
-This bundle suite provides interaction facilities with KNX sensor networks. The suite includes the KNX message protocol and provides monitoring and control features for KNX devices (sensors/actuators). Incoming sensor events are converted to context events in the integration layer and are published on the universAAL context bus.
+KNX features a twofold structure: on one hand there are single devices (sensors/actuators) where one device can have multiple inputs or outputs, which are called ''Communication Objects''. Those ''Communication Objects'' can be grouped in so called ''Group Addresses''. ''Group Addresses'' can contain ''Communication Objects'' from sensors (e.g. switch) and actuators (e.g. light controller). Therefore ''Group Addresses'' can be seen as Functions (e.g. switching/controlling a light, control the heating/cooling, control shutters/blinds,...). All devices which should be controlled or monitored must be included in a ''Group Address'', otherwise the messages/events will not be sent over the KNX bus! Its also important to say that one ''Group Address'' has exactly one KNX data type, which implies that only ''Communication Objects'' from the same data type can be combined in one ''Group Address'' (e.g. 1-bit KNX-DPT-1 for on/off).
 
-===KNX Details===
-KNX features a twofold structure: on the one hand there are single devices (sensors/actuators) where one device can have multiple inputs/measurements respectively outputs, which are called ''Communication Objects''. Those ''Communication Objects'' can be grouped in so called ''Group Addresses''. ''Group Addresses'' can contain ''Communication Objects'' from sensors (e.g. switch) and actuators (e.g. light controller). Therefore ''Group Addresses'' can be seen as Functions (e.g. switching/controlling a light, control the heating/cooling, control shutters/blinds,...). All devices which should be controlled or monitored must be included in a ''Group Address''! Otherwise the messages/events will not be sent over the KNX bus! Its also important to say that one ''KNX Group Address'' has exactly one KNX data type! Which implies that only ''Communication Objects'' from the same data type can be combined in one ''Group Address'' (e.g. 1-bit KNX-DPT-1 for on/off).
-
-For this reasons universAAL LDDI focuses on ''KNX Group Addresses'' (which can be seen as functions/machines) and not on single inputs/outputs (sensors/actuators)!
+For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be seen as functions/machines) and not on single inputs/outputs (sensors/actuators).
 
 ===Features===
 * Connection to the physical KNX/IP gateway
@@ -27,19 +24,19 @@ For this reasons universAAL LDDI focuses on ''KNX Group Addresses'' (which can b
 ** Official unviersAAL Devices Ontology
 
 ===Artifacts===
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver'''. Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway (''Access Layer''). 
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver'''. Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager'''. Manages virtual KNX devices in the Access Layer. This bundle reads KNX group address configuration from XML files (exported by ETS4). One OSGI device service is registered in the framework for every KNX group address (''Access Layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager'''. Reads KNX Group Address configuration from XML files (exported by ETS4) and registers a OSGI service for every KNX Group Address (a virtual KNX device).
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']: '''KNX Library'''. Provides class models, utilities and interfaces for KNX related components and their development (''Used by components in the Access and Abstraction Layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']: '''KNX Library'''. Provides class models, utilities and interfaces for representing KNX devices.
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']: '''KNX Datapoint1 Refinement Driver ISO 11073'''. This artifact converts a virtual KNX device of datapoint type ''1.*'' to an appropriate device from the ActivityHub standard (ISO 11073-10471) - All ActivityHub sensor types are related to KNX type ''1.*'' (''Abstraction layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']: '''Activity Hub Library'''. Provides class models, utilities and interfaces for representing ActivityHub (ISO 11073) devices.
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']: '''ISO 11073 Library'''. Provides device model and interfaces (API definition) for ActivityHub development (''Used by components in the Abstraction and Integration Layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']: '''KNX Refinement Driver - Datapoint1 to ISO 11073'''. Converts a virtual KNX device of datapoint type ''1.*'' to an equivalent virtual Activity Hub device (All Activity Hub sensor types are related to a KNX type ''1.*'').
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Hardware Exporter ActivityHub'''. Implements OSGi drivers for all ActivityHub devices (ISO 11073-10471) and exports them to universAAL middleware (''Integration Layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']: '''KNX Exporter'''. Exports virtual KNX devices to the universAAL middleware.
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']: '''KNX Exporter'''. Implements OSGi drivers for KNX devices and exports them to universAAL middleware (''Integration layer'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Activity Hub Exporter'''. Exports virtual Activity Hub devices to the universAAL middleware.
 
 '''Components for testing'''
 
@@ -56,17 +53,21 @@ For this reasons universAAL LDDI focuses on ''KNX Group Addresses'' (which can b
 ==Configuration==
 The configuration of the KNX network (sensors / actuators) is left to the KNX technician. The KNX configuration should follow the rules for the establishment of a KNX network of the KNX Association. 
 
-Important for this KNX Suite is the availability of the KNX project export from ETS4 (zip file). This export is used by KNXDeviceManager (see below), which imports all important KNX configuration. The Importer needs the datapoint types of KNX group addresses and devices (communication objects). Therefore datapoint types musts be specified for all used group addresses and communication objects in ETS! Otherwise the Importer cannot handle these devices and they will not be part of the KNX abstraction in universAAL.
+Important for this KNX Suite is the availability of the KNX project export from ETS4 (zip file). This export is used by KNXDeviceManager (see below), which imports all important KNX configuration. The Importer needs the datapoint types of KNX group addresses and devices (communication objects). Therefore datapoint types must be specified for all used group addresses and communication objects in ETS4. Otherwise the Importer cannot handle these devices and they will not be part of the KNX abstraction in universAAL.
 
-'''For the KNX Network Driver''': Configuration properties for connection are stored in config files and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.knx.networkdriver.cfg''. Most important parameters are mulitcast-IP and port (typically 224.0.23.12 and 3671) and address of the KNX/IP gateway.
+===KNX Network Driver===
+Configuration properties for connection are stored in config files and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.knx.networkdriver.cfg'' and must be placed in the configuration folder (e.g. ''/etc'' in Karaf). Most important parameters are mulitcast-IP and port (typically 224.0.23.12 and 3671) and address of the KNX/IP gateway.
 
-'''For KNX Device Manager''': Since KNX has no device discovery, the device manager is responsible for creation of virtual KNX devices in the Access Layer by registering them as OSGi device services in the OSGi registry. Therefore the configuration of this component is essential for the whole KNX integration project.
+You can find the default values, as an example, in https://github.com/universAAL/lddi/blob/master/lddi.knx/lddi.knx.networkdriver/src/main/resources/lddi.knx.networkdriver.cfg . If you install KNX Integration with its Karaf feature, this file is automatically created.
 
-The KNX device configuration is extracted from XML files which are exported from ETS4 before. ETS4 is the standard tool for management of KNX networks and devices, provided by the KNX Association[http://www.knx.org/].
+===KNX Device Manager===
+Since KNX has no device discovery, the device manager is responsible for creation of virtual KNX devices in the Access Layer by registering them as OSGi device services in the OSGi registry. The KNX device configuration is extracted from XML files which are exported from ETS4 before. ETS4 is the standard tool for management of KNX networks and devices, provided by the [http://www.knx.org/ KNX Association].
 
-In the future the AALSpace Configuration Manager component should enrich the configuration with further user/installation based information (e.g. location of the sensor).
+The bundle gets updated by Configuration Manager, on bundle-start or change of the configuration file which defines the ETS4-Export-File location. Therefore you need 2 configuration files:
+*A config file ''lddi.knx.devicemanager.cfg'' placed in the configuration folder (e.g. ''/etc'' in Karaf), defining the path to the ETS4 configuration file, like: <code>knxConfigFile = etc/KNX_Demowand-uAAL-MW20-Test-3.knxproj</code>
+*A ETS4-Export-File, which is the file you referenced in the configuration file above. The Device Manager will load KNX group addresses from this file, extract group address information and create virtual KNX group functions and register them as device services in OSGi. 
 
-The bundle gets updated by Configuration Manager, on bundle-start or change of the configuration file, with the ETS4-Export-File (stored in lddi.knx.devicemanager.cfg file). It loads KNX group addresses from the ETS4 export, extracts groupAddress information, create virtual KNX group functions and register them as device services in OSGi. Furthermore it adds the reference of the new KnxDevice to knx.networkdriver. 
+If you install KNX Integration with its Karaf feature, example files are automatically created - but you will have to overwrite the ETS4-Export-File with your own.
 
 ===Double ontology mapping===
 For ease of use a fixed mapping from ''KNX Group Addresses'' to Ontologies was implemented. Since a KNX Group Address has only one data type, and there are many data types in KNX for various use cases (e.g. switch, up/down, open/close, start/stop, occupied/notoccupied; all 1-bit), it can be easily mapped to certain ontologies (e.g. occupied/notoccupied -> motion sensor). Two mapping components were implemented during the universAAL project:
@@ -75,12 +76,7 @@ For ease of use a fixed mapping from ''KNX Group Addresses'' to Ontologies was i
 
 If these 2 mappings don't fit to your needs you can create your own exporters by copying the existing ones and modify the mapping to your needs!
 
-==Artifact#4 KNX Datapoint1 Refinement Driver ISO 11073==
 
-===Design decisions & specification===
-This bundle registeres an OSGI driver service in the framework registry. OSGi DAS attaches appearing KNX device services with matching device category to this driver (which are created from KNX device manager). And maps the KNX device to a suitable device from the ISO 11073-10471 specification. A new ActivityHub device is created and registered in the OSGi registry.
-
-The mapping information is defined in the iso11073.library. (Example: KNX device of datapoint type 1.001 maps to Switch Sensor from ISO 11073-10471 model). 
 
 ==Artifact#8 ActivityHub Simulator==
 
