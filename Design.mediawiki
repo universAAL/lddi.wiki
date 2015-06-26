@@ -100,7 +100,6 @@ The '''11073 Protocol Tunnel''' is the major cluster used to communicate accordi
 
 The ZHC devices currently identified by the specification are:
 {| style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" |
 |-
 | colspan="4" | '''Data Management'''
 |-
@@ -108,13 +107,13 @@ The ZHC devices currently identified by the specification are:
 |-
 | colspan="4" |  '''Multifunction'''
 |-
-| Generic Multifunction Healthcare Device
+| Multifunction Healthcare Device
 |-
 | colspan="4" |  '''Disease Management'''
 |-
 | Pulse Oximeter
 | ECG
-| Blood Pressure Monitor
+| Blood Pressure
 | Thermometer
 |-
 | Weight Scale
@@ -126,38 +125,34 @@ The ZHC devices currently identified by the specification are:
 |-
 | colspan="4" |  '''Health and Fitness'''
 |-
-| Cardio fitness/activity monitor
+| Fitness and activity monitor
 | Strength fitness equipment
 | Physical Activity Monitor
 | Step counter 
 |-
-| colspan="4" |  '''Aging Independently'''
+| colspan="4" |  '''Sensors for Aging Independently'''
 |-
 | Activity Hub
-| Adherence Monitor
-| Fall Sensor
-| PERS Sensor
+| Adherence
+| Fall
+| PERS
 |-
-| Smoke Sensor
-| CO Sensor
-| Water Sensor
-| Gas Sensor
+| Smoke
+| CO
+| Water
+| Gas
 |-
-| Motion Sensor
-| Property Exit Sensor
-| Enuresis Sensor
-| Contact Closure Sensor
+| Motion
+| Property Exit
+| Enuresis
+| Contact
 |-
-| Usage Sensor
-| Switch Use Sensor
-| Dosage Sensor
-| Temperature Sensor
+| Usage
+| Switch
+| Dosage
+| Temperature
 |-
 |}
-
-=== Integration of ZigBee standard ===
-
-The main components are provided by the ZB4OSGi project. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI SVN repository is linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL specific roadmap.
 
 === ZigBee Commissioning ===
 The task of configuring devices and networks to achieve the needs of the specific installation is known as commissioning. There are a wide range of tasks around the commissioning:
