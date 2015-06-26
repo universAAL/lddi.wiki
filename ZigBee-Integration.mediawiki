@@ -1,162 +1,8 @@
-<span style="font-size: small">
-[[General Design Decisions from Consolidation Process|<< prev]] 
-</span> <span style="font-size: medium"> | 
-[[Home|1]]
-[[General Design Decisions from Consolidation Process|2]]
-[[KNX Integration|3]]
-['''4''']
-[[Continua Integration|5]] 
-[[FS20 Integration|6]]
-| </span> <span style="font-size: small"> 
-[[ZigBee Integration|next >>]]</span>
-
-
-
-
-
-<font size="6">ZigBee Integration in universAAL</font>
-
-
-==Blackbox Description==
+==Description==
 
 ZigBee is a specification for a suite of high level communication protocols used to create wireless personal area networks (WPANs) operating at 868 MHz, 902-928 MHz, and 2.4 GHz, built from small, low-power digital radios. ZigBee is based on the 802.15 specification approved by the Institute of Electrical and Electronics Engineers Standards Association (IEEE-SA).
 ZigBee is used in applications that require a low data rate, long battery life, and secure networking. Applications well suited to ZigBee include healthcare sensing and management, heating, ventilation, and air conditioning (HVAC), lighting systems, intrusion detection, fire sensing, and the detection and notification of unusual occurrences. It is best suited for periodic or intermittent data or a single signal transmission from a sensor or input device. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs, such as Bluetooth or Wi-Fi. This bundle suite integrates ZigBee components in universAAL through ZB4Osgi, 
 implementation of a set of OSGi bundles which allows the interaction with a ZigBee network at varius level.
-
-==Requirements==
-* '''RC5_R2''' ''Interoperability with AAL-hardware'': Interaction devices, displays and sensors are integral parts of an AAL-environment. The reference architecture shall specify how different hardware protocols can be integrated.
-* '''RC5_TR2''' ''A mechanism for integration of different hardware communication protocols'': A mechanism for integration of different hardware communication protocols shall be defined.
-
-==Design decisions==
-=== ZigBee Health Care (ZHC) Profile Specification ===
-
-This specification (Doc. 0755360r15) provides standard interfaces and ''device descriptions'' to allow inter-operability
-among ZigBee devices produced by various manufacturers of health care products. The specification adds  restrictions at network and application level by changing the default setting of some conventional parameters, however the ZHC profile reuses, like the home automation profile, different ''clusters'' already defined in the Zigbee Cluster Library (ZCL).
-
-'''Zigbee definitions''':
-
-* ''Cluster'': <br/>A collection of related attributes and commands, which together define a communications interface between two devices.<br/>The devices implement server and client sides of the interface respectively.
-
-* ''Attribute'': <br/>A data entity which represents a physical quantity or state. This data is communicated to other devices using commands.
-
-* ''Device Description'':<br/>A collection of clusters and associated functionality implemented on a ZigBee endpoint. <br/>Device descriptions are defined in the scope of an application profile.
-
-Clusters used in this specification mainly belong to the ''General'' functional domain of the ZCL: ''Basic, Power Configuration, Identify, Alarms, Time, RSSI location, Commissioning, Partition, Alpha-Secure Key Establishment, Alpha-Secure Access Control''.
-
-Clusters of particular relevance are the  '''Generic Tunnel''' and '''11073 Protocol Tunnel''' belonging to the ''Protocol Interfaces'' functional domain. They are used to be compliant to the ISO 11073 family standards.
-
-Finally, the ''Voice over Zigbee'' cluster of  the ''Telecommunications'' functional domain is used mainly in scenarios where the user needs to be in touch with remote operators for some emergency.
-
-Notice that the last two clusters are not included in the ZCL specification yet. Every device belonging to the ZHC profile must implement the following clusters: 
-
-'''ZHC Device Mandatory Clusters'''
-*''Basic'': used to hold read-only information of the device (e.g. model, manufacturer name, etc.)
-*''Identify'': used to put the device in identification mode, in which a device uses for example a sound or blinking light to indicate to an observer where it is.
-*''Generic Tunnel'': a set of attributes and commands needed to tunnel any protocol
-*''11073 Protocol Tunnel'': for tunneling data conforming to the IEEE 11073 protocol
-
-Health care devices  may need to transfer application layer commands which would result in physical layer frames that are longer than the maximum size of a single ZigBee packet. Thus, the specification defines a specific approach for the Bulk Data Transfer and, as an exception to the rule Data Streaming; in fact data loss in this case is tolerated to minimise the latency.
-
-The real description of ZHC devices is delegated to the IEEE Health informatics standard to which each ZigBee device is aligned: 
-ISO/IEEE P11073-10404, ISO/IEEE P11073-10407, ISO/IEEE P11073-10408, ISO/IEEE P11073-10415, ISO/IEEE P11073-10417, ISO/IEEE P11073-10419, ISO/IEEE P11073-10421, ISO/IEEE P11073-10441, ISO/IEEE P11073-10442, ISO/IEEE P11073-10471, ISO/IEEE P11073-10472.
-
-The '''11073 Protocol Tunnel''' is the major cluster used to communicate according the above protocols. The commands provided from this cluster are:
-* ''Transfer APDU'': its payload is a byte array of variable length representing the Application Protocol Data Unit of the ISO 11073 standard. It is the only mandatory command.
-* ''Connect Request'': it specifies the IEEE address target and endpoint of the Data Management device transmitting the tunneled data
-* ''Disconnect request'': to terminate the tunneling 
-* ''Connection Status Notification'': generated by the agent device for connection status change
-
-
-The ZHC devices currently identified by the specification are:
-
-*'''Data Management'''
-**Data Collection Unit
-*'''Multifunction'''
-**Generic Multifunction Healthcare Device
-*'''Disease Management'''
-**Pulse Oximeter
-**ECG
-**Blood Pressure Monitor
-**Thermometer
-**Weight Scale
-**Glucose Meter
-**International normalized ratio (INR)
-**Insulin Pump
-**Peak Flow Monitor
-*'''Health and Fitness'''
-**Cardiovascular fitness and activity monitor
-**Strength fitness equipment
-**Physical Activity Monitor
-**Step counter 
-*'''Aging Independently'''
-**Independent Living Activity Hub (ILAH)
-**Adherence Monitor
-**Fall Sensor
-**PERS Sensor
-**Smoke Sensor
-**CO Sensor
-**Water Sensor
-**Gas Sensor
-**Motion Sensor
-**Property Exit Sensor
-**Enuresis Sensor
-**Contact Closure Sensor
-**Usage Sensor
-**Switch Use Sensor
-**Dosage Sensor
-**Temperature Sensor
-
-=== Integration of ZigBee standard ===
-
-The main components are provided by the ZB4OSGi project. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI SVN repository is linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL specific roadmap.
-
-=== ZigBee Commissioning ===
-The task of configuring devices and networks to achieve the needs of the specific installation is known as commissioning.
-There are a wide range of tasks around the commissioning:
-
-''Preliminary steps''
-* Survey of the radio environment
-* Survey of the physical environment
-* Placement of devices
-
-''Network configuration''
-* Configurations of parameters
-* Application binding
-* Optimization of network
-* Testing and verification of correct operation
-
-Several parameters can be commissioned:
-
-''Membership''
-
-Devices included (excluded) from a specific network
-
-''Group and Bindings''
-
-How devices are logically connected to each other, or belong in groups where different logical connections are required
-
-''Application''
-
-Application-specific settings to be set
-
-==== ZigBee Commissioning Cluster ====
-===== Mandatory commands =====
-
-''Restart Device Request''
-It is sent by a tool (or a device, maybe a gateway for remote commissioning) instructing a device to restart with a specific set of attributes (SAS – startup attribute set)
-* Startup control
-* EPID of the network (globally unique network identifier)
-* Channel mask
-* Security information
-
-''Reset Startup Parameters Request''
-* restore default configurations
-
-===== Optional commands =====
-''Save Startup Parameters Request''
-* it allows for the current attribute set to be stored under a given index in a non-volatile way on ZigBee node (max 256 sets)
-''Restore Startup Parameters Request''
-* it allows to restore one of the stored configurations
 
 <!--
 ==== ZigBee Device Profile (ZDP) ====
@@ -235,9 +81,6 @@ Takes care of exporting the ZB devices (published as OSGi services by the ZB4O b
 |-
 |}
 
-===Requirements===
-* See this building block requirements. 
-
 ===Features===
 * Implements universAAL wrappers for ZB Home Automation devices (provided by ZB4O).
 * Sends context events for incoming sensor events to the universAAL context bus.
@@ -254,25 +97,6 @@ For some devices, however, instead of listening to the OSGi services published b
 
 ====Initial implementation from selected input projects====
 The original ZigBee exporter made by ITACA in project PERSONA was used as the initial implementation. It has been reworked to simplify the code, apart from adapting it to universAAL. The set of devices that are exported are also changed, matching those that universAAL will have available using ZigBee.
-
-====Work division====
-* Lead: UPVLC
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M16
-| Porting to universAAL.
-|  done
-|-
-|  M36
-| Update to use extra level adapter.
-|  done
-|-
-|}
 
 Notice that the addition of new devices requires the update of the software to include them into the exporter, but this requires little effort now that the exporter itself is finalized.
 
@@ -311,9 +135,6 @@ The bundle takes care of set-up subscriptions, bindings and other required steps
 |-
 |}
 
-===Requirements===
-* See this building block requirements.
-
 ===Features===
 * Create a simulated device on TI dongle used to communicate with ZigBee devices
 * Use the simulated device to bind on cluster and configure reporting
@@ -324,15 +145,3 @@ The bundle takes care of set-up subscriptions, bindings and other required steps
 Configuration properties for setup connection and required parameters are stored in configurationFile folder and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.zigbee.commissioning.configuration.properties''. Most important parameters are scan timeout and delay settings of PIR devices.
 
 A thread is created which starts listening to ZB4O devices announce. Incoming messages are forwarded to upper layer to be published on Context Bus.
-
-===Test cases===
-* The proper functioning of the bundle was tested with the help of project partners, especially TSB.
-
-== Chapters ==
-
-*[[Home|Introduction to the Local Device Discovery and Integration EG]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[KNX Integration|Integration of KNX]]
-*[[ZigBee Integration|Integration of ZigBee]]
-*[[Continua Integration|Integration of Bluetooth]]
-*[[FS20 Integration|Integration of FS20]]
