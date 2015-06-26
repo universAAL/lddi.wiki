@@ -13,6 +13,16 @@ The following Maven artifacts, bundles and libraries from the LDDI repository ar
 *[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.commissioning.adapter org.universAAL.lddi/'''lddi.zigbee.commissioning.adapter''']:
 
 ==Installation==
+ZigBee 4 OSGi requires a PC with a compatible ZigBee dongle plugged. The "Officially Supported" ones are:
+*EZ430-RF2480 ([http://www.ti.com/tool/ez430-rf2480 Texas Instruments related web site])
+*CC2531 ([http://www.ti.com/tool/cc2531emk Texas Instruments related web site])
+The following ZigBee devices (sensors and actuators) should be compatible:
+*Any device compliant with the [http://www.ti.com/lit/er/swra175a/swra175a.pdf CC2480 Interface Specification]
+*Any device compliant with the [http://www.ti.com/product/cc2520 CC2530 Interface Specification]
+*For the case of CC2531 and EZ430-RF2480 it is necessary also to install the right driver in order to install the USB dongle as virtual COM driver. Please refer to the Texas Instruments web site.
+
+Also take into account that the computer where the ZB Inteegration will be run has to support [http://ww12.rxtx.org/ Java RXTX] (usually Windows, Linux and Mac).
+
 In OSGi you will have to install the following bundles (you can find the ZB4O ones at the [http://nexus.aaloa.org/content/repositories/releases/ AALOA repository]):
 *...Middleware bundles...
 *org.universAAL.ontology/ont.phWorld/x.y.z
@@ -34,7 +44,32 @@ In OSGi you will have to install the following bundles (you can find the ZB4O on
 Notice that the version of universAAL components (represented with x.y.z) will be different than that of the ZB4O components (represented with a.b.c). In both cases, you can use the latest version (Latest versions of ZB4O bundles may vary from one another). For convenience with version handling, we recommend installing all the above by simply installing the ZB Karaf feature (''uAAL-LDDI-ZigBee'') from the LDDI repository.
 
 ==Configuration==
+===ZigBee Driver===
+You must apply some configuration to ZB4O. You can find an [http://zb4osgi.aaloa.org/redmine/projects/zb4osgi/wiki/Configuration_parameters exhaustive description on the wiki] about the meaning of the parameters. In order to configure these parameters you can edit the files ''it.cnr.isti.zigbee.driver.configuration.properties'' and ''it.cnr.isti.zigbee.ha.configuration.properties'', which must be located in the "services" configuration folder (e.g. ''/etc/services'' in Karaf). This is how the files should look like:
 
+'''it.cnr.isti.zigbee.driver.configuration.properties'''
+
+ it.cnr.isti.zigbee.driver.serial.portname=COM4 (change in accordance to your OS)
+ it.cnr.isti.zigbee.pan.channel=22
+ it.cnr.isti.zigbee.driver.serial.boudrate=115200
+ it.cnr.isti.zigbee.driver.mode=Coordinator
+
+'''it.cnr.isti.zigbee.ha.configuration.properties'''
+
+ it.isti.cnr.zigbee.ha.driver.cluster.discovery.mode=HomeAutomationProfileStrict
+ it.cnr.isti.zigbee.ha.reporting.min=60
+ it.cnr.isti.zigbee.ha.reporting.max=0
+ it.cnr.isti.zigbee.ha.reporting.change=0
+ it.cnr.isti.zigbee.ha.reporting.overwrite=true
+
+===ZigBee Exporter===
+The exporter works "out of the box" without need for configuration, but you can set up some very basic customization to the devices data. In particular, you can configure the location of the devices. Just put/edit a file named ''ZB.properties'' in the configuration folder (''/etc'' in Karaf) with each line assigning a ZB address to a location, for instance:
+
+ 260\:770\:0\:118@00\:12\:4B\:00\:00\:03\:14\:D4=Kitchen
+
+(The character "\" is for Java. Just put it before every character ":") You can put an entry for each device address. Don't worry if you don't know the address: the Exporter generates an entry for each discovered device, assigning them a blank location.
+
+This way, each registered device will be "placed" in a room, by setting its ontological representation property ''<nowiki>http://ontology.universaal.org/PhThing.owl#hasLocation</nowiki>'' to an instance of type ''<nowiki>http://ontology.universAAL.org/Location.owl#Room</nowiki>''.
 
 <!--
 ___ ZigBee Device Profile (ZDP) ___
