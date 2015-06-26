@@ -38,16 +38,6 @@ For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be se
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Activity Hub Exporter'''. Exports virtual Activity Hub devices to the universAAL middleware.
 
-'''Components for testing'''
-
-[[KNX Integration#Artifact.238 ActivityHub Simulator| '''smp.activityhub.simulator''']]: Simulation of ActivityHub Sensor events which are sent to universAAL context bus using ont.activityhub.
-
-[[KNX Integration#Artifact.239_ActivityHub_Client| '''smp.activityhub.client''']]: Receives Sensor Events from universAAL Context Bus according to the activityhub.ontology and displays them in a Swing GUI.
-
-[[KNX Integration#Artifact.239 Device Client| '''smp.device.client''']]: Receives Sensor Events from universAAL Context Bus according to the device.ontology and displays them in a Swing GUI.
-
-[[KNX Integration#Artifact.239 KNX UDP Multicast Client| '''smp.knx.udpmulticast.client''']]: A simple Java project with Swing GUI. Takes a KNX group address and can send on/off KNX telegrams on the standard KNX Multicast channel (224.0.23.12:3671)
-
 ==Installation==
 The installation of the KNX network (sensors / actuators) is left to the KNX technician. In OSGi you will have to install the following bundles (you can find the external ones for instance at the [http://mvnrepository.com/ Maven repository]:
 *...Middleware bundles...
@@ -70,7 +60,7 @@ Since a KNX Group Address has only one data type, and there are many data types 
 
 However we implemented an additional Exporter, '''lddi.exporter.activityhub''', that maps ''KNX Group Addresses'' to the ISO 11073-10471 (Activity Hub) specification: Matchmaking between ISO device services in OSGi registry (from Abstraction Layer) and the drivers is done by OSGi DAS. The devices are exported to the universAAL middleware buses using the ([https://github.com/universAAL/ontology/wiki/ActivityHub ActivityHub Ontology]). Service profiles are registered on the service bus to provide access to device information. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
 
-To install this alternative exporter, in addition to all the original bundles, you need to install the Activity Hub ontology, and then change the '''lddi.knx.exporter'' for '''lddi.exporter.activityhub''':
+To install this alternative exporter, in addition to all the original bundles, you need to install the Activity Hub ontology, and then change the '''lddi.knx.exporter''' for '''lddi.exporter.activityhub''':
 
 *org.universAAL.ontology/ont.activityhub/x.y.z
 *org.universAAL.lddi/lddi.exporter.activityhub/x.y.z
@@ -94,141 +84,11 @@ The bundle gets updated by Configuration Manager, on bundle-start or change of t
 
 If you install KNX Integration with its Karaf feature, example files are automatically created - but you will have to overwrite the ETS4-Export-File with your own.
 
+==Example applications==
+There are some sample applications that can be used as tests or examples for the KNX Integration. Take into account that these examples are not placed in the LDDI repository but the Samples repository.
 
-==Artifact#8 ActivityHub Simulator==
+*[https://github.com/universAAL/samples/tree/master/activityhub/simulator '''ActivityHub Simulator''']: Simulation of Activity Hub Sensor events with random time interval and pre-configured number of Sensors, according to configuration file. Generated events are sent to universAAL context bus using ont.activityhub. Five kinds of sensors can be created (most important ones for AAL domain): MotionSensors, ContactClosureSensors, UsageSensors, SwitchSensors, TempSensors. In the config file the number of sensors to create can be specified for all sensor types. Also, the time interval of sending events can be defined.
 
-===Black box description===
-Simulation of ActivityHub Sensor events with random time intervall and pre-configured number of Sensors, according to configuration file. Generated events are sent to universAAL context bus using ont.activityhub.
+*[https://github.com/universAAL/samples/tree/master/activityhub/client '''ActivityHub Client''']: Receiver of Sensor Events from universAAL Context Bus according to the activityhub.ontology. Two service requests are implemented for lddi.hw.activityhub.exporter: getSensorInfo and getAllSensors. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ActivityHub Simulator''
-|-
-|  Maven artefact
-| org.universAAL.lddi / smp.activityhub.simulator
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/smp.activityhub.simulator/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/support/trunk/samples/activityhub/simulator ''&lt;svn&gt;''/support/trunk/samples/activityhub/simulator]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/support/org.universAAL.lddi$smp.activityhub.simulator ''&lt;ci-lddi&gt;''/org.universAAL.lddi$smp.activityhub.simulator]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/support/site/smp.activityhub.simulator/apidocs/index.html ''&lt;ci-lddi&gt;''/site/smp.activityhub.simulator/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/smp.activityhub.simulator ''&lt;maven-release-lddi&gt;''/smp.activityhub.simulator]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/smp.activityhub.simulator ''&lt;maven-snapshots-lddi&gt;''/smp.activityhub.simulator]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/ACTIVITYHUB_Simulator
-|-
-|}
-
-===Features===
-* Sends random sensor events to universAAL context bus
-
-===Design decisions & specification===
-Five kinds of sensors can be created (most important ones for AAL domain): MotionSensors, ContactClosureSensors, UsageSensors, SwitchSensors, TempSensors. In the config file the number of sensors to create can be specified for all sensor types. Also, the time intervall of sending events can be defined.
-
-==Artifact#9 ActivityHub Client==
-
-===Black box description===
-Receiver of Sensor Events from universAAL Context Bus according to the activityhub.ontology. Two service requests are implemented for lddi.hw.activityhub.exporter: getSensorInfo and getAllSensors. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ActivityHub Client''
-|-
-|  Maven artefact
-| org.universAAL.lddi / smp.activityhub.client
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/smp.activityhub.client/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/support/trunk/samples/activityhub/client''&lt;svn&gt;''/support/trunk/samples/activityhub/client]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/support/org.universAAL.lddi$smp.activityhub.client''&lt;ci-lddi&gt;''/org.universAAL.lddi$smp.activityhub.client]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/support/site/smp.activityhub.client/apidocs/index.html ''&lt;ci-lddi&gt;''/site/smp.activityhub.client/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/smp.activityhub.client''&lt;maven-release-lddi&gt;''/smp.activityhub.client]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/smp.activityhub.client''&lt;maven-snapshots-lddi&gt;''/smp.activityhub.client]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/ACTIVITYHUB_Client
-|-
-|}
-
-===Features===
-* Listens on universAAL Context Bus for ActivityHub context events. 
-* Displays sensor events and information on a Swing GUI.
-
-==Artifact#10 Device Client==
-
-===Black box description===
-Receiver of Sensor Events from universAAL Context Bus according to the device.ontology. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Device Client''
-|-
-|  Maven artefact
-| org.universAAL.lddi / smp.device.client
-|-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.lddi/smp.device.client/x.y.0/composite
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/support/trunk/samples/device/client''&lt;svn&gt;''/support/trunk/samples/device/client]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/support/org.universAAL.lddi$smp.device.client''&lt;ci-lddi&gt;''/org.universAAL.lddi$smp.device.client]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/support/site/smp.device.client/apidocs/index.html ''&lt;ci-lddi&gt;''/site/smp.device.client/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/smp.device.client''&lt;maven-release-lddi&gt;''/smp.device.client]
-|-
-|  Maven Snapshot Repository
-| | [http://depot.universaal.org/nexus/content/repositories/snapshots/org/universAAL/lddi/smp.device.client''&lt;maven-snapshots-lddi&gt;''/smp.device.client]
-|-
-|  Design/Reference
-| http://forge.universaal.org/wiki/DEVICE_Client
-|-
-|}
-
-===Features===
-* Listens on universAAL Context Bus for ActivityHub context events. 
-* Displays sensor events and information on a Swing GUI.
-
-==Artifact#11 KNX UDP Multicast Client==
-
-===Black box description===
-Simple Java project which provides a Swing GUI where you can set a KNX group address and send on/off commands (KNX telegrams) on the standard KNX Multicast channel (224.0.23.12:3671). This could be used for testing the LDDI-KNX features of universAAL.
-
-Not a maven project!
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Device Client''
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/sandboxes/thomas.fuxreiter/UDPMulticastClient''&lt;svn&gt;''/lddi/sandboxes/thomas.fuxreiter/UDPMulticastClient]
-|-
-|}
-
-===Features===
-* Sends KNX telegrams on the KNX Multicast channel
+*[https://github.com/universAAL/samples/tree/master/device/client Device Client]: Receiver of Sensor Events from universAAL Context Bus according to the Device ontology. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
