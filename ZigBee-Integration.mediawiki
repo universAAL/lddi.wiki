@@ -3,7 +3,38 @@ ZigBee is a specification for a suite of high level communication protocols used
 ZigBee is used in applications that require a low data rate, long battery life, and secure networking. Applications well suited to ZigBee include healthcare sensing and management, heating, ventilation, and air conditioning (HVAC), lighting systems, intrusion detection, fire sensing, and the detection and notification of unusual occurrences. It is best suited for periodic or intermittent data or a single signal transmission from a sensor or input device. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs, such as Bluetooth or Wi-Fi. This bundle suite integrates ZigBee components in universAAL through ZB4Osgi, 
 implementation of a set of OSGi bundles which allows the interaction with a ZigBee network at varius level.
 
-The main components are provided by the ZB4OSGi project. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI SVN repository is linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL specific roadmap.
+The core components (Access and Abstractino layers) are provided by the [http://zb4osgi.aaloa.org/ ZB4OSGi project]. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI repository ZB projects are linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL.
+
+===Features===
+
+===Artifacts===
+The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the ZigBee Integration module.
+*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.exporter org.universAAL.lddi/'''lddi.zigbee.exporter''']:
+*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.commissioning.adapter org.universAAL.lddi/'''lddi.zigbee.commissioning.adapter''']:
+
+==Installation==
+In OSGi you will have to install the following bundles (you can find the ZB4O ones at the [http://nexus.aaloa.org/content/repositories/releases/ AALOA repository]):
+*...Middleware bundles...
+*org.universAAL.ontology/ont.phWorld/x.y.z
+*org.universAAL.ontology/ont.device/x.y.z
+*org.universAAL.ontology/ont.activityhub/x.y.z
+*net.sf.trove4j/trove4j/2.1.0 (Not a bundle, use ''wrap:'' prefix)
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.common/0.5.0
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.basedriver.api/a.b.c
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.basedriver/a.b.c
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.ha.driver/a.b.c
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.zcl.library/a.b.c
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.cc2480.datalink/a.b.c
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.dongle.api/a.b.c
+*org.aaloa.zb4osgi.bundle/org.aaloa.zb4osgi.bundle.rxtx/2.1.7-3
+*org.aaloa.zb4osgi/org.aaloa.zb4osgi.zigbee.CC2530.driver/0.2.0 (Do not start until everything is set up)
+*org.universAAL.lddi/lddi.zigbee.exporter/x.y.z
+*org.universAAL.lddi/lddi.zigbee.commissioning.adapter/x.y.z
+
+Notice that the version of universAAL components (represented with x.y.z) will be different than that of the ZB4O components (represented with a.b.c). In both cases, you can use the latest version (Latest versions of ZB4O bundles may vary from one another). For convenience with version handling, we recommend installing all the above by simply installing the ZB Karaf feature (''uAAL-LDDI-ZigBee'') from the LDDI repository.
+
+==Configuration==
+
 
 <!--
 ___ ZigBee Device Profile (ZDP) ___
