@@ -24,17 +24,17 @@ For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be se
 ** Official unviersAAL Devices Ontology
 
 ===Artifacts===
-The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module.
+The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module (we have kept their class diagrams from their development process).
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver'''. Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver''' ([[KNX Networkdriver|spec]]). Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager'''. Reads KNX Group Address configuration from XML files (exported by ETS4) and registers a OSGI service for every KNX Group Address (a virtual KNX device).
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager''' ([[KNX Devicemanager|spec]]). Reads KNX Group Address configuration from XML files (exported by ETS4) and registers a OSGI service for every KNX Group Address (a virtual KNX device).
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']: '''KNX Library'''. Provides class models, utilities and interfaces for representing KNX devices.
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']: '''KNX Library''' ([[KNX Devicelibrary|spec]]). Provides class models, utilities and interfaces for representing KNX devices.
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']: '''Activity Hub Library'''. Provides class models, utilities and interfaces for representing ActivityHub (ISO 11073) devices.
+*[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']: '''Activity Hub Library''' ([[KNX ISO11073 Library|spec]]). Provides class models, utilities and interfaces for representing ActivityHub (ISO 11073) devices.
 
-*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']: '''KNX Refinement Driver - Datapoint1 to ISO 11073'''. Converts a virtual KNX device of datapoint type ''1.*'' to an equivalent virtual Activity Hub device (All Activity Hub sensor types are related to a KNX type ''1.*'').
+*[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']: '''KNX Refinement Driver - Datapoint1 to ISO 11073''' ([[KNX DPT1 Refinementdriver ISO11073|spec]]). Converts a virtual KNX device of datapoint type ''1.*'' to an equivalent virtual Activity Hub device (All Activity Hub sensor types are related to a KNX type ''1.*'').
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']: '''KNX Exporter'''. Exports virtual KNX devices to the universAAL middleware.
 
