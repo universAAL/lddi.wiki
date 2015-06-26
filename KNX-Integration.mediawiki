@@ -63,7 +63,17 @@ The installation of the KNX network (sensors / actuators) is left to the KNX tec
 *org.universAAL.lddi/lddi.knx.devicemanager/x.y.z
 *org.universAAL.lddi/lddi.knx.exporter/x.y.z
 
+Alternatively you can simply install the Karaf feature (''uAAL-LDDI'' , yes, the name does not mention KNX) from the LDDI Karaf features.
 
+===Alternative Activity Hub Exporter===
+Since a KNX Group Address has only one data type, and there are many data types in KNX for various use cases (e.g. switch, up/down, open/close, start/stop, occupied/notoccupied; all 1-bit), it can be easily mapped to certain ontologies (e.g. occupied/notoccupied -> motion sensor). The default KNX Exporter '''lddi.knx.exporter''' (which comes in the Karaf feature) maps ''KNX Group Addresses'' to the official uAAL Device ontology: This exporter component uses KNX services registered in OSGi directly (without any datamapping in between!) No abstract data model is used (like ISO11073-10471). This way the abstraction layer in the 3-tier LDDI architecture is not needed. KNX devices are directly mapped to Sensor concepts from the universAAL [https://github.com/universAAL/ontology/wiki/Devices Device ontology]. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
+
+However we implemented an additional Exporter, '''lddi.exporter.activityhub''', that maps ''KNX Group Addresses'' to the ISO 11073-10471 (Activity Hub) specification: Matchmaking between ISO device services in OSGi registry (from Abstraction Layer) and the drivers is done by OSGi DAS. The devices are exported to the universAAL middleware buses using the ([https://github.com/universAAL/ontology/wiki/ActivityHub ActivityHub Ontology]). Service profiles are registered on the service bus to provide access to device information. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
+
+To install this alternative exporter, in addition to all the original bundles, you need to install the Activity Hub ontology, and then change the '''lddi.knx.exporter'' for '''lddi.exporter.activityhub''':
+
+*org.universAAL.ontology/ont.activityhub/x.y.z
+*org.universAAL.lddi/lddi.exporter.activityhub/x.y.z
 
 ==Configuration==
 The configuration of the KNX network (sensors / actuators) is left to the KNX technician. The KNX configuration should follow the rules for the establishment of a KNX network of the KNX Association. 
@@ -83,14 +93,6 @@ The bundle gets updated by Configuration Manager, on bundle-start or change of t
 *A ETS4-Export-File, which is the file you referenced in the configuration file above. The Device Manager will load KNX group addresses from this file, extract group address information and create virtual KNX group functions and register them as device services in OSGi. 
 
 If you install KNX Integration with its Karaf feature, example files are automatically created - but you will have to overwrite the ETS4-Export-File with your own.
-
-===Double ontology mapping===
-For ease of use a fixed mapping from ''KNX Group Addresses'' to Ontologies was implemented. Since a KNX Group Address has only one data type, and there are many data types in KNX for various use cases (e.g. switch, up/down, open/close, start/stop, occupied/notoccupied; all 1-bit), it can be easily mapped to certain ontologies (e.g. occupied/notoccupied -> motion sensor). Two mapping components were implemented during the universAAL project:
-* '''lddi.exporter.activityhub''' maps ''KNX Group Addresses'' to the ISO 11073-10471 (ActivityHub) specification: Matchmaking between ISO device services in OSGi registry (from Abstraction Layer) and the drivers is done by OSGi DAS. The devices are exported to the universAAL middleware buses using the ([https://github.com/universAAL/ontology/wiki/ActivityHub ActivityHub Ontology]). Service profiles are registered on the service bus to provide access to device information. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
-* knx.exporter maps ''KNX Group Addresses'' to the official uAAL Device ontology: This exporter component uses KNX services registered in OSGi directly (without any datamapping in between!) No abstract data model is used (like ISO11073-10471). This way the abstraction layer in the 3-tier LDDI architecture is not needed. KNX devices are directly mapped to Sensor concepts from the universAAL [https://github.com/universAAL/ontology/wiki/Devices Device ontology]. Incoming sensor events from the hardware are converted to context events and sent on the context bus.
-
-If these 2 mappings don't fit to your needs you can create your own exporters by copying the existing ones and modify the mapping to your needs!
-
 
 
 ==Artifact#8 ActivityHub Simulator==
