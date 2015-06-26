@@ -24,6 +24,8 @@ For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be se
 ** Official unviersAAL Devices Ontology
 
 ===Artifacts===
+The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module.
+
 *[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver'''. Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager'''. Reads KNX Group Address configuration from XML files (exported by ETS4) and registers a OSGI service for every KNX Group Address (a virtual KNX device).
@@ -91,4 +93,4 @@ There are some sample applications that can be used as tests or examples for the
 
 *[https://github.com/universAAL/samples/tree/master/activityhub/client '''ActivityHub Client''']: Receiver of Sensor Events from universAAL Context Bus according to the activityhub.ontology. Two service requests are implemented for lddi.hw.activityhub.exporter: getSensorInfo and getAllSensors. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
 
-*[https://github.com/universAAL/samples/tree/master/device/client Device Client]: Receiver of Sensor Events from universAAL Context Bus according to the Device ontology. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
+*[https://github.com/universAAL/samples/tree/master/device/client '''Device Client''']: Receiver of Sensor Events from universAAL Context Bus according to the Device ontology. A Swing GUI shows all information: Logs, Sensor list, Sensor Events, Sensor Details.
