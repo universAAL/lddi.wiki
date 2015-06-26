@@ -41,7 +41,11 @@ The following Maven artifacts, bundles and libraries from the LDDI repository ar
 *[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Activity Hub Exporter'''. Exports virtual Activity Hub devices to the universAAL middleware.
 
 ==Installation==
-The installation of the KNX network (sensors / actuators) is left to the KNX technician. In OSGi you will have to install the following bundles (you can find the external ones for instance at the [http://mvnrepository.com/ Maven repository]:
+The installation of the KNX network (sensors / actuators) is left to the KNX technician. Please be aware that multicast channels are not routed by IP network routers: The KNX/IP gateway should be on the same IP network segment as the uAAL peer. Officially supported/tested KNX/IP gateways:
+*Siemens IP Router N 146/02 5WG1146-1AB02
+*Merten KNX/IP-Router REG-K 680329
+
+In OSGi you will have to install the following bundles (you can find the external ones for instance at the [http://mvnrepository.com/ Maven repository]:
 *...Middleware bundles...
 *org.universAAL.ontology/ont.phWorld/x.y.z
 *org.universAAL.ontology/ont.device/x.y.z
