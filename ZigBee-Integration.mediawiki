@@ -3,9 +3,10 @@ ZigBee is a specification for a suite of high level communication protocols used
 ZigBee is used in applications that require a low data rate, long battery life, and secure networking. Applications well suited to ZigBee include healthcare sensing and management, heating, ventilation, and air conditioning (HVAC), lighting systems, intrusion detection, fire sensing, and the detection and notification of unusual occurrences. It is best suited for periodic or intermittent data or a single signal transmission from a sensor or input device. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs, such as Bluetooth or Wi-Fi. This bundle suite integrates ZigBee components in universAAL through ZB4Osgi, 
 implementation of a set of OSGi bundles which allows the interaction with a ZigBee network at varius level.
 
+The main components are provided by the ZB4OSGi project. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI SVN repository is linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL specific roadmap.
 
 <!--
-==== ZigBee Device Profile (ZDP) ====
+___ ZigBee Device Profile (ZDP) ___
 It is a suite of standard commands to assist commissioning:
 * all necessary commands to deliver binding and group commissioning
 * other management commands such as examining network and devices; remote control for «Permit Join» and «Leave» commands
@@ -16,7 +17,7 @@ The binding of ZigBee devices determines relationships between devices; binding 
 * for the commissioning of all devices belonging to the same group
 * it assigns the binding to all devices in the group
 
-==== Use Cases ====
+____ Use Cases ____
 Two simple use-cases describe how it is possible to exploit the commissioning:
 
 ''Use Case 1''
@@ -33,7 +34,7 @@ Two simple use-cases describe how it is possible to exploit the commissioning:
 # devices restart with startup attribute set defined
 # verifying correct devices working
 
-==== The commissioning tool as and OSGi bundle ====
+____ The commissioning tool as and OSGi bundle ____
 The idea is to expose the tool as an OSGi bundle, so it will be executed in a OSGI container by following modular approach adopted in ZB4OSGi.
 
 ''Step 1''
