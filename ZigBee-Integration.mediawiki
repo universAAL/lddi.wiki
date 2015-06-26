@@ -6,11 +6,19 @@ implementation of a set of OSGi bundles which allows the interaction with a ZigB
 The core components (Access and Abstractino layers) are provided by the [http://zb4osgi.aaloa.org/ ZB4OSGi project]. The integration of the ZigBee protocol with the OSGi platform is of general interest for many application domains and its development will be separated from the specific artifacts adapted for the universAAL projects. The LDDI repository ZB projects are linked with the ZB4OSGi repository so that development, building and testing of ZB4OSGi components can be easily shared with universAAL.
 
 ===Features===
+* Implements universAAL wrappers for ZB Home Automation devices (provided by ZB4O).
+* Sends context events for incoming sensor events to the universAAL context bus.
+* Provides services on the universAAL service bus for querying devices.
+
+* Create a simulated device on TI dongle used to communicate with ZigBee devices
+* Use the simulated device to bind on cluster and configure reporting
+* Catch events from connected devices
+* Offer API to upper layers to configure devices and publish events on Context Bus
 
 ===Artifacts===
 The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the ZigBee Integration module.
-*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.exporter org.universAAL.lddi/'''lddi.zigbee.exporter''']:
-*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.commissioning.adapter org.universAAL.lddi/'''lddi.zigbee.commissioning.adapter''']:
+*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.exporter org.universAAL.lddi/'''lddi.zigbee.exporter''']: Takes care of exporting the ZB devices (published as OSGi services by the ZB4O bundles) as universAAL-wrapped context sources and service callees.
+*[https://github.com/universAAL/lddi/tree/master/lddi.zigbee/lddi.zigbee.commissioning.adapter org.universAAL.lddi/'''lddi.zigbee.commissioning.adapter''']: The bundle takes care of set-up subscriptions, bindings and other required steps to receive events from ZigBee devices.
 
 ==Installation==
 ZigBee 4 OSGi requires a PC with a compatible ZigBee dongle plugged. The "Officially Supported" ones are:
@@ -62,6 +70,9 @@ You must apply some configuration to ZB4O. You can find an [http://zb4osgi.aaloa
  it.cnr.isti.zigbee.ha.reporting.change=0
  it.cnr.isti.zigbee.ha.reporting.overwrite=true
 
+===ZigBee Commissioning===
+Configuration properties for setting up connection and required parameters are stored in the configuration folder (''/etc'' in Karaf) and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.zigbee.commissioning.configuration.properties''. Most important parameters are scan timeout and delay settings of PIR devices. You can find an example of the file here: https://github.com/universAAL/lddi/blob/master/lddi.zigbee/lddi.zigbee.commissioning.adapter/configurationFile/lddi.zigbee.commissioning.configuration.properties 
+
 ===ZigBee Exporter===
 The exporter works "out of the box" without need for configuration, but you can set up some very basic customization to the devices data. In particular, you can configure the location of the devices. Just put/edit a file named ''ZB.properties'' in the configuration folder (''/etc'' in Karaf) with each line assigning a ZB address to a location, for instance:
 
@@ -70,6 +81,7 @@ The exporter works "out of the box" without need for configuration, but you can 
 (The character "\" is for Java. Just put it before every character ":") You can put an entry for each device address. Don't worry if you don't know the address: the Exporter generates an entry for each discovered device, assigning them a blank location.
 
 This way, each registered device will be "placed" in a room, by setting its ontological representation property ''<nowiki>http://ontology.universaal.org/PhThing.owl#hasLocation</nowiki>'' to an instance of type ''<nowiki>http://ontology.universAAL.org/Location.owl#Room</nowiki>''.
+
 
 <!--
 ___ ZigBee Device Profile (ZDP) ___
@@ -121,94 +133,3 @@ As soon as ZigBee devices are discovered and a more specialized service is insta
 
 [[https://raw.githubusercontent.com/wiki/universAAL/lddi/step3.PNG|600px]]
 -->
-==ZigBee Exporter==
-===Black box description===
-Takes care of exporting the ZB devices (published as OSGi services by the ZB4O bundles) as universAAL-wrapped context sources and service callees. 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ZigBee Exporter''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.zigbee.exporter
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter ''&lt;svn&gt;''/lddi/trunk/lddi.zigbee/lddi.zigbee.exporter]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.exporter''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.zigbee.exporter]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.zigbee/lddi.zigbee.exporter/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.exporter ''&lt;maven-release-lddi&gt;''/lddi.zigbee.exporter]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.exporter/ ''&lt;maven-snapshots-lddi&gt;''/lddi.zigbee.exporter]
-|-
-|}
-
-===Features===
-* Implements universAAL wrappers for ZB Home Automation devices (provided by ZB4O).
-* Sends context events for incoming sensor events to the universAAL context bus.
-* Provides services on the universAAL service bus for querying devices.
-
-===Design decisions & specification===
-Although there is a configuration file for specifying the location of discovered devices (called ZB.properties), this is inherited from the PERSONA implementation, and this configuration will not be performed in the final version of this artifact. It will rely on different tools for setup and commissioning.
-
-Regarding the operation of the exporter, it relies on the bundles provided by the ZB4O project to provide the OSGi services representing the devices. The exporter listens for these services and connects to them. It represents each instance of device as an independent pair of Context Publishers and Service Callees in universAAL.
-
-For some devices, however, instead of listening to the OSGi services published by ZB4O, it relies on the ones published by ZB4O universAAL Adapter made by CNR. This "extra layer" solves some problems with some devices.
-
-===Implementation===
-
-====Initial implementation from selected input projects====
-The original ZigBee exporter made by ITACA in project PERSONA was used as the initial implementation. It has been reworked to simplify the code, apart from adapting it to universAAL. The set of devices that are exported are also changed, matching those that universAAL will have available using ZigBee.
-
-Notice that the addition of new devices requires the update of the software to include them into the exporter, but this requires little effort now that the exporter itself is finalized.
-
-===Test cases===
-* Communication to ZB devices over the network: send and receive ZB message to/from a actuator and check corresponding effect in universAAL/device.
-
-==ZigBee auto-commissioning bundle==
-
-===Black box description===
-The bundle takes care of set-up subscriptions, bindings and other required steps to receive events from ZigBee devices.
-
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''ZigBee Commissioning Adapter''
-|-
-|  Maven artefact
-| org.universAAL.lddi / lddi.zigbee.commissioning.adapter
-|-
-|  SVN Address
-| [http://forge.universaal.org/svn/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter ''&lt;svn&gt;''/lddi/trunk/lddi.zigbee/lddi.zigbee.commissioning.adapter]
-|-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/lddi/org.universAAL.lddi$lddi.zigbee.commissioning.adapter''&lt;ci-lddi&gt;''/org.universAAL.lddi$lddi.zigbee.commissioning.adapter]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/lddi/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html ''&lt;ci-lddi&gt;''/site/lddi.zigbee/lddi.zigbee.commissioning.adapter/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/lddi/lddi.zigbee.commissioning.adapter ''&lt;maven-release-lddi&gt;''/lddi.zigbee.commissioning.adapter]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/lddi/lddi.zigbee.commissioning.adapter/ ''&lt;maven-snapshots-lddi&gt;''/lddi.zigbee.commissioning.adapter]
-|- 
-|  Reference
-| http://forge.universaal.org/wiki/Configuring_ZigBee_Service
-|-
-|}
-
-===Features===
-* Create a simulated device on TI dongle used to communicate with ZigBee devices
-* Use the simulated device to bind on cluster and configure reporting
-* Catch events from connected devices
-* Offer API to upper layers to configure devices and publish events on Context Bus
-
-===Design decisions & specification===
-Configuration properties for setup connection and required parameters are stored in configurationFile folder and are provided by OSGi ConfigurationAdmin. The name of the config file is ''lddi.zigbee.commissioning.configuration.properties''. Most important parameters are scan timeout and delay settings of PIR devices.
-
-A thread is created which starts listening to ZB4O devices announce. Incoming messages are forwarded to upper layer to be published on Context Bus.
