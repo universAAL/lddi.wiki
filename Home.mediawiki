@@ -1,5 +1,3 @@
-''" Binding hardware nodes that are not "universAAL-aware" but are networking-enabled using specific standards, such as KNX, Athena, ZigBee, IEEE 11073, ... "''
-
 The LDDI group aims at defining an abstraction layer that is able to represent and to facilitate the integration of sensors and actuators embedded in AAL spaces. The term of sensor does not refer to electronic devices that measure a physical quantity and converts it into a signal which can be read by an observer or by an instrument, neither the term actuator is used to represent  mechanical device that transforms energy for moving or controlling a mechanism. Rather, we refer to sensors and actuators as devices with some computational and communication capabilities, namely sensor nodes.  Sensor nodes usually may group several sensors and actuators on the same board, however sensor nodes have still limited resources and generally they are not able to use all the protocol stack foreseen by a fully featured component or service of an AAL platform.
 
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
@@ -28,15 +26,22 @@ The LDDI group aims at defining an abstraction layer that is able to represent a
 |}
 
 == [[Design]] ==
+All the design decisions that led to the current implementation of how Local Device Discovery and Integration is achieved in universAAL, and to the definition of the different Hardware Integration of the technologies supported so far.
 
 == [[KNX Integration]] ==
+Hardware Integration of the KNX standard. It plugs KNX devices into universAAL, making them accessible through the Service and Context buses.
 
 == [[ZigBee Integration]]==
+Hardware Integration of the ZigBee specification. It plugs ZigBee devices into universAAL, making them accessible through the Service and Context buses.
 
 == [[Continua Integration]] ==
+Hardware Integration of some Bluetooth Continua-certified products. It plugs these devices into universAAL, making them accessible through the Service and Context buses.
 
 == [[FS20 Integration]] ==
+Hardware Integration of the FS20 proprietary protocol. It plugs FS20 devices into universAAL, making them accessible through the Service and Context buses.
 
 == [[ZWave Integration]] ==
+Hardware Integration of the ZWave specification. It plugs ZWave devices into universAAL, making them accessible through the Service and Context buses.
 
 == [[Build your own Integration]] ==
+If you are interested in implementing a Hardware Integration for another technology, here you will find the guidelines and best practices to do so.
