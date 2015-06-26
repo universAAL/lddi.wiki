@@ -1,8 +1,8 @@
 ==Description==
-
 ZigBee is a specification for a suite of high level communication protocols used to create wireless personal area networks (WPANs) operating at 868 MHz, 902-928 MHz, and 2.4 GHz, built from small, low-power digital radios. ZigBee is based on the 802.15 specification approved by the Institute of Electrical and Electronics Engineers Standards Association (IEEE-SA).
 ZigBee is used in applications that require a low data rate, long battery life, and secure networking. Applications well suited to ZigBee include healthcare sensing and management, heating, ventilation, and air conditioning (HVAC), lighting systems, intrusion detection, fire sensing, and the detection and notification of unusual occurrences. It is best suited for periodic or intermittent data or a single signal transmission from a sensor or input device. The technology defined by the ZigBee specification is intended to be simpler and less expensive than other WPANs, such as Bluetooth or Wi-Fi. This bundle suite integrates ZigBee components in universAAL through ZB4Osgi, 
 implementation of a set of OSGi bundles which allows the interaction with a ZigBee network at varius level.
+
 
 <!--
 ==== ZigBee Device Profile (ZDP) ====
