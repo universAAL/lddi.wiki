@@ -38,7 +38,7 @@ In order to take profit of the Motion and Contact sensors, you'll have to do a f
 #Go to Automation / New Scene
 #Inside the New Scene, go to Triggers and add a new one
 #Select the device you are creating the scene for and add the trigger for when it is triggered
-#Add the following code as Luup Event
+#Add the following code as Luup Event, and then save the scene
 
  local socket = require("socket")
  local tcp = socket.tcp()
@@ -48,7 +48,6 @@ In order to take profit of the Motion and Contact sensors, you'll have to do a f
  tcp:send(Msg)
  tcp:close(socket)
 
-## Where address should be replaced by your own, and XXX should be a name to recognize the device in the universAAL environment
-#Save the Scene. 
+The address should be replaced by your own, and XXX should be a name to recognize the device in the universAAL environment.
 
 Repeat these steps for each Motion Sensor and Contact Sensor. Now the lddi.zwave.exporter will appropriately export these devices into universAAL buses.
