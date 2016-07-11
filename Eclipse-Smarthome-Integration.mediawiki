@@ -21,10 +21,10 @@ The starting point is assumed to be a running Eclipse Smarthome instance that ha
 
 *It is strongly recommended to stop the Smarthome instance first.
 *Get the configuration folders from []. These are the typical universAAL config files, so if you want to modify them to your needs do it now. Take into account some may be duplicated in the folders.
-*Paste the folders in the the Openhab root folder, overwriting and combining what already exists.
-*Launch Openhab
+*Paste the folders in the the Smarthome root folder, overwriting and combining what already exists.
+*Launch Eclipse Smarthome
 *Install the “wrap” feature with the command ''feature:install wrap''
-*Add the uAAL feature with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.karaf.smarthome.feature/3.4.1-SNAPSHOT/xml/features''
+*Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.karaf.smarthome.feature/3.4.1-SNAPSHOT/xml/features''
 *Install the universAAL + Exporter feature with the command ''feature:install uAAL-LDDI.Smarthome''
 
 ===Explanation===
