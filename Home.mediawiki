@@ -43,5 +43,8 @@ Hardware Integration of the FS20 proprietary protocol. It plugs FS20 devices int
 == [[ZWave Integration]] ==
 Hardware Integration of the ZWave specification. It plugs ZWave devices into universAAL, making them accessible through the Service and Context buses.
 
+== [[Eclipse Smarthome Integration]] ==
+Hardware Integration for Eclipse Smarthome framework, a.k.a. OpenHAB 2. It plugs the devices managed by ESH into universAAL, making them accessible through the Service and Context buses.
+
 <!--== [[Build your own Integration]] ==
 If you are interested in implementing a Hardware Integration for another technology, here you will find the guidelines and best practices to do so.-->
