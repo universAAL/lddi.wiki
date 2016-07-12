@@ -14,6 +14,8 @@
 
 [[ZWave Integration]]
 
+[[Eclipse Smarthome Integration]]
+
 ----
 
 <!--[[Build your own Integration]]-->
