@@ -38,7 +38,7 @@ Just for the record, and in case you want to tweak the configuration further, th
 Also for the record, the dedicated Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf and OSGi-related bundles were removed (ESH already provides these), levels were reassigned (ESH starts at 80), uAAL bundles were reordered (race conditions because of changes), added the basic needed ontologies and the Exporter bundle.
 
 ==Configuration==
-Eclipse Smarthome defines a small set of different "device types", called [https://www.eclipse.org/smarthome/documentation/concepts/items.html Items]. This is not enough to properly represent them as the right devices with universAAL's ontology, so we need some additional mapping (we could use concept of Things introduced by ESH, but that is not pur choice yet...).
+Eclipse Smarthome defines a small set of different "device types", called [https://www.eclipse.org/smarthome/documentation/concepts/items.html Items]. This is not enough to properly represent them as the right devices with universAAL's ontology, so we need some additional mapping (we could use the concept of Things introduced by ESH, but that is not our choice yet...).
 
 The idea of the mapping is assigning a Device ontology URI to an Item in a configuration file. This can be done in 2 ways:
 *In the ''*.items'' configuration file of ESH, add an ESH "tag" to the item. This is done in square brackets with quoted text. Example: ''[ "http://ontology.universAAL.org/Device.owl#LightController" ]''. If there are more than 1 tags, the URI should be the first one. ''(This seems to be not working right now for KNX items)''
@@ -46,6 +46,67 @@ The idea of the mapping is assigning a Device ontology URI to an Item in a confi
 
 If an item is not mapped with an URI in either of these ways, it will be exported in uAAL according to a default type of ontology. Also, each ESH Item type can only be specialized to a certain uAAL Device ontology URI. This is a table with the possible combinations.
 
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | ESH Item type
+! align="left" bgcolor="#DDDDDD" | Default Ontology
+! align="left" bgcolor="#DDDDDD" | Possible Ontologies
+|-
+|Contact
+|ContactSensor
+|PresenceSensor
 
+WindowSensor
 
+WaterFlowSensor
+|-
+|Dimmer
+|DimmerController
+|DimmerSensor,
+
+DimmerActuator,
+
+LightSensor,
+
+LightActuator,
+
+LightController
+|-
+|Number
+|TemperatureSensor
+|
+|-
+|Contact
+|ContactSensor
+|PresenceSensor,
+
+WindowSensor,
+
+WaterFlowSensor
+|-
+|Rollershutter
+|BlindController
+|BlindSensor,
+
+BlindActuator,
+
+CurtainController,
+
+CurtainSensor,
+
+CurtainActuator
+|-
+|Switch
+|SwitchController
+|SwitchSensor,
+
+SwitchActuator,
+
+LightSensor,
+
+LightActuator,
+
+LightController
+|-}
+
+More possibilities for specialization may be added in the future.
 
