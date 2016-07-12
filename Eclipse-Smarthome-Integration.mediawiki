@@ -75,14 +75,6 @@ LightController
 |TemperatureSensor
 |
 |-
-|Contact
-|ContactSensor
-|PresenceSensor,
-
-WindowSensor,
-
-WaterFlowSensor
-|-
 |Rollershutter
 |BlindController
 |BlindSensor,
