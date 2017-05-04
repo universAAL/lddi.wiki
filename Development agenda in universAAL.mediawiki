@@ -979,7 +979,7 @@ The following table reports the development agenda for the LDDI expert group:
 |-
 |  M24
 | ZigBee commissioning tool
-| Develop the commissioning tool for final configuration of ZigBee devices deployed in an AAL space so that they work properly and according to the user preferences
+| Develop the commissioning tool for final configuration of ZigBee devices deployed in an uSpace so that they work properly and according to the user preferences
 | &nbsp;
 | &nbsp;
 | 3 PM
