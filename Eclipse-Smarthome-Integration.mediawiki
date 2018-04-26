@@ -1,5 +1,5 @@
 ==Description==
-[https://www.eclipse.org/smarthome/index.html Eclipse Smarthome] (ESH) is the 2.0 version of OpenHAB (it is now hosted by Eclipse, thus the new name). It is a framework that integrates with several home automation standards, protocols and technologies to represent all their devices in an unified way. By integrating it, universAAL can get access to a lot of devices, leaving the hardware integration to be performed by ESH.
+[https://www.eclipse.org/smarthome/index.html Eclipse Smarthome] (ESH) is the 2.0 version of OpenHAB (it is now hosted by Eclipse, thus the new name). It is a framework that integrates with several home automation standards, protocols and technologies to represent all their devices in an unified way. By integrating it, universAAL can get access to a lot of devices, leaving the hardware integration to be performed by ESH (we will refer to it as Eclipse Smarthome instead of OpenHAB 2 for the remainder of this page).
 
 ESH runtime environment is Karaf, just like universAAL, so it makes sense to have them both together in the same instance. Because of this, however, there are some incompatibilities due to system bundles and configurations. For this reason, you can't simply install uAAL Karaf features as usual, so we developed a dedicated Karaf feature that has everything sorted out to install universAAL Middleware and the ESH Exporter in the ESH runtime. Then you can rely on universAAL connectivity to link to other normal uAAL instances. This is explained in detail in the Installation section below.
 
@@ -19,23 +19,22 @@ Also, the pre-defined Karaf feature for the ESH integration is available at [htt
 ==Installation==
 The starting point is assumed to be a running Eclipse Smarthome instance that has been already properly configured with bindings and devices. These are the steps to follow to add universAAL and the Exporter.
 
-#It is strongly recommended to stop the Smarthome instance first.
-#Get the configuration folders from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles]. These are the typical universAAL config files, you might want to customize them now (especially sodapop.key or Home.space). Take into account some may be duplicated in the folders.
-#Paste the folders in the the Smarthome root folder, overwriting and combining what already exists.
+#Stop the Smarthome instance first if it is running.
+#Get the uAAL configuration files from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles/userdata/etc]. You might want to customize them now (These are for 3.4.2-SNAPSHOT. For earlier versions please take the analogous ones).
+#Paste them in Smarthome userdata/etc, overwriting and combining what already exists.
 #Launch Eclipse Smarthome
 #Install the “wrap” feature with the command ''feature:install wrap''
-#Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.karaf.smarthome.feature/3.4.1-SNAPSHOT/xml/features''
+#Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.smarthome.karaf.feature/3.4.2-SNAPSHOT/xml/features'' (or other versions, if available)
 #Install the universAAL + Exporter feature with the command ''feature:install uAAL-LDDI.Smarthome''
 
 ===Explanation===
 Just for the record, and in case you want to tweak the configuration further, these are the detailed changes that take place when you follow the above instructions. Just ignore this section if those instructions were enough for you:
-*org.apache.karaf.feautures.cfg: Added the universAAL+Exporter feature
 *org.ops4j.pax.url.mvn.cfg: Commented out org.ops4j.pax.url.mvn.localRepository so it uses local .m2. Added all uaal repos.
-*org.ops4j.pax.logging: The usual uAAL configuration for log files (they will appear in /userdata/log)
-*All other files in uAAL distro ''/etc'' folder are copied along, except those that ESH already has (and except jetty.xml, jre.properties.cxf, org.apache.karaf.feature.obr.cfg)
-*All uAAL config files and config folders copied into ''/userdata'' folder, and put Home.space in the ''mw.manager.aalspace.osgi'' folder
+*org.ops4j.pax.logging: The uAAL configuration for logs (they should appear in /userdata/log but it may not work depending on Smarthome version - then it would keep Smarthome log configuration)
+*System.properties: Includes some default properties for universAAL (at the end of the file). If you have placed custom properties before, merge them instead of overriding the file.
+*All other files being copied are universAAL-specific ones.
 
-Also for the record, the dedicated Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf and OSGi-related bundles were removed (ESH already provides these), levels were reassigned (ESH starts at 80), uAAL bundles were reordered (race conditions because of changes), added the basic needed ontologies and the Exporter bundle.
+Also for the record, the dedicated Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf and OSGi-related bundles were removed (ESH already provides these), levels were reassigned (ESH starts at 80), added the basic needed ontologies and the Exporter bundle.
 
 ==Configuration==
 Eclipse Smarthome defines a small set of different "device types", called [https://www.eclipse.org/smarthome/documentation/concepts/items.html Items]. This is not enough to properly represent them as the right devices with universAAL's ontology, so we need some additional mapping (we could use the concept of Things introduced by ESH, but that is not our choice yet...).
