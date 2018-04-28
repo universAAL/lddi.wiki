@@ -5,6 +5,42 @@ KNX features a twofold structure: on one hand there are single devices (sensors/
 
 For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be seen as functions/machines) and not on single inputs/outputs (sensors/actuators).
 
+===Bundles===
+{|
+! align="left" colspan="2" | Artefact: ''KNX''
+|-
+| Maven artefact
+| [https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver''' ([[KNX Networkdriver|spec]]). Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.devicemanager org.universAAL.lddi/'''lddi.knx.devicemanager''']: '''KNX Device Manager''' ([[KNX Devicemanager|spec]]). Reads KNX Group Address configuration from XML files (exported by ETS4) and registers a OSGI service for every KNX Group Address (a virtual KNX device).
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.library org.universAAL.lddi/'''lddi.knx.library''']: '''KNX Library''' ([[KNX Devicelibrary|spec]]). Provides class models, utilities and interfaces for representing KNX devices.
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.lib.activityhub org.universAAL.lddi/'''lddi.lib.activityhub''']: '''Activity Hub Library''' ([[KNX ISO11073 Library|spec]]). Provides class models, utilities and interfaces for representing ActivityHub (ISO 11073) devices.
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub org.universAAL.lddi/'''lddi.knx.refinementdriver.dpt1.activityhub''']: '''KNX Refinement Driver - Datapoint1 to ISO 11073''' ([[KNX DPT1 Refinementdriver ISO11073|spec]]). Converts a virtual KNX device of datapoint type ''1.*'' to an equivalent virtual Activity Hub device (All Activity Hub sensor types are related to a KNX type ''1.*'').
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']: '''KNX Exporter'''. Exports virtual KNX devices to the universAAL middleware.
+<br>
+[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Activity Hub Exporter'''. Exports virtual Activity Hub devices to the universAAL middleware.
+|-
+| Pax Composite bundle
+| -
+|-
+| Karaf Feature
+| uAAL-LDDI
+|-
+| Maven Site
+|
+[https://universaal.github.io/lddi/lddi.knx/lddi.knx.networkdriver/index.html lddi.knx.networkdriver]<br>
+[https://universaal.github.io/lddi/lddi.knx/lddi.knx.devicemanager/index.html lddi.knx.devicemanager]<br>
+[https://universaal.github.io/lddi/lddi.knx/lddi.knx.library/index.html lddi.knx.library]<br>
+[https://universaal.github.io/lddi/lddi.common/lddi.lib.activityhub/index.html lddi.lib.activityhub]<br>
+[https://universaal.github.io/lddi/lddi.knx/lddi.knx.refinementdrivers/lddi.knx.refinementdriver.dpt1.activityhub/index.html lddi.knx.refinementdriver.dpt1.activityhub]<br>
+[https://universaal.github.io/lddi/lddi.knx/lddi.knx.exporter/index.html lddi.knx.exporter]<br>
+[https://universaal.github.io/lddi/lddi.common/lddi.exporter.activityhub/index.html lddi.exporter.activityhub]<br>
+|}
+
 ===Features===
 * Connection to the physical KNX/IP gateway
 **Binding to UDP Multicast Channel
@@ -22,8 +58,8 @@ For this reasons universAAL LDDI focuses on ''Group Addresses'' (which can be se
 * Exporter of KNX Devices to universAAL Service and Context bus as
 ** ActivityHub devices (ISO 11073-10471)
 ** Official unviersAAL Devices Ontology
-
-===Artifacts===
+<!--
+ ===Artifacts===
 The following Maven artifacts, bundles and libraries from the LDDI repository are all related to the KNX Integration module (we have kept their class diagrams from their development process).
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.networkdriver org.universAAL.lddi/'''lddi.knx.networkdriver''']:  '''KNX Network Driver''' ([[KNX Networkdriver|spec]]). Establishes connection to the physical KNX/IP gateway either by binding to an UDP Multicast Channel or by direct tunneling connection to the gateway. 
@@ -39,7 +75,7 @@ The following Maven artifacts, bundles and libraries from the LDDI repository ar
 *[https://github.com/universAAL/lddi/tree/master/lddi.knx/lddi.knx.exporter org.universAAL.lddi/'''lddi.knx.exporter''']: '''KNX Exporter'''. Exports virtual KNX devices to the universAAL middleware.
 
 *[https://github.com/universAAL/lddi/tree/master/lddi.common/lddi.exporter.activityhub org.universAAL.lddi/'''lddi.exporter.activityhub''']: '''Activity Hub Exporter'''. Exports virtual Activity Hub devices to the universAAL middleware.
-
+-->
 ==Installation==
 The installation of the KNX network (sensors / actuators) is left to the KNX technician. Please be aware that multicast channels are not routed by IP network routers: The KNX/IP gateway should be on the same IP network segment as the uAAL peer. Officially supported/tested KNX/IP gateways:
 *Siemens IP Router N 146/02 5WG1146-1AB02
