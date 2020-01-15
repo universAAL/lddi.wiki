@@ -1,0 +1,103 @@
+==Description==
+[https://www.openhab.org/ OpenHAB] is a framework that integrates with several home automation standards, protocols and technologies to represent all their devices in an unified way. Version 2.0 was incorporated into the Eclipse community as [https://www.eclipse.org/smarthome/index.html Eclipse Smarthome], but in 2019 it was spun off as a standalone project again. By integrating OpenHAB, universAAL can get access to a lot of devices, leaving the hardware integration to be performed by the OpenHAB platform (some code packages are still named after Eclipse Smarthome but we will use "OpenHAB" for the remainder of this page).
+
+OpenHAB's runtime environment is Karaf, just like universAAL, so it makes sense to have them both together in the same instance. Because of this, however, there are some incompatibilities due to system bundles and configurations. For this reason, you can't simply install uAAL Karaf features as usual, so we developed a dedicated Karaf feature that has everything sorted out to install universAAL Middleware and the OpenHAB Exporter in the OpenHAB runtime. Then you can rely on universAAL connectivity to link to other normal uAAL instances. This is explained in detail in the Installation section below.
+
+===Features===
+*OpenHAB Exporter: Implements universAAL wrappers for devices in the OpenHAB framework
+**Sends context events for incoming sensor events to the universAAL context bus.
+**Provides services on the universAAL service bus for querying devices.
+*OpenHAB Feature: Dedicated Karaf feature to combine universAAL in OpenHAB runtime
+
+===Artifacts===
+The following Maven artifacts from the LDDI repository are all related to the ESH Integration module.
+
+*[https://github.com/universAAL/lddi/tree/master/lddi.smarthome/lddi.smarthome.exporter org.universAAL.lddi/'''lddi.smarthome.exporter''']: '''OpenHAB Exporter'''. Exports OpenHAB devices to the universAAL middleware.
+
+Also, the pre-defined Karaf feature for the OpenHAB integration is available at [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/lddi.pom.smarthome/lddi.smarthome.karaf.feature org.universAAL.lddi/'''lddi.smarthome.karaf.feature'''] within the parent [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/lddi.pom.smarthome POM folder]
+
+==Installation==
+The starting point is assumed to be a running OpenHAB instance that has been already properly configured with bindings and devices. These are the steps to follow to add universAAL and the Exporter.
+
+#Stop the OpenHAB instance first if it is running.
+#Get the uAAL configuration files from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles/userdata/etc]. You might want to customize them now (These are for 3.4.2-SNAPSHOT. For earlier versions please take the analogous ones).
+#Paste them in OpenHAB userdata/etc, overwriting and combining what already exists.
+#Launch OpenHAB
+#Install the “wrap” feature with the command ''feature:install wrap''
+#Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.smarthome.karaf.feature/3.4.2-SNAPSHOT/xml/features'' (or other versions, if available)
+#Install the universAAL + Exporter feature with the command ''feature:install uAAL-LDDI.Smarthome''
+
+===Explanation===
+Just for the record, and in case you want to tweak the configuration further, these are the detailed changes that take place when you follow the above instructions. Just ignore this section if those instructions were enough for you:
+*org.ops4j.pax.url.mvn.cfg: Commented out org.ops4j.pax.url.mvn.localRepository so it uses local .m2. Added all uaal repos.
+*org.ops4j.pax.logging: The uAAL configuration for logs (they should appear in /userdata/log but it may not work depending on Smarthome version - then it would keep Smarthome log configuration)
+*System.properties: Includes some default properties for universAAL (at the end of the file). If you have placed custom properties before, merge them instead of overriding the file.
+*All other files being copied are universAAL-specific ones.
+
+Also for the record, the dedicated Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf and OSGi-related bundles were removed (OpenHAB already provides these), levels were reassigned (OpenHAB starts at 80), added the basic needed ontologies and the Exporter bundle.
+
+==Configuration==
+OpenHAB defines a small set of different "device types", called [https://www.openhab.org/docs/concepts/items.html Items]. This is not enough to properly represent them as the right devices with universAAL's ontology, so we need some additional mapping.
+
+The idea of the mapping is assigning a Device ontology URI to an Item in a configuration file. This can be done in 2 ways:
+*In the ''*.items'' configuration file of OpenHAB, add an OpenHAB "tag" to the item. This is done in square brackets with quoted text. Example: ''[ "http://ontology.universAAL.org/Device.owl#LightController" ]''. If there are more than 1 tags, the URI should be the first one. ''(This seems to be not working right now for KNX items)''
+*In a dedicated configuration file for the Exporter. Set the Java system property ''org.universaal.lddi.smarthome.config'' with the path to a file that contains key-value properties. They keys should be the OpenHAB Item IDs you want specialized, and their values should be the Device URI you want to assign them. Example: ''Serre_Hanglamp=http://ontology.universAAL.org/Device.owl#LightController''
+
+If an item is not mapped with an URI in either of these ways, it will be exported in uAAL according to a default type of ontology. Also, each OpenHAB Item type can only be specialized to certain uAAL Device ontology URIs. This is a table with the possible combinations.
+
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | OpenHAB Item type
+! align="left" bgcolor="#DDDDDD" | Default Ontology
+! align="left" bgcolor="#DDDDDD" | Other Possible Ontologies
+|-
+|Contact
+|ContactSensor
+|PresenceSensor
+
+WindowSensor
+
+WaterFlowSensor
+|-
+|Dimmer
+|DimmerController
+|DimmerSensor,
+
+DimmerActuator,
+
+LightSensor,
+
+LightActuator,
+
+LightController
+|-
+|Number
+|TemperatureSensor
+|
+|-
+|Rollershutter
+|BlindController
+|BlindSensor,
+
+BlindActuator,
+
+CurtainController,
+
+CurtainSensor,
+
+CurtainActuator
+|-
+|Switch
+|SwitchController
+|SwitchSensor,
+
+SwitchActuator,
+
+LightSensor,
+
+LightActuator,
+
+LightController
+|-}
+
+More possibilities for specialization may be added in the future.
+
