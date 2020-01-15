@@ -14,7 +14,7 @@
 
 [[ZWave Integration]]
 
-[[Eclipse Smarthome Integration]]
+[[OpenHAB Integration]]
 
 ----
 
