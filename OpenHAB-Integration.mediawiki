@@ -19,22 +19,31 @@ Also, the pre-defined Karaf feature for the OpenHAB integration is available at 
 ==Installation==
 The starting point is assumed to be a running OpenHAB instance that has been already properly configured with bindings and devices. These are the steps to follow to add universAAL and the Exporter.
 
-#Stop the OpenHAB instance first if it is running.
-#Get the uAAL configuration files from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles/userdata/etc]. You might want to customize them now (These are for 3.4.2-SNAPSHOT. For earlier versions please take the analogous ones).
-#Paste them in OpenHAB userdata/etc, overwriting and combining what already exists.
-#Launch OpenHAB
-#Install the “wrap” feature with the command ''feature:install wrap''
-#Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.smarthome.karaf.feature/3.4.2-SNAPSHOT/xml/features'' (or other versions, if available)
-#Install the universAAL + Exporter feature with the command ''feature:install uAAL-LDDI.Smarthome''
+*Stop the OpenHAB instance first if it is running.
+*Get the uAAL configuration files from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles/userdata/etc]. (These are for 3.4.2-SNAPSHOT. For earlier versions take the analogous ones) and paste them in OpenHAB ''userdata/etc''.
+*Edit file ''userdata/etc/org.ops4j.pax.url.mvn.cfg'' to make sure that the following repositories are listed in the property ''org.ops4j.pax.url.mvn.repositories'':
+ http://repo1.maven.org/maven2@id=central, \
+ http://repository.springsource.com/maven/bundles/release@id=spring.ebr.release, \
+ http://repository.springsource.com/maven/bundles/external@id=spring.ebr.external, \
+ http://zodiac.springsource.com/maven/bundles/release@id=gemini, \
+ http://repository.apache.org/content/groups/snapshots-group@id=apache@snapshots@noreleases, \
+ https://oss.sonatype.org/content/repositories/snapshots@id=sonatype.snapshots.deploy@snapshots@noreleases, \
+ https://oss.sonatype.org/content/repositories/ops4j-snapshots@id=ops4j.sonatype.snapshots.deploy@snapshots@noreleases, \
+ http://depot.universaal.org/maven-repo/releases@id=uAAL, \
+ http://depot.universaal.org/maven-repo/snapshots@id=uAAL-snapshots@snapshots, \
+ http://depot.universaal.org/maven-repo/thirdparty@id=uAAL-thirdparty
+*Launch OpenHAB
+*Install the “wrap” feature with the command ''feature:install wrap''
+*Add the special uAAL feature collection with the command ''feature:repo-add mvn:org.universAAL.lddi/lddi.smarthome.karaf.feature/3.4.2-SNAPSHOT/xml/features'' (or other versions, if available)
+*Install the universAAL + Exporter feature with the command ''feature:install uAAL-LDDI.OpenHAB''
 
-===Explanation===
-Just for the record, and in case you want to tweak the configuration further, these are the detailed changes that take place when you follow the above instructions. Just ignore this section if those instructions were enough for you:
-*org.ops4j.pax.url.mvn.cfg: Commented out org.ops4j.pax.url.mvn.localRepository so it uses local .m2. Added all uaal repos.
-*org.ops4j.pax.logging: The uAAL configuration for logs (they should appear in /userdata/log but it may not work depending on Smarthome version - then it would keep Smarthome log configuration)
-*System.properties: Includes some default properties for universAAL (at the end of the file). If you have placed custom properties before, merge them instead of overriding the file.
-*All other files being copied are universAAL-specific ones.
-
-Also for the record, the dedicated Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf and OSGi-related bundles were removed (OpenHAB already provides these), levels were reassigned (OpenHAB starts at 80), added the basic needed ontologies and the Exporter bundle.
+===Caveats===
+*These instructions have been tested with a fresh distribution of OpenHAB 2.5 downloaded from the official site.
+*If universAAL is successfully installed, you should see the typical "GMS" messages when started, although this may depend on your logging configuration. Listing the bundles should show them as active.
+*To customize universAAL configuration, modify or add the universAAL-related files in ''userdata/etc''.
+*If you want to change system.properties, do not just overwrite with the one from [https://github.com/universAAL/distro.karaf distro.karaf], as it may modify the location of the userdata/etc folder
+*The repositories added in the instructions are Karaf's default plus universAAL's own. OpenHAB default configuration disabled the default Karaf repositories, so it's necessary to add them again.
+*The dedicated uAAL-OpenHAB Karaf feature is a modification of the classic uAAL-MW feature with some changes: Karaf, OSGi and some 3rd party bundles were removed (OpenHAB already provides them), levels were reassigned (OpenHAB starts at 80), added the basic needed ontologies and the Exporter bundle.
 
 ==Configuration==
 OpenHAB defines a small set of different "device types", called [https://www.openhab.org/docs/concepts/items.html Items]. This is not enough to properly represent them as the right devices with universAAL's ontology, so we need some additional mapping.
@@ -52,9 +61,9 @@ If an item is not mapped with an URI in either of these ways, it will be exporte
 |-
 |Contact
 |ContactSensor
-|PresenceSensor
+|PresenceSensor,
 
-WindowSensor
+WindowSensor,
 
 WaterFlowSensor
 |-
