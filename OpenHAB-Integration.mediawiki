@@ -22,11 +22,11 @@ The starting point is assumed to be a running OpenHAB instance that has been alr
 *Stop the OpenHAB instance first if it is running.
 *Get the uAAL configuration files from [https://github.com/universAAL/lddi/tree/master/lddi.smarthome/configfiles/userdata/etc]. (These are for 3.4.2-SNAPSHOT. For earlier versions take the analogous ones) and paste them in OpenHAB ''userdata/etc''.
 *Edit file ''userdata/etc/org.ops4j.pax.url.mvn.cfg'' to make sure that the following repositories are listed in the property ''org.ops4j.pax.url.mvn.repositories'':
- http://repo1.maven.org/maven2@id=central, \
+ https://repo1.maven.org/maven2@id=central, \
  http://repository.springsource.com/maven/bundles/release@id=spring.ebr.release, \
  http://repository.springsource.com/maven/bundles/external@id=spring.ebr.external, \
  http://zodiac.springsource.com/maven/bundles/release@id=gemini, \
- http://repository.apache.org/content/groups/snapshots-group@id=apache@snapshots@noreleases, \
+ https://repository.apache.org/content/groups/snapshots-group@id=apache@snapshots@noreleases, \
  https://oss.sonatype.org/content/repositories/snapshots@id=sonatype.snapshots.deploy@snapshots@noreleases, \
  https://oss.sonatype.org/content/repositories/ops4j-snapshots@id=ops4j.sonatype.snapshots.deploy@snapshots@noreleases, \
  http://depot.universaal.org/maven-repo/releases@id=uAAL, \
